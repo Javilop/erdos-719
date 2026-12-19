@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Square exchanges in products of packings},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.14}
+\renewcommand{\ttdefault}{lmtt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/square-products}{\texttt{supplements/square-products}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Square exchanges in products of packings\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+We give a condition for covering a family of four-sets at a total
+cost of at most three times its packing number. Choose as many
+positions as possible at which the packed member can be changed
+independently to a second one. At the remaining positions we use
+simultaneous changes of two members. Two exchange partners with the
+same base suffice at a position. We allow arbitrarily many such positions,
+interactions between their exchanges and contacts with the paired
+positions. The last contacts give paths and even cycles.
+
+\sect{1}{The product and the squares}
+Let $\F$ be any finite family of distinct four-sets. A \emph{face}
+is a triple. Members \emph{touch} if they share a face, including
+equality, and \emph{avoid} each other otherwise. A packing consists of
+mutually avoiding members. Let $m=\nu(\F)$ be the maximum size of a
+packing and let $\tau(\F)$ be the minimum number of faces covering
+$\F$ by inclusion.
+
+A \emph{product}~\cite{prod} consists of $m$ positions. Each is a single
+member, called a \emph{single}, or a pair of distinct touching members,
+called its \emph{ends}. Members in different positions avoid each other.
+One may thus choose any one member per position and obtain a maximum
+packing. Throughout we use a product with the largest possible number
+of paired positions. Such a product exists since every maximum packing
+gives one using only singles.
+
+Let $X$ consist of the members of $\F$ avoiding all paired ends.
+Write $M$ for the set of singles, and call them the \emph{rows} of $M$.
+The \emph{owners} of a member are the rows it touches. Write signs with
+points for deletion and insertion.
+
+A \emph{private square}~\cite{sq} at $U\in M$ has a partner $W\in M$
+and a two-point base $D=U\cap W$. In suitable notation we have
+\[
+  U=D+c+d,\qquad W=D+y+z,\qquad U-c+y,\ U-d+z\in X .
+\]
+The last two members are the \emph{moves}. Each must have exactly
+the owners $U,W$. Their \emph{deletions} are $c,d$ and their \emph{tips}
+are $y,z$. The moves avoid one another, so replacing $U,W$ by them
+gives a new packing of the same size in $X$. Call this a \emph{switch}.
+Count each partner once, fixing one orientation when both are possible.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+\draw[very thick,ink] (0,0)--(1,0) (0,1.15)--(1,1.15);
+\draw[very thick,sea,densely dashed] (0,0)--(0,1.15) (1,0)--(1,1.15);
+\foreach \x/\y/\s/\pos in {0/0/c/below,1/0/d/below,0/1.15/z/above,1/1.15/y/above}{
+  \fill[ink] (\x,\y) circle(2pt) node[\pos] {$\s$};}
+\draw[very thick,ink] (1.75,1.1)--(2.1,1.1);
+\draw[very thick,sea,densely dashed] (1.75,.55)--(2.1,.55);
+\node[right] at (2.2,1.1) {\small The two rows before the switch};
+\node[right] at (2.2,.55) {\small The two moves after the switch};
+\node[right] at (1.7,0) {\small Adjoin the base $D$ to each edge.};
+\end{tikzpicture}
+\end{center}
+
+\newsec{2}{The covering bound}
+Draw an edge on the points of each row $U$ for each square at $U$,
+using its base as edge. Section~3 proves that each row has one of the
+following forms. Isolated points in the drawings are allowed.
+\newcommand{\sqgraph}[1]{%
+\begin{tikzpicture}[x=0.56cm,y=0.44cm,baseline=-.5ex]
+\coordinate (a) at (0,0);\coordinate (b) at (1,0);
+\coordinate (c) at (1,1);\coordinate (d) at (0,1);
+\draw[thick,sea] #1;
+\foreach \n in {a,b,c,d}{\fill[ink] (\n) circle(1.5pt);}
+\end{tikzpicture}}
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}clll@{}}
+\toprule
+& Form & Bases at the row & Charge\\
+\midrule
+\sqgraph{(a)--(b) (a) to[bend left=27] (b) (a) to[bend right=27] (b)}
+& Repeated & At least three copies of a single edge & $2$\\
+\sqgraph{(a) to[bend left=23] (b) (a) to[bend right=23] (b)}
+& Double & Two copies of a single edge & $3$ on average\\
+\sqgraph{(a)--(b) (a)--(c) (a)--(d)}
+& Star & A three-edge star & $3$\\
+\sqgraph{(a)--(b)--(c)--cycle}
+& Triangle & The three edges of a triangle & $3$\\
+\sqgraph{(a)--(b)--(c)}
+& Path & Two distinct edges sharing a point & $3$ plus an exception\\
+\sqgraph{(a)--(b) (c)--(d)}
+& Other & A matching, possibly empty & $4$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+In the path case let $x$ be the common point of the two edges.
+The two partners have a unique common tip $y$. The exception is
+$U-x+y$ if this belongs to $\F$. Collect the exceptions in $\mathcal E$.
+Let $h$ count the rows of the last form and $g$ the repeated rows.
+
+\heading{Theorem 1}
+For any product as in Section~1 we have
+\[
+                 \tau(\F)\le 3m+h-g+\tau(\mathcal E).
+\]
+In fact one can subtract the number of odd-order path components,
+including isolated vertices, in the graph on the double rows defined
+in Section~10. One need only cover the exceptions left after the other
+purchases. In particular $\tau(\F)\le3m$ whenever every row has at
+least two partners on one base, a three-edge star or a triangle.
+
+\heading{Application}
+The factor three is the four-set case of the conjecture of Aharoni and
+Zerbib~\cite[Conjecture~1.10]{az}. For a triple system with $e$ edges on
+$n$ points take $\F$ to be the vertex sets of its tetrahedra. Deleting a
+cover leaves at most $\ex_3(n,K_4^{(3)})$ of the edges. Whenever our
+bound gives $\tau(\F)\le3m$, group the four edges of each of the $m$
+packed tetrahedra, keeping all other edges as singleton parts. This
+gives $e-3m\le e-\tau(\F)\le\ex_3(n,K_4^{(3)})$ parts, as required in
+these cases of Erd\H{o}s--Sauer~\cite{er}.
+
+\heading{Earlier criteria}
+The product theorem~\cite[Theorem~1]{prod} covers members touching
+both ends of a pair or at most one single. The square criterion
+of~\cite[Theorem~1]{sq} gives a charge of two with three square partners
+on a common base. Here two partners suffice for a charge of three on
+average even if there are contacts with paired ends.
+
+\newsec{3}{Which bases can occur}
+\heading{Lemma 2}
+$M$ is a maximum packing of $X$. For every maximum packing of $X$,
+any member of $X$ outside the packing touches at least two of its rows.
+
+\heading{Proof}
+One may combine any packing in $X$ with the paired positions, so $M$
+is maximum there. A member touching no row would increase the packing.
+One touching a unique row could be paired with that row, increasing
+the number of paired positions in the product.\done
+
+\heading{Lemma 3}
+Suppose two squares at the same $U$ have distinct partners. The tips
+on their common deletions occur in just one square each. The two
+squares have the same set of tips on their noncommon deletions.
+
+\heading{Proof}
+Write $D,E$ for the bases, $C=U\om D$, $C'=U\om E$ for the deletion
+sets and $Y,Y'$ for the sets of tips. Switch the first square. Each
+move of the second still touches its partner and has lost its other
+owner $U$. It must touch at least one of the new rows by Lemma~2.
+Two moves at $U$ touch precisely when they agree in deletion or in
+tip. Hence the tips at the deletions in $C'\om C$ belong to $Y$.
+Since the old partners avoid each other,
+\[
+ |C'\om C|\le |Y\cap Y'|\le 2-|D\cap E|=|C'\om C|.
+\]
+Equality and the symmetric argument prove the claim.\done
+
+\heading{The resulting graphs}
+Two partners on a common base have disjoint tip sets. No other base
+can then occur. Indeed take a deletion of a third square outside the
+two common deletion slots. Its tip would have to belong to both of
+the disjoint sets.
+
+Now let all bases be distinct. A path $ab,bc,cd$ cannot occur.
+The outer bases have the same pair of tips by Lemma~3. Comparing
+the middle base with each of them shows that both its tips are from
+that same pair, one from each comparison. But the first two partners
+would then share $b$ and those two tips. This excludes every simple
+graph on four points other than the ones listed in Section~2.
+
+At two adjacent bases $x+h_1,x+h_2$ their common tip $y$ occurs at
+deletion $h_2$ in the first square and $h_1$ in the second.
+The other deletion is the same in both squares and uses distinct
+tips. For a triangle on $a,b,c$, comparisons of $ab$ with $ac$ and
+with $bc$ both concern its deletion $c$. Thus the three squares
+have the same tip $y$ at their respective deletions $c,b,a$.
+In particular $U-x+y$ is a square move for every $x\in\{a,b,c\}$.
+
+\newsec{4}{The initial purchases}
+At a pair $P=H+b$, $Q=H+b'$ with $|H|=3$, buy $H$ and two other
+faces as in~\cite[Section~2]{prod}. A member touching both ends either
+contains $H$ or has form $(H-z)+b+b'$ for $z\in H$. One may buy the
+face $(H-z)+b$ for any prescribed $z$ and the common face of the other
+two displayed members. This works even if some are absent.
+
+\heading{At the singles}
+At a repeated or double row $U$ of base $D$, buy the two faces
+through $D$. At a star or path buy the three faces obtained by
+deleting a point other than the centre. At a triangle on $a,b,c$
+buy $\{a,b,c\}$. By Section~3 its three moves $U-x+y$ for
+$x\in\{a,b,c\}$ can be covered by two more faces, since any two
+share a face. At all remaining rows buy all four faces.
+
+\heading{A missed member}
+Take any $T\in\F\om\mathcal E$ missed by these purchases.
+It touches $r$ singles and $t$ ends from different paired positions.
+Write the singles as $U_i=T-a_i+x_i$ with $a_i\in T$ and $x_i\notin T$.
+Use the same notation for the $t$ ends, numbering them after the singles.
+The holes $a_i$ are distinct and the outside points $x_i$ are distinct,
+since all these owners and ends avoid each other. In particular
+$r+t\le4$. Call the remaining $4-r-t$ points of $T$ \emph{free}.
+We have $r\ge1$ since we could otherwise choose an end avoiding $T$
+at each paired position and add $T$ to the packing.
+
+The missed face at $U_i$ is $U_i-x_i$. At a repeated row or a star
+choose three squares with bases containing $x_i$. At other possible
+owners use the two squares with bases containing $x_i$. Each such
+base has form $\{x_i,h\}$ with $h\in T-a_i$. We call $h$ the
+\emph{held point}. Every partner contains $x_i$, so it is no other
+owner of $T$. Every move avoids all other owners and all paired ends.
+
+\heading{Losses}
+Discard choices having a move touching $T$. Each discarded choice
+has tip $a_i$ at some deletion $c$. The move $T-c+x_i$ contains $T-c$,
+so $c$ is free. These deletions are distinct because a move determines
+its partner from its owners. Thus three choices leave at least $r+t-1$.
+Two choices leave at least one, since a common base has disjoint tips
+and the shared tip in the different-base case would give one of the
+triangle moves or a member of $\mathcal E$. If one of two choices is
+discarded, the deletion responsible occurs also in the surviving
+choice, by Lemma~3. When $r+t=4$ no choice is lost.
+
+\newsec{5}{Conflicts at different owners}
+At each single owner take the list of surviving squares. Two choices
+at different owners are \emph{incompatible} if their moves touch across
+the choices or they use the same partner. A move of a surviving square
+at $i$ has form
+\[
+           (T\om\{a_i,c\})\cup\{x_i,y\},\qquad y\notin T+x_i.
+\]
+Write it as $(c,y)$. This also describes the one move avoiding $T$
+in a discarded choice. Call these the \emph{available moves}.
+
+\heading{Contact rule}
+Two available moves $(c,y)$ at $i$ and $(d,z)$ at $j\ne i$ touch
+precisely in the following cases~\cite[Section~3]{sq}.
+\[
+\begin{array}{lll}
+ \mathrm{I}  & y=z,                  & c=a_j,\ d=a_i,\\
+ \mathrm{II} & y=x_j,\ z=x_i,        & c=d .
+\end{array}
+\]
+If just one outside point is common the inside pairs must be equal,
+so the deletions are $a_j,a_i$. The case $y=x_j$ would then make the
+first move touch $U_j$, and likewise for $z=x_i$. If both outside points
+are common we must have $y=x_j,z=x_i$, and these same exclusions
+leave $c=d$ as the only way the inside pairs can meet. Both displayed
+conditions suffice.
+
+\heading{Lemma 4}
+For two surviving squares with distinct partners, at most one pair
+of moves touches. In case II their held points are respectively
+$a_j,a_i$. When they have a common partner, their held points are
+equal and both rules occur.
+
+\heading{Proof}
+In case II the partner at $i$ contains $x_i,x_j$ and its held
+point $h$. If the move at $j$ contained $h$ it would touch that
+partner. The common deletion cannot be $h$, leaving $h=a_j$.
+The same reasoning applies at $j$, excluding rule I.
+Either rule by itself gives at most one contact.
+
+A surviving partner has just its held point in $T$. If the partner
+is common, write it as $\{h,x_i,x_j,z\}$. At $i$ the deletion $a_j$
+cannot use tip $x_j$, so it uses $z$, and the other deletion uses
+$x_j$. The corresponding statements at $j$ give both rules.\done
+
+\heading{Matching property}
+Against a fixed surviving square at $i$, at most one choice at $j$
+can share its partner or touch it by available moves of the two
+choices. This is the matching argument of~\cite[Lemma~3]{sq}, with the
+available move of a discarded choice allowed on the opposing side.
+
+
+The fixed square at $i$ has at most one candidate opposing move
+for each rule. Each move belongs to just one choice at $j$ since
+its owners determine its partner. If both rules are possible, the
+fixed square uses $(a_j,y),(d,x_j)$, necessarily on different moves.
+This is also necessary for a common surviving partner, by Lemma~4.
+Writing $h$ for the remaining point of $T$ besides $a_i,a_j,d$,
+the fixed partner is $\{h,x_i,x_j,y\}$. Both possible opposing moves
+$U_j-a_i+y$ and $U_j-d+x_i$ touch this partner. Either therefore
+requires this very partner. A discarded choice cannot share it, since
+a discarded partner contains two points of $T$. This proves the
+matching property. In particular any earlier selection deletes at
+most one option from each surviving list at other owners.
+
+\newsec{6}{Selection}
+\heading{Lemma 5}
+If two lists of two surviving choices have a perfect matching of
+incompatibilities, neither list has a choice holding the other owner's
+hole.
+
+\heading{Proof}
+Suppose a choice at $i$ holds $a_j$. Its matched choice cannot share
+its partner or meet it by rule I. Hence by Lemma~4 these choices hold
+$a_j,a_i$ and use reciprocal tips $x_j,x_i$. If the two choices at
+$i$ had the same base, both would have to use $x_j$, impossible by
+disjointness. Thus the bases are different at $i$, and likewise at $j$.
+
+The opposite two choices have different held points from their
+respective first choices, so their contact must include rule I.
+Their tips at deletions $a_j,a_i$ are therefore equal, say to $y$.
+This tip is distinct from $x_i,x_j$ by avoidance of the other owners.
+By Lemma~3, it also occurs in the first choices. Their partners now
+share $\{x_i,x_j,y\}$, impossible.\done
+
+\heading{No paired end touched}
+Suppose $t=0$, so $T\in X$ and $r\ge2$ by Lemma~2.
+It suffices to switch any $r-1$ owners compatibly, as $T$ would then
+have just one owner. This is immediate for $r=2$. For $r=3$ or $4$
+all lists have size at least $r-2$. If some list has size at least
+$r-1$, process $r-2$ others greedily, then take that list last.
+All inserted moves avoid $T$, and their only owners are the two
+removed rows of the corresponding switch.
+
+For $r=4$ and all lists of size two, any held point is another owner's
+hole, so some two lists have an imperfect matching by Lemma~5. Start
+at one of them with a choice excluding none at the other. Process a
+third list, then the other of the original two.
+
+For $t=0,r=3$ with all lists reduced to single choices, each choice
+has the free point as a deletion, by the loss rule of Section~4. Its
+held point is therefore another owner's hole. A conflict at $i,j$
+requires that their held points agree or that they hold each other's
+holes. Indeed rule I forces both to hold the third owner's hole,
+and Lemma~4 covers the rest. If all pairs conflicted, let $i$ hold
+$a_j$. Then $j$ must hold $a_i$. The third owner cannot be in a mutual
+holding pair with either of them, so it would have to hold both points.
+Thus two choices are compatible, completing the case $t=0$.
+
+\newsec{7}{Selection when a paired end is touched}
+\heading{List sizes}
+For $t\ge1$ it suffices to switch all $r$ owners compatibly. Choosing
+the opposite ends in all touched pairs would then allow us to add $T$.
+All the switches take place in $X$. For $r=1$ there is always a choice.
+If $r=2,t=2$ both lists have size at least two. In the remaining cases
+$t=1$ and $r=2$ or $3$. Each list has size at least $r-1$, so a list of
+size at least $r$ can be left last and all selections made greedily.
+Assume henceforth all lists have size $r-1$. Write $P$ for the touched
+end, $Q$ for its opposite, and $p$ for the hole omitted by $P$.
+
+\heading{Three singles and one end}
+Suppose $r=3$. The two choices at each owner have both survived.
+Every pair of lists has a perfect matching of incompatibilities.
+Otherwise use the order for an imperfect matching in Section~6.
+By Lemma~5 all held points must be $p$, since every other point of
+$T$ is an owner's hole. The two choices at $i$ therefore have the
+same base $\{p,x_i\}$.
+
+Label the choices at each owner with colours 0 and 1 so that equal
+colours conflict on every edge of the triangle. We can do this along
+a path of two edges. If the third edge forbids opposite colours,
+alternating along the path gives a compatible assignment, impossible.
+On each edge at most one colour has a common partner, since this would
+use the reciprocal tips and different colours have disjoint tip sets
+at each owner. For an edge $ij$ call the other colour or colours
+\emph{available on the edge}. For such a colour the sole conflict
+is by rule I at deletions $a_j,a_i$, by Lemma~4.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\foreach \x/\col/\name in {0/sea/0,4/ink/1}{
+ \coordinate (i\name) at (\x+0.9,1.3);
+ \coordinate (j\name) at (\x,0);
+ \coordinate (k\name) at (\x+1.8,0);
+ \draw[very thick,\col] (i\name)--(j\name)--(k\name)--cycle;
+ \foreach \p/\pos in {i/above,j/left,k/right}{
+  \fill[\col] (\p\name) circle(2pt) node[\pos] {$(\p,\name)$};}
+}
+\node[below=12pt] at (2.9,0) {\small Edges join incompatible choices in the two colours.};
+\end{tikzpicture}
+\end{center}
+
+To finish, sacrifice the pair $P,Q$, keeping $Q$ as a single.
+With $T$ and the squares we shall restore the number of positions
+and create at least two pairs, contradicting maximality.
+
+\newsec{8}{Replacing one pair by several}
+\heading{Two different available colours}
+Suppose the edges $ij,ik$ admit distinct available colours, say
+$c,d$ respectively. Switch $j$ in colour $c$ and $k$ in colour $d$.
+These switches are compatible. Replace $U_i$ by $T$. For each of the
+two colours at $i$, just one move is blocked by the two switches.
+The partners of these two choices remain in the packing, since the
+matched choices have distinct partners on their edges and opposite
+colours are compatible.
+
+Make each of these partners into a pair with its unblocked move.
+The moves delete $a_k,a_j$ respectively and have distinct tips,
+so they avoid one another. Each touches only its own partner and
+the removed $U_i$ among the old singles. All moves avoid the paired
+ends and $T$. We have preserved the number of positions and created
+two new pairs, a contradiction.
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1cm]
+\coordinate (i) at (0,1.35);
+\coordinate (j) at (-1,0);
+\coordinate (k) at (1,0);
+\draw[very thick,sea] (i) -- node[left=3pt] {$c$} (j);
+\draw[very thick,ink] (i) -- node[right=3pt] {$d$} (k);
+\draw[thick,dashed] (j) -- (k);
+\foreach \p in {i,j,k}{\fill[ink] (\p) circle(2.2pt);}
+\node[above] at (i) {$i$};
+\node[left=3pt] at (j) {Switch $j$ in $c$};
+\node[right=3pt] at (k) {Switch $k$ in $d$};
+\node[below=9pt] at (0,0) {\small Their colours are different.};
+\end{tikzpicture}
+\end{center}
+
+\heading{A common partner at all three owners}
+Otherwise each edge has only one available colour, the same on
+all three edges. In the other colour there is a common partner $W$
+across all three lists. Hence $W=\{p,x_1,x_2,x_3\}$. The two moves
+in this colour at $i$ are, for $j\ne i$,
+\[
+                     S_{ij}=\{p,x_i,x_j,a_j\}.
+\]
+Indeed the deletion of $a_j$ cannot use tip $x_j$.
+Remove $U_1,U_2,U_3,W$ and insert $T,S_{12},S_{23},S_{31}$ as four
+singles. These avoid one another by inspection.
+
+At each $i$ take the move in its available colour whose deletion
+differs from that of the selected $S_{ij}$. It avoids that $S_{ij}$
+by distinct deletion and tip. It avoids those of the other owners
+by compatibility across colours. These three new moves avoid one
+another. Rule I would need mutual deletions, whereas the deletions
+point along a directed triangle. Rule II with distinct partners is
+excluded by Lemma~4. Pair each move with its retained partner.
+These partners are distinct and none is $W$. This creates three
+pairs, again a contradiction.
+
+\newsec{9}{Two singles and one end}
+We are left with $r=2,t=1$ and one choice surviving at each owner.
+Write
+\[
+  T=\{a,b,p,w\},\qquad U=T-a+x,\quad V=T-b+y,\quad P=T-p+z .
+\]
+At each of $U,V$ the two choices are a discarded square $A$ and a
+surviving square $B$. The losses occur at deletion $w$, the only
+free point. This deletion occurs also in both surviving choices.
+Thus each held point is $b$ or $p$ at $U$, and $a$ or $p$ at $V$.
+The two surviving choices must conflict.
+
+\heading{Claim 1}
+The surviving choices have distinct partners.
+
+\heading{Proof}
+A common partner must have form $\{p,x,y,s\}$. In the surviving
+square at $U$ the deletion $w$ then uses tip $y$, since deletion
+$b$ cannot. Likewise deletion $w$ at $V$ uses $x$.
+If the discarded choice at $U$ held $p$, its partner would contain
+$\{p,x,a\}$. This would touch the surviving move $\{a,p,x,y\}$
+at $V$, violating privacy. Indeed a discarded partner cannot also
+be a surviving one. Thus the discarded choices hold $b$ at $U$
+and $a$ at $V$.
+
+The surviving deletions $b$ and $a$ use tip $s$. By Lemma~3, the
+discarded choices both use this same tip at deletion $p$. Their
+partners would be $\{b,x,a,s\}$ and $\{a,y,b,s\}$, sharing a face,
+impossible.\done
+
+\heading{Claim 2}
+The two moves in conflict both delete $w$.
+
+\heading{Proof}
+By Lemma~4 only one pair of moves conflicts. Suppose the deletion
+at $U$ is different from $w$. Switch $V$ by its surviving choice.
+Replace $U$ by $T$ and the pair $P,Q$ by the single $Q$. At $U$ use
+the available move of $A$ and the move deleting $w$ in $B$. They
+avoid the switch by uniqueness of the contact and the matching
+property of Section~5. Their partners have both been retained,
+by Claim~1 and the difference between discarded and surviving partners.
+
+These two available moves have distinct deletions. They also have
+distinct tips. For a common base this follows by packing. Otherwise
+the available move of $A$ uses the common tip of the two squares
+and the move of $B$ deleting $w$ does not, by Lemma~3. Pair each of
+the two moves with its own partner. Again the number of positions
+is preserved and two new pairs replace one. The argument is
+symmetric in the two owners.\done
+
+\newsec{10}{The remaining graph}
+By the two claims the surviving conflict is by rule II at deletion
+$w$. The surviving choices hold $b,a$ by Lemma~4. As in the proof
+of Claim~1, the move $\{a,p,x,y\}$ at $V$ prevents the discarded
+choice at $U$ from holding $p$. Symmetrically the discarded choice
+at $V$ cannot hold $p$. Thus each owner uses two squares on a
+common base. These are double rows, since the larger lists were
+disposed of in Section~7. Their bases are
+\[
+                 D_U=\{b,x\},\qquad D_V=\{a,y\}.
+\]
+Their complementary pairs $C_U=U\om D_U$ and $C_V=V\om D_V$ are
+identical, namely $\{p,w\}$.
+
+\heading{One neighbour per slot}
+For every double row $U$ and each $w\in C_U$ let $K_U(w)$ be the
+two tips used at deletion $w$ by its squares. The two sets of tips
+at $U$ are disjoint. In the case just analysed, the discarded choice
+uses $a$ and the surviving choice uses $y$ at deletion $w$. Hence
+\[
+  K_U(w)=\{a,y\}=V\om U,\qquad K_V(w)=\{b,x\}=U\om V.
+\]
+Form a simple graph on all double rows. Join $U,V$ if they are the
+owners of a member of $\F\om\mathcal E$ missed by the initial purchases.
+For fixed $U$ and $w$, the neighbour $V$ is unique if it exists,
+since it contains the triple $K_U(w)+w$ and the rows form a packing.
+For fixed $U,V$ the point $w$ is unique since the tip sets are disjoint.
+Label the edge $UV$ by $w$.
+
+Every component has a common complementary pair. Incident edges at
+a vertex have different labels from this pair. Thus degrees are at
+most two and cycle lengths are even.
+
+\heading{Completing the cover}
+In each component choose the smaller side of a bipartition, choosing
+either in a tie. At every chosen vertex buy both faces still unpaid.
+Every edge has a chosen endpoint, covering all remaining members
+outside $\mathcal E$. The extra cost is at most the order of the
+component, saving one on every odd-order path, including an isolated
+vertex. Together with the two initial purchases at each double row
+this gives their claimed average charge. Buy any cover of the remaining
+exceptions. The charges of Section~2 now give Theorem~1.\done
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+\draw[thick,ink] (0,0)--node[above=1pt] {$w$} (1,0)
+ (2,0)--node[above=1pt] {$w$}(3,0);
+\draw[thick,dashed,sea] (1,0)--node[above=1pt] {$p$}(2,0)
+ (3,0)--node[above=1pt] {$p$}(4,0);
+\foreach \i in {0,2,4}{\draw[thick,ink,fill=white] (\i,0) circle(3pt);}
+\foreach \i in {1,3}{\draw[thick,ink,fill=ink] (\i,0) circle(3pt);}
+\node[below=7pt] at (2,0) {\small Buy both remaining faces at the filled vertices.};
+\end{tikzpicture}
+\end{center}
+
+\heading{Where maximality is used}
+Maximizing the paired positions gives Lemma~2 and also rules out the
+products constructed in Sections~8 and 9. Just taking a maximum
+packing with no private replacements at that particular packing
+need not give those conclusions.
+
+\newsec{11}{Paying for path exceptions}
+One can bound the extra term in Theorem~1 without finding a minimum
+cover of the exceptions. Consider only exceptions not already covered
+by the initial purchases \emph{at the singles} and not touching both
+ends of any pair. This test precedes the choice of a prescribed face
+at each paired position.
+
+\heading{Proposition 6}
+Each such exception touches its own path row and exactly one further
+position. If the other position is a single, it is another path row with
+this same exception. These contacts thus give a matching on the path
+rows. Otherwise the exception touches a single end $P$ of a paired
+position. For a fixed $P$, either all these exceptions use the same
+face of $P$, or they have the same point outside $P$.
+
+\heading{Proof}
+Take a path row $U=\{x,h_1,h_2,w\}$ with bases $\{x,h_i\}$, common
+tip $y$ and exception $T=U-x+y$. We can display the four faces of
+$T$ as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Face & Member containing it\\
+\midrule
+$T-y$ & $U$\\
+$T-h_1$ & Square move $U-h_1+y$ on base $\{x,h_2\}$\\
+$T-h_2$ & Square move $U-h_2+y$ on base $\{x,h_1\}$\\
+$T-w$ & A further single or paired end\\
+\bottomrule
+\end{tabular}
+\end{center}
+The moves lie in $X$ and both corresponding partners lack $w$. By privacy and packing, the only possible further contact is at
+$T-w$. Such a contact must occur, since otherwise $T$ would be in $X$
+with only one owner. It occurs in only one further position.
+
+If this is another single $V$, we have $T\in X$ with two owners.
+If $T$ were not the path exception at $V$, the argument of Section~4
+at $V$ would leave at least one surviving choice. The only other
+possibility there for a common tip on two bases was a triangle move,
+already covered. Switching at $V$ would leave $T$ with only one owner
+in $X$, impossible. This proves the matching assertion.
+
+At a paired end $P$, write two distinct exceptions as $B+w$ and
+$B'+w'$ using faces of $P$. They belong to different path rows.
+If $B\ne B'$ and $w\ne w'$, they avoid each other. Keep the opposite
+end of the old pair as a single and pair each exception with its own
+row. This increases the number of paired positions. Thus distinct
+faces require the same outside point, which then applies to every
+exception at this end.\done
+
+\heading{Using the proposition}
+One prescribed face clears an end with a common face. In the other
+case there are at most three exceptions at that end, since $P\cap Q$
+cannot occur. Any two share a face, so after using a prescribed face
+for one of them at most one further purchase suffices at this end.
+The prescription is available at just one end per paired position.
+
+\newsec{12}{Examples}
+\heading{An unbounded family of tetrahedra}
+Here is a three-column variant of~\cite[Section~7]{sq}.
+Take $t\ge5$ core points and three more points $z_1,z_2,z_3$.
+For every pair $D$ of core points introduce three fresh points
+$y_{D,j}$ for $1\le j\le3$. The block at $D$ consists of $D$
+adjoined to each of the nine edges
+\[
+ z_jy_{D,j}\ (1\le j\le3),\qquad
+ z_jz_\ell,\ y_{D,j}y_{D,\ell}\ (1\le j<\ell\le3).
+\]
+Let $\F$ be the union of the blocks. It consists of all tetrahedra
+in its triple shadow. Indeed no face lies wholly within or wholly
+outside the core, so a tetrahedron uses just two core points $D$.
+The two other points must occur with $D$. A pair involving a local
+point must be an edge in this block by the triples through one core
+point, and all pairs of $z$'s are edges.
+
+A packing uses at most three members per block. The three
+$D+z_j+y_{D,j}$ in every block attain $m=3\binom t2$, since rows
+in different blocks so chosen avoid each other. Every maximum
+packing is a perfect matching within each block. Hence every
+member outside it has at least two owners in its own block.
+No paired position is possible and a private square must lie in
+a single block, giving at most two partners at every row in any
+maximum packing.
+
+In the displayed packing each row has both other rows of its block
+as square partners. The inserted edge on the $z$'s and the one on the
+$y$'s avoid selected rows in other blocks. All rows are double and
+isolated in the graph of Section~10, giving $\tau(\F)\le2m$.
+The hypotheses for the savings of~\cite[Theorem~1]{sq} fail at every
+maximum packing. This comparison concerns the criteria. A direct
+cover by the six faces through $D$ in each block is also possible.
+
+\heading{A residual edge}
+For a smaller example write $ijkl$ for a four-set. Start with
+$T=0123$, rows $U=1234$, $V=0235$ and a paired position
+$P=\{0,1,3,10\}$, $Q=\{1,3,10,11\}$. Take also the four partners
+$0146,1457,0158,0459$. At $U$ use the first two partners on base
+$14$, at $V$ the last two on $05$. Include both moves for each
+square, using tips $0,5,1,4$ respectively at deletion $3$. Add
+$0147,1456,0159,0458,0145$ to complete the family. The finite
+check of Section~13 verifies the optimum product $(7,1)$, with
+six double rows. Buying at the pair the three faces $P\cap Q$,
+$P-1$ and $\{0,1,11\}$ leaves $T$ after the initial purchases,
+giving one edge and four isolates. The resulting cover costs $17$.
+
+\newsec{13}{Verification and provenance}
+\heading{Finite checks}
+The general proof is independent of computation. For the residual
+example, the program reconstructs the $22$ tetrahedra of the triple
+shadow and optimizes the product by branching on one member. Either
+omit it, use it alone, or pair it with each possible distinct touching
+member in turn. Delete all contacts with a selected position and
+maximize first the number of positions, then the number of pairs.
+The same recurrence supplies products for all $32\,768$ families
+on six points. The resulting covers are checked by inclusion.
+
+At two owners the program compares $21\,312$ normalized profiles of
+two complete lists. Of the $9\,107$ profiles passing the packing and
+owner tests, $72$ give perfect matchings. A separate test with one
+discarded choice per list gives $1\,288$ profiles, of which $310$
+pass the tests. Five admit the change of Section~9 and one has
+the residual conflict. The changes of Section~8 are tested on actual
+sets in the three legal equal-colour profiles. The README specifies
+the enumeration, examples and negative controls. In particular the
+two-colour example of~\cite[Section~6]{sq} has a packing of nine
+singles with no private replacements there, but the optimum product
+has two pairs. Its three-owner obstruction is excluded here.
+
+\heading{Lean 4}
+The file \texttt{Menus.lean} proves the normalized implication of
+Lemma~5, the argument for three held points at the end of Section~6
+and the parity calculation in Section~10. It uses Lean 4.34.1
+with its default prelude. The translation to these inputs and the
+rest of the covering proof are written arguments.
+
+\heading{Materials}
+The sources are in \supp. The repository is
+\repo. Run \texttt{bash verify.sh} from the supplementary directory.
+The regular check uses Python without external packages.
+
+\heading{Authorship}
+Javi Lopez directed this research and used OpenAI Codex (GPT-6)
+extensively in developing and checking the mathematical arguments,
+preparing the manuscript and writing the verification code.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{sq} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/f36b631d433a1bae0d7265d34756a7a2cb063ee9/supplements/private-squares/paper.pdf}{Private squares in packing and covering}.
+19 December 2026.
+\bibitem{prod} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf}{Products of maximum packings of four-sets}.
+18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

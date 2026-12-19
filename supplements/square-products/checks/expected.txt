@@ -1,0 +1,10 @@
+Full menus {'inputs': 21312, 'legal': 9107, 'perfect': 72}
+Two singles {'apart': 5, 'legal': 310, 'mixed': 2, 'patterns': 1288, 'residual': 1}
+Three singles {'apart': 1, 'common': 2, 'legal': 3, 'patterns': 27}
+Subfamilies on six points 32768 budget below four per row 7374
+Residual example 22 tetrahedra, optimum product (7, 1), 17 purchases
+Three-column blocks 90 tetrahedra, 30 singles, 60 purchases
+Local types full, path, rich, star, triangle and one path exception
+Path exceptions: a matched pair, three requests, a dispersed control
+Maximum packing alone 9 singles miss one three-owner target, optimum product (9, 2)
+Six invalid products rejected
