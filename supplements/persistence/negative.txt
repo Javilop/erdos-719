@@ -1,0 +1,4 @@
+Rejected skip-reductions at small component
+Rejected first-coefficient at identity one
+Rejected second-coefficient at identity two
+Rejected excess-saving at colour average

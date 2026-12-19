@@ -16,6 +16,8 @@ For all orders in sufficiently large ranks, see [Paired exchanges](https://githu
 
 Each article directory under `supplements/` contains the PDF, source, a description of its scope and a verification script. The article's own README distinguishes written arguments from finite checks and Lean proofs.
 
+- [Persistence after deletion at any active point](supplements/persistence/paper.pdf) · [Proof and checks](supplements/persistence/) · Strengthens [the original persistence theorem](https://github.com/Javilop/erdos-719-active-points/blob/85f60db9339614b4ae4e3e0ee00d597688df08da/paper.pdf) for every choice of the deletion point and every packing in its link.
+
 ## Earlier articles by subject
 
 The links below pin both the PDFs and the corresponding source trees to specific commits. These revision dates need not coincide with the first public appearance of the results.

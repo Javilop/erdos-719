@@ -1,0 +1,484 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Persistence after deletion at any active point},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.23}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{ink}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H os Problem 719}}
+\fancyhead[R]{\small\color{ink}Persistence at every point}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{6pt}
+
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Persistence after deletion\\at any active point\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+In a family of four-sets, delete all rows through a point and all
+rows containing a triple of a packing in its link. Under two local
+hypotheses every other active point survives, with a linear lower
+bound on the number of its surviving rows. The point of deletion
+and the packing are arbitrary. We prove a stronger estimate in
+minimal obstructions to both the covering bound and the rank-three
+Erd\H os--Sauer decomposition bound.
+
+\sect{1}{The deletion theorem}
+In a finite family of sets of the same size call a member a \emph{row} and a subset
+of a row of size one less a \emph{label}. A packing uses each label
+at most once. A cover consists of labels, at least one contained
+in each row. Write $\nu$ for maximum packing size and $\tau$ for
+minimum cover size. A point is active if it occurs in a row.
+We write $abc$ for $\{a,b,c\}$ and use similar notation for pairs
+and four-sets.
+
+For a family $\F$ of four-sets put $L_x=\{abc:xabc\in\F\}$
+and $p_x=\nu(L_x)$. The graph of a pair $xu$ has edges $ij$
+with $xuij\in\F$. It has just the endpoints of its edges as
+vertices. Call a graph \emph{irreducible} if no nonempty matching
+$J$ admits a set of at most $|J|$ vertices meeting every edge
+outside $J$ incident to an end of $J$.
+
+\heading{Theorem 1}
+\emph{Fix an active point $x$. Suppose $\tau(L_x)>2p_x$ and every
+nonempty graph of a pair through $x$ is irreducible. Choose any
+$v\ne x$ and any packing $P$ in $L_v$. Delete the rows through
+$v$ and all rows containing a member of $P$. The number $r_x$ of
+remaining rows through $x$ satisfies}
+\[
+                         79r_x\ge 14p_x+62 .
+\]
+\emph{If $\tau(L_x\ol M)>2|M|$ for every packing $M$ in $L_x$,
+then also $43r_x\ge12p_x+24$.}
+\newpage
+\sect{2}{A bound for triples}
+
+The earlier persistence theorem~\cite[Section 3]{active} ruled out
+$r_x=0$ when $58p_x+29>57|P|$, in particular when the point
+of deletion minimizes the link packing number. Its hypothesis
+on maximum packings at $x$ implies $\tau(L_x)>2p_x$ by monotonicity.
+Theorem~1 removes the size comparison. We prove it by bounding
+the cost of a cover of a single triple family.
+
+Let $T$ be a nonempty family of triples with $p=\nu(T)$.
+For every active $u$ suppose the graph $G_u$ with edges $ij$
+such that $uij\in T$ is irreducible. Fix a point $v$, possibly
+inactive. In the graph $G_v$ take an arbitrary matching $A$ of
+size $d$, using the empty graph if necessary. Let $W$ be the set
+of active points other than $v$. Call the ends of $A$ paired and
+the other $b$ points of $W$ free. Put
+\[
+ \begin{split}
+ U&=\{B\in T:v\notin B,\ \text{no edge of } A \text{ lies in } B\},\\
+ s&=|U|,\qquad e=s-\nu(U).
+ \end{split}
+\]
+Taking $vij$ for each $ij\in A$ and adjoining a maximum packing
+of $U$ proves $d+s\le p+e$.
+
+\heading{Theorem 2}
+\emph{With this notation,}
+\[
+                      62\tau(T)+2b\le110p+79e . \tag{1}
+\]
+\emph{If $\tau(T\ol M)>2|M|$ for every packing $M$ in $T$, then}
+\[
+                             12p+24\le43e . \tag{2}
+\]
+
+\heading{Deduction of Theorem 1}
+Apply Theorem~2 with $T=L_x$ and $A=\{ij:xij\in P\}$.
+The packing property of $P$ makes $A$ a matching in $G_v$.
+A surviving row $xB$ requires $B\in U$. Conversely, for $B\in U$
+the only triple of $P$ that could be contained in $xB$ is $B$
+itself. Hence $r_x=s-|P\cap U|\ge e$. The first assertion follows
+from (1) and $\tau(T)\ge2p+1$. The second follows from (2).\done
+
+The proof of Theorem~2 occupies Sections 3--7. Section 8 verifies
+the hypotheses for the two applications.
+\newpage
+\sect{3}{Graph facts}
+
+We give the graph arguments used below, including the tree
+inequality of~\cite[Section 28]{tight}. Graphs are finite and
+simple. Before a deletion we keep only active vertices. After a
+deletion we count isolated vertices as trees.
+
+\heading{Lemma 3}
+\emph{Every component of a nonempty irreducible graph has minimum
+degree at least two and at least five vertices. Removing a nonempty
+vertex set $S$ leaves fewer than $|S|$ tree components.}
+
+\heading{Proof}
+A leaf edge and its non-leaf end give a reduction, taking either
+end for an isolated edge. On at most four vertices two disjoint
+edges give a reduction by taking both edges and buying the ends
+of one. Without two disjoint edges a component of minimum degree
+two is a triangle, reduced by one edge and the opposite vertex.
+
+Every nonempty independent set $I$ satisfies $|N(I)|>|I|$.
+Otherwise choose one maximizing $|I|-|N(I)|\ge0$. Hall's theorem
+matches $N(I)$ into $I$. Indeed a deficient subset of $N(I)$
+would allow us to delete its neighbours from $I$ and strictly
+increase the difference. Buying $N(I)$ for that nonempty matching
+is a reduction.
+
+Suppose there are at least $|S|$ tree components after deleting
+$S$, and select $|S|$ of them. In each with a perfect matching,
+take that matching. It is unique since the tree has no cycle.
+Deleting the matching edges therefore lowers the matching number.
+By K\H onig's theorem we can meet the remaining edges inside the
+tree with at most the matching size minus one vertices.
+
+In each other tree start at an exposed vertex of a maximum
+matching and follow alternating paths beginning with an unmatched
+edge. The vertices reached at even distance, including the root,
+are independent and have one fewer neighbour inside the tree
+than their number. Indeed each reached odd vertex is matched
+onwards, since an augmenting path is impossible, and corresponds bijectively
+to a non-root even vertex. Every reached even vertex can be
+exposed by switching its path.
+
+For any $j>0$ such trees the union of their even sets thus has
+at least $j+1$ neighbours in $S$. By Hall's theorem assign distinct
+vertices of $S$ to the trees, each adjacent to an exposable
+vertex. Take a maximum matching leaving it exposed and add the
+assigned edge. Cover the internal edges at the original matching
+cost by K\H onig's theorem. Each tree saves one vertex, so we can buy $S$ and obtain a reduction.\done
+\newpage
+\sect{4}{Degrees after two types of deletion}
+
+\heading{Small orders}
+In an irreducible graph on five vertices the minimum degree is
+at least three. Otherwise let $x$ have neighbours $a,b$ and
+non-neighbours $c,d$. If $cd$ is an edge, take it with $xa$
+and buy $a,b$. If not, $c,d$ must both see $a,b$, so take
+$xa,cb$ and again buy $a,b$.
+
+On six vertices the minimum degree is at least four. By strict
+expansion in Lemma~3 no three vertices are independent. If $x$
+has two non-neighbours $y,z$, then $yz$ is an edge. If the
+other four vertices admit a perfect matching, add $yz$ to it
+and buy the three vertices outside $\{x,y,z\}$. Otherwise these
+four induce a triangle and an isolate $w$, since neither three
+independent vertices nor two disjoint edges are possible.
+Here $w$ sees $y,z$ and $x$ lies on the triangle. By connectedness
+some edge, say $zq$, goes to the triangle. Take $wy,zq$ and the
+edge of the triangle opposite $q$. Buying the three vertices
+outside $\{x,w,y\}$ gives a reduction.
+
+\heading{Local counts}
+Write $\Gamma=G_v\ol A$ with all of $W$ retained as vertices.
+For $u\in W$ let $h_u$ count triples of $U$ through $u$. In
+$G_u$ remove $v$ if present and, for paired $u$, also its partner.
+Let $n'$ be the remaining order. An edge survives precisely when its triple avoids $v$ and any partner of $u$. If the triple contains an edge of $A$, this must therefore be the edge opposite $u$. The remaining edges are $k$
+edges of $A$ together with the $h=h_u$ edges from $U$. In
+particular $2k\le n'$ and $\deg_\Gamma(u)\le n'$.
+
+For paired $u$ the removed vertices form an edge. We have
+$k\le h$, since otherwise those $k$ edges and the removed edge
+give a reduction by buying both removed vertices and one end
+of each of the $h$ edges. By Lemma~3 there is at most one tree
+component. Thus
+\[
+                  3\le n'\le k+h+1\le 2h+1 .
+\]
+For free $u$ no tree component remains, by Lemma~3 or by minimum
+degree if $v$ was absent. Hence
+\[
+                   4\le n'\le k+h\le n'/2+h .
+\]
+In particular $n'\le2h$. Paired points have $h\ge1$ and free
+points have $h\ge2$.
+\newpage
+\sect{5}{Choosing points to omit from a cover}
+
+Call a paired point with $h=1$ \emph{low}. There are $\ell$ low
+points. Write $F_i$ for the free points with $h=i$, and $t_i=|F_i|$.
+
+\heading{Low points}
+For a low $u$ the graph remaining in Section~4 has exactly
+three vertices, with one edge of $A$ and one edge from $U$.
+The two edges form a path. Thus $u$ has at most one
+neighbour in $\Gamma$ outside its unique triple in $U$, and that
+neighbour, if present, is paired. The triple contains at most one
+free point.
+
+On the low points, the edges of $\Gamma$ not lying in a triple
+of $U$ therefore form a matching. Make a second matching by
+choosing one pair of low points in every triple of $U$ with
+at least two low points. This works since each low point is in
+only one triple of $U$. The union of two matchings is bipartite,
+as cycles must alternate. Fix a two-colouring and select one
+of its two classes, giving both choices equal weight.
+
+\heading{Free points}
+Select all of $F_2$. For such a point $u$ we have $n'=4$ and
+$k=2$. The two edges from $U$ form a matching, since otherwise
+the two edges of $A$ admit a reduction by buying $v$ and the
+common end. All four vertices are paired, so $u$ has no free
+neighbour in $\Gamma$.
+
+For $u\in F_3$, if any free point remains in its graph then
+$k=1$ and $n'=4$. Indeed $2k+1\le n'\le k+3$ and $n'\ge4$.
+The alternative $k=2$, $n'=5$ gives just five edges on the
+remaining vertices. Their minimum degree would be at least
+three by the small orders in Section~4, whether or not $v$ was
+present. With $k=1$ we have a four-cycle by minimum degree two
+after removing $v$, and $v$ was adjacent to all four vertices.
+The cycle consists of $ab$ in $A$ and $ac,cd,db$ from $U$.
+
+Consequently any free neighbour of $u$ in $\Gamma$ occurs
+in precisely two triples of $U$ with $u$. If $u$ has two
+neighbours $c,d$ in $F_3$, they are also adjacent in $\Gamma$
+by $ucd\in U$ and the cycle at $c$. Hence $\Gamma[F_3]$ has
+only singletons, edges and triangles as components. Select all
+of $F_3$ except one vertex per triangle.
+\newpage
+\sect{6}{Paying for two kinds of triples at once}
+
+A family of $s$ triples with packing number $s-e$ can be covered
+by at most $s-e/2$ pairs. Repeatedly take two remaining triples
+with a common pair and pay that pair for the two. At most $s-e$
+triples remain when this stops, each costing one. We use this
+estimate for $U$, with some pairs prescribed in advance.
+
+Let $\alpha$ denote the independence number of $\Gamma$. Define
+the saving $\beta$ by
+\[
+             \tau(T)=3d+b+s-e/2-\beta .
+\]
+Buying the $d$ pairs of $A$ covers every triple containing one.
+For any selected set $S\subseteq W$, buy $vu$ for each unselected
+$u\in W$ with a neighbour in $\Gamma$, at cost at most $2d+b-|S|$.
+What remains is to cover $U$ and to buy the edges of $\Gamma[S]$
+for the corresponding triples through $v$. Taking a largest
+independent set gives $\beta\ge\alpha$.
+
+Now take the selection of Section~5 and buy the edges of
+$\Gamma[S]$. Each such edge between free points pays for two
+triples of $U$. These edges form a matching, so the pairs of
+triples are disjoint. None of these triples contains a low point.
+Every other edge bought in $\Gamma[S]$ has a low end and pays for
+its unique triple in $U$. Distinct purchases here pay for distinct
+triples, since no triple containing a low point can have all three
+points selected.
+
+Call a triple isolated if it shares no pair with another triple
+in $U$. Removing it leaves $e$ unchanged. Removing any one triple
+decreases $e$ by at most one. Thus paying for two triples with
+one pair, or for one isolated triple, entails no loss in the
+estimate $s-e/2$ applied to the remainder. Each other single payment loses at most $1/2$.
+Indeed if $i$ isolated triples, $2j$ triples in pairs and $m$ other singles have been paid for, the remaining packing deficit is at least $e-2j-m$. The total cost for $U$ is at most
+\[ i+j+m+(s-i-2j-m)-(e-2j-m)/2=s-e/2+m/2. \]
+
+A triple paid for using two lows, or a low and a point of $F_2$,
+is isolated. Every pair in it contains a low point or a free point whose two triples in $U$ share no pair. For $u\in F_3$ a non-isolated single payment requires
+a low leaf in the three-edge graph of $U$ at $u$ whose neighbour
+has degree at least two. There are at most two such leaves.
+Three would force a star, impossible since deleting its centre
+and $v$ from $G_u$ would leave a matching on at least three
+vertices, contrary to Lemma~3.
+\newpage
+Each potential low leaf is selected with probability $1/2$.
+Hence each selected $u\in F_3$ costs at most $1/2$ in expected
+loss. In a triangle of $\Gamma[F_3]$ every triple of $U$ through
+each of its vertices has at least two free points, by the cycle
+description. Thus no such loss occurs there. The two selected
+points per triangle contribute two units together. Averaging the
+two choices in Section~5 gives
+\[
+             \beta\ge \ell/2+t_2+t_3/2 .                         \tag{3}
+\]
+
+\sect{7}{The estimates}
+Put
+\[
+ X=\sum_{u\ \mathrm{paired}}(h_u-1),\qquad
+ Y=\sum_{u\ \mathrm{free}}(h_u-2),\qquad R=X+Y.
+\]
+We have $3s=2d+2b+R$. Since $\ell\ge2d-X$ and
+$2t_2+t_3\ge2b-Y$, (3) gives
+\[
+ C=2\beta+R-2d-2b\ge0,\qquad B=2\beta+X-2d\ge0 .
+\]
+Taking each point that precedes all its neighbours in a uniform
+random ordering of $W$ gives an independent set. Each point $u$ has probability $1/(1+\deg_\Gamma(u))$ of preceding its neighbours. Taking expectations and using Section~4 gives
+\[
+ \alpha\ \ge\sum_{u\in W}\frac{1}{1+\deg_\Gamma(u)}
+         \ \ge\sum_{u\in W}\frac{4-h_u}{12}.
+\]
+Indeed for $h_u=1,2,3$ the left summands are at least
+$1/4,1/6,1/8$ respectively, and for $h_u\ge4$ the right summand
+is nonpositive. Hence $A_0=12\alpha+R-6d-2b\ge0$.
+
+To prove (1) use $\beta\ge\alpha$ and the identity
+\[
+\begin{aligned}
+ &2\bigl(55(d+s)-31(3d+b+s-\beta)\bigr)\\
+ &\hspace{12mm}=13C+3A_0+36(\beta-\alpha)+2b .
+\end{aligned}
+\]
+Substituting the definition of $\beta$ and $d+s\le p+e$ gives
+$62\tau(T)+2b\le110p+79e$, as claimed.
+\newpage
+\heading{An independent set of low points}
+We need $3\alpha\ge\ell$. The graph induced by the low points
+has maximum degree at most three. In a component containing a
+vertex of degree at most two, greedily use three colours in order
+of decreasing distance from that vertex. Each earlier point has
+at least one neighbour still to come, so this succeeds.
+
+In a cubic component every point sees all three possible neighbours
+described in Section~5. In particular it sees both other points
+of its unique triple in $U$. These triples partition the component
+into triangles, and the edges joining them form a matching.
+Assign to each triangle a distinct incident matching edge by
+Hall's theorem. Any $j$ triangles have $3j$ incidences and hence
+at least $3j/2$ incident edges. The endpoints chosen in their
+respective triangles form an independent set. This proves
+\[
+                         H=3\alpha+X-2d\ge0 .
+\]
+
+\heading{Counting repeated pairs}
+Let $Q$ be a maximum packing of $U$. In each triple of $U\ol Q$
+mark the two ends of one pair shared with a triple of $Q$.
+Any marked point belongs to a triple of $Q$, so it receives
+at most $h_u-1$ marks. Free points with $h_u=2$ cannot be marked
+by the matching property in Section~5. For $h_u\ge3$ we have
+$h_u-1\le 2(h_u-2)$. Consequently
+\[
+                         K=X+2Y-2e\ge0 .
+\]
+
+\heading{The additional hypothesis}
+Assume now that $\tau(T\ol M)>2|M|$ for every packing $M$ in $T$.
+By monotonicity a maximum packing gives $\tau(T)\ge2p+1$. Take also the packing
+of size $d+s-e$ formed from $A$ and $Q$ as in Section~2. After
+omitting that packing, $A$, a vertex cover of $\Gamma$ lifted through $v$
+and one pair per triple in $U\ol Q$ cost at most $3d+b-\alpha+e$.
+Thus
+\[
+ \begin{split}
+ J&=2(3d+b+s-\beta)-e-4p-2\ge0,\\
+ V&=d+b+3e-2s-\alpha-1\ge0 .
+ \end{split}
+\]
+Using $3s=2d+2b+R$ finishes the proof of (2) by expansion,
+\[
+ 43e-12p-24=18V+3J+2H+2B+4K+C+A_0\ge0.
+ \qquad\square
+\]
+\newpage
+\sect{8}{Covering and decomposition}
+
+We verify the local hypotheses, including the stronger one, in two
+settings. Two rows are neighbours if they share a label. For a
+packing, its closed neighbourhood consists of its rows and all
+their neighbours.
+
+\heading{Corollary 4}
+\emph{The conclusion $43r_x\ge12p_x+24$ of Theorem~1 holds at
+every active $x$ for every deletion described there in each of
+the following settings.}
+\begin{itemize}
+\item $\F$ is inclusion-minimal with $\tau(\F)>3\nu(\F)$.
+\item On a fixed set of $n$ points, $\HH$ is a family of triples
+of minimum size $h$ subject to $h-3\nu(\F)>T_n$. Here $\F$ is
+the family of all four-sets having all four triples in $\HH$,
+and $T_n$ is the greatest size of a triple family on the same
+points containing no such four-set.
+\end{itemize}
+
+\heading{Proof}
+In either case the closed neighbourhood of any packing of
+$j>0$ four-sets costs more than $3j$ triples to cover. In the
+first case, after removing the closed neighbourhood the packing
+number is at most $\nu(\F)-j$. Minimality would give a cover
+of the remainder at cost at most $3(\nu(\F)-j)$.
+
+In the second case, if the neighbourhood cost at most $3j$,
+delete those covering triples from $\HH$, using only triples
+contained in rows of the neighbourhood. All surviving four-sets avoid
+the neighbourhood and no four-set is created. The new family
+of triples is strictly smaller, and its size minus three times
+its new packing number of four-sets is still at least
+$h-3\nu(\F)>T_n$. This contradicts the choice of $\HH$.
+
+Take any nonempty packing $M$ in $T=L_x$. If $2|M|$ pairs
+suffice for $T\ol M$, buying those pairs lifted through $x$
+and the triples of $M$ covers the closed neighbourhood of the
+lifts of $M$. Indeed a neighbour avoiding $x$ must contain the
+opposite triple. This is impossible by the preceding argument.
+For empty $M$ the strict inequality holds since $T$ is nonempty.
+\newpage
+Finally, if the graph of $xu$ had a reduction with matching
+$J$ and vertex set $Z$, take the packing of $xuij$ for
+$ij\in J$. Buy $xij,uij$ for each such edge and $xuz$ for each
+$z\in Z$. These triples cover the packed rows and their neighbours.
+A neighbour through both $x,u$ has its remaining edge incident
+to an end of $J$, and a neighbour missing either point contains
+one of the first two types of triples. This costs at most $3|J|$,
+again impossible. Theorem~1 applies.\done
+
+In the second setting a maximum packing of four-sets uses
+$4\nu(\F)$ triples. Taking the packed tetrahedra and all unused
+triples as single parts gives $h-3\nu(\F)$ parts. Thus this
+setting concerns exactly the rank-three decomposition bound
+of Erd\H os and Sauer~\cite{erdos}. The argument gives a necessary
+condition on a minimal obstruction. It places no hypothesis on
+the links of the surviving family.
+
+\sect{9}{Sources and verification}
+
+This article strengthens the persistence statement of~\cite{active}.
+The link argument in Section~8 follows the reduction method of
+Davis and contributors~\cite{davis}. We include the small-order bounds of~\cite[Section 2]{nine}
+and the graph inequality of~\cite[Section 28]{tight}. The proof is independent of the accompanying
+finite checks. The repository provides the source, tests and a
+Lean check of the arithmetic implications.
+
+\begin{center}
+\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}
+\quad$\cdot$\quad
+\href{https://github.com/Javilop/erdos-719/tree/main/supplements/persistence}{Article files}
+\end{center}
+Javi Lopez used OpenAI Codex (GPT-6) extensively in the research,
+proof development, checking, programming and writing.
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{active} J. Lopez,
+\href{https://github.com/Javilop/erdos-719-active-points/blob/85f60db9339614b4ae4e3e0ee00d597688df08da/paper.pdf}{Persistence of active points in tetrahedron packings}, 19 December 2026.
+\bibitem{tight} J. Lopez,
+\href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\bibitem{davis} C. Davis and contributors,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H os--Sauer}, 12 December 2026.
+\bibitem{nine} J. Lopez,
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}, 17 December 2026.
+\bibitem{erdos} P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}, Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\end{thebibliography}
+\endgroup
+\end{document}

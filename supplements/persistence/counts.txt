@@ -1,0 +1,7 @@
+Both coefficient identities verified.
+Order 2 irreducible labelled graphs 0 local splits 0
+Order 3 irreducible labelled graphs 0 local splits 0
+Order 4 irreducible labelled graphs 0 local splits 0
+Order 5 irreducible labelled graphs 26 local splits 2396
+Order 6 irreducible labelled graphs 76 local splits 22582
+Six-point families 271 matching cases 6022 colour pairs 6022
