@@ -1,0 +1,25 @@
+84 pairs of nonadjacent forest leaves in a triple
+274 sibling pairs, end
+34 sibling pairs, several
+52 sibling pairs, terminal
+64 sibling pairs, short
+48 sibling pairs, marked
+472 sibling pairs in total
+Long-end check and five negative controls
+113 local pieces, 17101 checked strategies
+8 negative controls for the local rules
+Six negative controls for table arithmetic
+Ordinary arms 84, root unions 4203 and 3815, whole branches 41
+Short paths P Q C D 73554 49284 40804 66450
+Long paths T pieces 6, first pairs 27005, requiring last 154, last tests 8360
+Long paths U pieces 2, first pairs 9295, requiring last 0, last tests 0
+Long paths H pieces 4, first pairs 18590, requiring last 239, last tests 20215
+Long paths N pieces 24, first pairs 73260, requiring last 29, last tests 2465
+Long paths O pieces 8, first pairs 24420, requiring last 26, last tests 2210
+Inductive closure verified
+Order 5, 21 matchings, 1/0=2 2/0=3
+Order 6, 57 matchings, 1/0=2 1/1=2 1/2=2 2/0=2 2/1=3 2/2=4 3/2=4
+Order 7, 164 matchings, 1/0=2 1/1=2 2/0=3 2/1=4 2/2=4 3/1=4 3/2=5
+720 distinct ordered differences for L=9, q=157
+Four connected rows on eight points with first row fixed, tests and forest sizes 7770 [(4, 18), (5, 1368), (6, 2280), (7, 4104)]
+Seven-point example, all 81 choices contain a cycle

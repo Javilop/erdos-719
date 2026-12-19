@@ -1,0 +1,4 @@
+'ForestCovers.weaken' depends on axioms: [propext, Quot.sound]
+'ForestCovers.adjust' depends on axioms: [propext, Quot.sound]
+'ForestCovers.join' depends on axioms: [propext, Quot.sound]
+'ForestCovers.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1204 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{blue}{HTML}{153D53}
+\definecolor{green}{HTML}{006254}
+\definecolor{tint}{HTML}{E8F4F2}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,citecolor=green]{hyperref}
+\hypersetup{pdftitle={Forest covers of triples and four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.075}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\noindent{\color{green}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{blue}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{blue}Forest covers}
+\fancyfoot[L]{\small\color{blue}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\supplement}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/forest-covers}{supplement}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mad}{\operatorname{mad}}
+\newcommand{\om}{\mathbin{\setminus}}
+\newcommand{\lab}[1]{\texttt{#1}}
+\newcommand{\gap}{\mathbin{\setminus}}
+\newcommand{\elist}{\mathcal L}
+\newcommand{\tableA}{\mathcal A}
+\newcommand{\tableJ}{\mathcal J}
+\newcommand{\tableL}{\mathcal A_0}
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{blue}
+Forest covers of triples and four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\smallskip
+\heading{Abstract}
+We prove the bound $\tau\le 2\nu$ for a family of triples if,
+after discarding the triples through one point, every remaining
+triple contains an edge of a fixed forest. It follows that
+$\tau\le 3\nu$ for four-sets covered by the edges of a forest.
+It also suffices to have a maximal packing in which every nonempty
+subfamily of $s$ rows occupies at least $2s+1$ points. For a maximum packing we give a test requiring
+only $2s$ points in each component of $s$ rows joined by shared pairs.
+We give
+examples with unbounded multiplicities, dense point links and no
+matching reduction in any active pair link. The proof uses
+a finite certificate for an induction on trees.
+
+\sect{1}{The forest condition}
+In a finite family of $k$-sets call a member a \emph{row} and a
+$(k-1)$-set a \emph{label}. Rows touch if they share a label,
+so a row touches itself. A packing consists of mutually
+non-touching rows. Write $\nu$ for the largest packing size
+and $\tau$ for the least number of labels covering all rows
+by inclusion. A \emph{reduction} consists of a nonempty packing
+$P$ and at most $(k-1)|P|$ labels covering all rows touching $P$.
+
+\heading{Theorem 1}
+Let $\HH$ be a family of triples. Suppose there is a point $a$
+and a forest $D$ on the other points such that every triple
+avoiding $a$ contains an edge of $D$. If $\HH$ is nonempty it has
+a reduction. In particular $\tau\le2\nu$.
+
+\heading{Corollary 2}
+A family of four-sets in which every row contains an edge of the
+same forest has $\tau\le3\nu$.
+
+A reduction can be repeated here because deleting rows preserves
+the hypotheses. At each step delete exactly the rows touching the
+packing. The packings combine and the costs add. The conjecture
+for unrestricted triples and four-sets appears in Aharoni and
+Zerbib~\cite[Conjectures 1.2 and 1.10]{az}. Section~18 gives the
+passage to four-sets and the application to Erd\H{o}s--Sauer.
+
+\heading{Plan of proof}
+First consider the links at leaves of $D$. Without a reduction,
+each such link would have one of two forms, based on a path of
+three or five points. We show that these paths can overlap only
+in controlled ways. This gives another forest in which an
+induction with four boundary labels suffices. Sections~19--20A
+derive tests on packed rows. Sections~21--23 give examples and
+Section~24 explains the finite verification.
+
+\newsec{2}{Links and matching reductions}
+Suppose for a contradiction that a nonempty $\HH$ as in
+Theorem~1 has no reduction. Use only points that occur in a
+triple, retaining $a$ even if unused. We concatenate points for
+sets and write $v+J$ for adjoining $v$ to each set in $J$.
+The link $\Gamma_v$ at an active point $v$ has edges $ij$ for
+$vij\in\HH$, with their endpoints as vertices.
+
+\heading{Matching test}
+A matching reduction of a graph is a nonempty matching $J$ and
+at most $|J|$ vertices meeting every edge outside $J$ incident
+to an endpoint of $J$. No link admits one. Indeed, if $C$ is
+the vertex set used in this test, pack $v+J$ and buy the pairs
+in $J$ and $v+C$. This is the neighbourhood form
+of the graph reduction in~\cite{puleo,tight}.
+
+\heading{Expansion}
+Every nonempty independent set $I$ in a link satisfies
+$|N(I)|>|I|$~\cite[Section~28]{tight}. Otherwise maximize
+$|I|-|N(I)|\ge0$. Hall's criterion matches $N(I)$ into $I$.
+If some $S\subseteq N(I)$ had fewer than $|S|$ neighbours
+in $I$, dropping those neighbours from $I$ would increase
+the difference. Buying $N(I)$ now gives a matching reduction.
+For Hall's criterion, start at unmatched vertices on the side
+to be saturated in a largest matching and follow unmatched
+edges out and matched edges back. Reaching an unmatched vertex
+on the other side augments the matching. Failing that, the
+reached vertices on the starting side outnumber their neighbours.
+
+\heading{Small orders}
+Every link has minimum degree at least two by expansion.
+A triangle reduces by one edge and the opposite vertex. At order
+four minimum degree two gives a perfect matching, and the graph
+left on removing this matching is contained in a four-cycle.
+Hence every link has order at least five.
+
+At order five the complement is a matching. Indeed if $p$ misses
+$q,r$, expansion forces $qr$. Match $qr$ and an edge at $p$.
+The two vertices outside $p,q,r$ cover the rest.
+
+\newsec{3}{Deleting two exceptional vertices}
+\heading{Lemma 3}
+Suppose that removing at most two vertices from a link leaves a
+forest. There are exactly two removed vertices $a,b$. The forest is
+a path, with one of two forms for the whole link.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item On a three-point path $v,z,w$ the only missing pairs are
+$vw$ and possibly one of $ab,az,bz$.
+\item On a five-point path $v,z,r,s,w$ the only edges besides
+the path are the eight between $\{a,b\}$ and $\{v,z,s,w\}$.
+\end{itemize}
+
+\heading{Proof}
+Write $T$ for the forest, including isolated vertices, $n$
+for its order and $k$ for its largest matching size. A forest
+has a vertex cover of size $k$. One can repeatedly choose a
+leaf edge for the matching and its non-leaf endpoint for the
+cover, removing both endpoints. For an isolated edge use either
+endpoint for the cover. The resulting matching and cover have
+equal sizes, proving optimality. Thus $T$ has an independent set
+of size $n-k$. By expansion $n\le2k+1$.
+
+If $n=2k$, a perfect matching $J$ in $T$ leaves at most $k-1$
+edges. Thus one exceptional vertex or none would give a matching
+reduction. With two exceptional vertices, $T-J$ needs a matching
+of size at least $k-1$, since otherwise a vertex cover of it together
+with the exceptional vertices suffices. So $T$ consists precisely
+of two matchings with $2k-1$ edges in total. It is a path.
+
+If $n=2k+1$, both exceptional vertices are needed by expansion.
+Some maximum matching of $T$ exposes a neighbour of an exceptional
+vertex. To see this, start at the one exposed vertex and follow
+alternating paths, beginning with an unmatched edge. The vertices
+at even distance are independent, with exactly one fewer neighbour
+in $T$. Indeed the odd vertices are matched to their even
+successors, and the forest has no additional edges among the
+reached vertices. Expansion supplies neighbours at both exceptional
+vertices. Reversing an alternating path exposes its even endpoint.
+
+\newsec{4}{Excluding paths of even order}
+In the odd case just considered, extend the matching by the edge
+from its exposed point to an exceptional vertex. The original
+$k$ edges must leave a matching of size $k$ in $T$, since
+otherwise the two exceptional vertices and a cover of the rest
+would cost at most $k+1$. Again $T$ is the union of two matchings
+with $n-1$ edges, a path.
+
+Label the path $1,\ldots,n$ in order. Take $n=2k$, so $k\ge2$.
+The exceptional vertices $a,b$ cannot be adjacent. Adding $ab$
+to the perfect matching of the path would let us buy $a,b$
+and one endpoint of each of the $k-1$ other path edges.
+
+Suppose an odd $i$ and a later even $j$ have neighbours at
+different exceptional vertices. Match them to those vertices
+and match the rest of the path perfectly. If $(i,j)\ne(1,n)$,
+this uses some edge of the original perfect matching, the unique
+one in the path. So the remaining path edges have matching number
+at most $k-1$. Buying $a,b$ and a cover of these edges gives a
+matching reduction. Thus the only possible choice is $(1,n)$.
+
+Each endpoint has an exceptional neighbour by minimum degree.
+If both meet $a$, the preceding argument with $1$ or $n$ prevents
+$b$ from meeting an interior vertex. So $b$ meets both endpoints
+and by symmetry $a$ has no interior neighbour either. This
+contradicts expansion for $\{a,b\}$.
+
+We can now name $a,b$ so that $1$ meets only $a$ among them and
+$n$ meets only $b$. Inside the path $a$ meets only even positions,
+$b$ only odd positions, and all neighbours of $a$ precede all
+neighbours of $b$. Both have interior neighbours. Let $j$ be the
+last neighbour of $a$. Match
+\[
+             a1,\quad 23,\quad 45,\quad\ldots,\quad(j-2)(j-1)
+\]
+where the path pairs start at $2$ and end before $j$.
+Buy the even positions from $2$ through $j$. Every remaining
+edge incident to the matching is covered, a contradiction.
+
+\newsec{5}{The two odd paths}
+At $n=3$ Section~2 gives the first form of Lemma~3.
+Take $n=2k+1\ge5$. A maximum matching of the path can expose
+any specified interior odd position. Its removal leaves $k$
+edges, two adjacent at the exposed vertex. Thus $ab$ and all
+edges from the exceptional vertices to interior odd positions
+are absent. Any such edge would extend the chosen matching,
+and both exceptional vertices and a cover of the remaining path
+edges would suffice.
+
+Both endpoints meet both exceptional vertices. For example, if
+$n$ meets only $a$, match $12,34,\ldots,(2k-1)(2k)$ and $na$.
+Buy the even positions and $1$. These cover the rest. Also $2k$
+has an exceptional neighbour, since otherwise for the same
+matching one could buy $1,n$ and the even positions through
+$2k-2$. Reflecting gives the assertion at the other end.
+
+For $n\ge7$, take $a1,b2$, renaming the exceptional vertices
+if necessary. On $3,\ldots,n$ take a maximum matching exposing
+$5$. The selected path edges include $34,67$. Every maximum
+matching of the full path contains one of these, since it exposes
+one odd point and matches consecutive pairs on either side.
+Hence both exceptional vertices and a cover of the remaining
+path edges cost at most $k+1$, giving a reduction.
+
+Finally at $n=5$, if $2$ misses $b$, match $23,1a,5b$ and buy
+$1,4,a$. This forces both edges at $2$ and by reflection at
+$4$. This proves Lemma~3.\hfill$\square$
+
+\heading{Extra restriction}
+If the second form occurs at $x$, none of $a12,b12,a45,b45$
+can be a triple of $\HH$. For instance if $a12$ is present,
+pack
+\[
+              a12,\quad x1b,\quad x23,\quad x5a.
+\]
+Buy the three pairs of $a12$, the pairs $1b,23,5a$ and $x4,xb$.
+Every touching triple through $x$ is covered, and every packed
+pair outside $x$ has been bought. Symmetry gives the other cases.
+
+\newsec{6}{Leaves and the choice of a parent}
+No active point outside $a$ is isolated in $D$, since deleting
+$a$ when present from its link would leave a forest.
+For any leaf $x$ with neighbour $b$ in $D$, deleting $a,b$
+when present from $\Gamma_x$ leaves a subgraph of $D$. By
+Lemma~3 both are present. Write $P_x$ for the remaining path,
+calling it short or long according as it has three or five
+points.
+
+\heading{Lemma 4}
+Two leaves of $D$ not adjacent in $D$ occur in no common triple.
+
+\heading{Proof}
+Let the leaves be $x,x'$ with neighbours $b,d$. If they occur
+together, $x'$ lies on $P_x$ and is an endpoint, followed by
+$d$. Similarly $P_{x'}$ starts at $x,b$. In particular $b\ne d$.
+The triples containing both leaves have their third point in
+$\{a,b,d\}$ and all three are present.
+
+Here and in Lemma~5 we give the precise finite test used in
+the proof. Fix both path lengths and the choice of missing edge
+at each short path, including the choice of none. Give the
+first path distinct names. In the second, after the prescribed
+first two points, use an unused point in the first path's tail
+or a fresh point, with fresh names assigned in order.
+Discard choices whose union of path edges has a cycle.
+This gives 84 choices.
+
+For each choice form the two lists of triples from Lemma~3.
+Try all packings from the two lists omitting triples with both
+leaves. Pay all packed pairs outside the leaves, one per packed
+triple. Find a cover of the remaining touching triples by
+branching on the three pairs of any uncovered triple. All
+84 choices have a nonempty packing with the extra cost at
+most the packing size. This is a reduction. The test is in
+\lab{checks/links.py} of the \supplement{}.\hfill$\square$
+
+There is a component of $D$ with at least three points since a
+leaf gives a path. Thus for the forest $D'$ obtained by removing
+all leaves, some component has an edge. Indeed the path of a
+leaf with a non-leaf parent lies in $D'$ by Lemma~4.
+
+\newsec{7}{Paths associated with one parent}
+Fix a leaf $y$ in a nontrivial component of $D'$, and call its
+neighbour there $c$. The set $X$ of leaves of $D$ with parent
+$y$ is nonempty. Put $F=D-(X\cup\{y\})$. Every $P_x$ for
+$x\in X$ is in $F$. No two points of $X$ occur in a common
+triple.
+
+\heading{Lemma 5}
+For distinct $x,x'\in X$ the paths have disjoint sets of
+endpoints and at most one common edge. A terminal edge of a
+long path belongs to no other path. Two short paths have no
+common edge. A short path sharing an edge with a long one has,
+after orientation, the form
+\[
+                r,z,t \qquad\text{against}\qquad v,z,r,s,w.
+\]
+In this case the only optional omission in the short link is $ay$.
+
+\heading{Proof}
+Use the same finite test as in Section~6 with no prescribed
+points. Name the first path, then use an unused point from
+that path or a fresh point at each position of the second.
+Use $y$ as the common parent, and keep only unions that are
+forests. For each of the following tests count a choice only
+when it has passed all earlier tests. The last column gives
+the number for which the packing and cover search succeeds.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Violation & Choices & Reductions\\
+\midrule
+A common endpoint & 274 & 274\\
+Two or more common edges & 34 & 34\\
+A terminal edge of a long path shared & 52 & 52\\
+An edge shared by short paths & 64 & 64\\
+Wrong short orientation or omission & 48 & 48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This proves Lemma~5.\hfill$\square$
+
+Two long paths sharing an internal edge may have different middle
+points. We will work with a tree on the edges of the original
+forest to allow such configurations.
+
+\newsec{8}{The graph of central turns}
+Form a graph $L$ on the edges of $F$ used at central turns.
+For each $x\in X$, take the middle three points $u,v,w$ of
+$P_x$ and add an edge of $L$ joining $uv$ to $vw$.
+
+\heading{Lemma 6}
+The graph $L$ is a forest.
+
+\heading{Proof}
+A cycle would use distinct edges of $F$ with consecutive ones
+meeting. All meetings would have to be at the same vertex $v$.
+Indeed, in the cyclic list of meeting points, a change of point
+traverses the corresponding edge of $F$. If any change occurs,
+the changes give a nonempty closed walk without a repeated
+edge in $F$.
+
+Orient the cycle. At each turn $u,v,w$ suppose the incoming pair
+$uv$ has been paid and supply $vw$ to the next turn. For the
+corresponding leaf $x$, use a matching $J_x$ of $\Gamma_x$ and
+a set $C_x$ of the same size as follows.
+\[
+\begin{array}{c|cc}
+     & J_x & C_x\\ \hline
+ \text{short} & \{vw,au\} & \{a,y\}\\
+ \text{long}  & \{vw\} & \{w\}
+\end{array}
+\]
+Pack $x+J_x$ and buy $J_x$ and $x+C_x$. The only other pair
+needed for contacts at $x$ is $uv$. In the long case $v$
+has only its two path neighbours in the link. The matchings
+are disjoint in edges, since outgoing edges are distinct and
+the extra edges at $a$ use distinct incoming neighbours of $v$.
+No triple contains two of the leaves. Adding these choices is
+a reduction.\hfill$\square$
+
+\heading{Blocks}
+For each component of $L$, take the corresponding edges of $F$
+and add the terminal edges of its long paths. These blocks are
+connected and disjoint in edges by Lemma~5. A block without a
+long path consists of one short path. Include as separate blocks
+any unused edges of $F$. The incidence graph between the blocks
+and the points of $F$ is a forest. A cycle would give a closed
+walk in $F$ using the paths inside the successive blocks, again
+with no edge repeated.
+
+\newsec{9}{The triples to be processed}
+Use the triples through $y$ and through the leaves in $X$.
+Every triple through $x\in X$ is given by Lemma~3, with
+exceptional points $a,y$. For triples through $y$ avoiding
+$X$, the two other points are either an edge of $F$ or include
+$a$ or $c$, since $y$ has no other neighbour in $D$ outside $X$.
+
+\heading{Pieces}
+We first process branches of the incidence forest with short
+paths and ordinary edges only, away from $c$. The root $u$ of
+a branch is a point of $F$. There are three operations.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item Begin at $u$ with any of $yau,ycu$ that are present.
+\item Attach a branch rooted at $v$ by a single ordinary edge
+$uv$, using the triple $yuv$.
+\item For a short path on $u,v,w$ attach branches at $v,w$.
+Include the entire list of triples through its leaf $x$
+and any triples through $y$ with the other two points an
+edge of this path.
+\end{itemize}
+
+Several attachments can be made at $u$. Ordinary edges $uv$
+with $yuv$ absent can be dropped, splitting the incidence
+forest. Ordinary edges at $c$ are also dropped since their
+triples are counted at the other point. Each $ycu$ will be
+assigned only once. When $cu$ belongs to a path block, we
+handle this triple there and omit it at $u$.
+
+\heading{The boundary}
+The only labels needed to combine branches at $u$ are
+\[
+                        ya,\quad yc,\quad yu,\quad au.
+\]
+Distinct branches use disjoint ordinary points except for the
+root. The pair $cu$ can occur in the initial piece and in a
+block using $cu$. The convention above keeps it within a
+single piece. Similarly $ac$ needs no coordination in these
+branches. Any label used by the packing that avoids all the
+chosen centres must be paid. The chosen centres are $y$ and
+the leaves whose complete lists we use.
+
+\newsec{10}{Meaning of the tables}
+Fix a piece consisting of some triples and a boundary of labels.
+An entry has two sets $Q,M$ of boundary labels. The labels in $Q$
+are already paid from outside. Those in $M$ are available for
+use by the local packing. A lower bound $d$ at this entry
+certifies that a packing and local payments exist with
+\[
+                    2\,|\text{packing}|-|\text{local payments}|\ge d
+\]
+subject to the following requirements.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item The local payments together with $Q$ cover every triple
+of the piece.
+\item Every boundary label used in the packing belongs to $M$.
+\item Every packed label avoiding the chosen centres is paid,
+locally or in $Q$. We may also require payment of specified
+other packed labels.
+\end{itemize}
+Each entry is a separate existence statement. An empty packing
+is allowed in these statements.
+
+The boundary at $u$ consists of the global pair of labels
+$(ya,yc)$ and the root pair $(yu,au)$. For the global labels
+we use only states with $M\subseteq Q$ on those labels. For
+the root labels all states are used. Thus a table has
+$3^2\cdot4^2=144$ entries.
+
+\heading{Finishing}
+For a nonempty piece, a bound $d\ge|Q|$ with $M=Q$ gives a
+reduction whenever the boundary and the prescribed payments
+account for all possible outside contacts. Indeed, pay $Q$
+as well. The packing cannot be empty since some triple is
+covered. When the root is internal and all triples through
+$yu$ have been included, we can allow both root labels to be
+used, retaining the condition $M=Q$ on the global labels.
+The label $au$ is always paid if used.
+
+For these tests, contacts outside the listed stars are covered
+by the payments of packed labels avoiding the centres. A label
+through a leaf cannot lead to an unlisted triple of its star.
+Thus only contacts at $y$ need to be accounted for at a cut.
+
+\newsec{11}{Calculating lower bounds}
+\heading{Union at a root}
+For two pieces sharing at most the four boundary labels, keep
+the same $Q$ and split $M$ between the pieces. Add their lower
+bounds. The packings combine since no shared label can be used
+twice. The union of the local payments costs at most the sum,
+and each piece is covered.
+
+\heading{Attaching a block}
+Take a packing in the local block and a set of payments
+covering the block. The payments must include all prescribed
+packed labels, in particular the ones outside the centres.
+Record the boundary labels required as payments and the
+boundary labels occupied by the packing. Its contribution
+to a lower bound is twice its packing size less the number
+of payments away from the boundary.
+
+At a child point $v$ to be made internal, try every set of
+grants in $yv,av$ containing the payments required there by
+the block. Subtract the size of that set. Give these grants
+to the attached branch, allowing it to use both labels except
+for any occupied by the block. Add its bound. Do this at
+each child. For $ya,yc$ retain the common grants, requiring
+them to include any global payments of the block. Split the
+available global labels among the attached branches after
+reserving those occupied by the block. An output root $u$
+is treated in the same way as the global boundary for
+requirements and occupations, allowing any $Q,M$ there.
+
+\heading{Taking maxima}
+Take the best bound found for each entry. One may increase
+availability or grants without decreasing a bound. Also a
+bound for $Q'$ with $Q'\supseteq Q$ is usable at $Q$ after
+subtracting $|Q'\gap Q|$ because the extra grants can be
+bought locally. All these rules preserve the meaning in
+Section~10. They require no assumption on realizability outside
+the piece.
+
+For example, the single edge piece $yuv$ can be packed with
+its exterior label $uv$ paid. It then contributes one unit
+and occupies $yu,yv$. Leaving it unpacked and requiring just
+$yu$ or just $yv$ as a grant contributes zero.
+
+\newsec{12}{The finite induction}
+\heading{Three flags}
+A table has flags $(h,e,\delta)$. The first records whether a short
+path occurs in the piece, the second whether $u$ is a path
+endpoint in it, and $\delta$ is the number of triples containing
+$yu$ in it, truncated at two. Unite flags by taking maxima for
+$h,e$ and truncated addition for $\delta$. Two endpoint flags at the
+same point are forbidden by Lemma~5. When forgetting a point,
+a count of exactly one is impossible by the minimum degree of
+the link at $y$.
+
+\heading{Replacing a table}
+A computed table can be replaced by any table with no larger
+entry, the same $\delta$, no larger $e$ and no smaller $h$. This
+retains a valid lower bound, still permits every continuation
+of the original piece, and ensures that a piece containing a
+short path still has $h=1$. The actual nonemptiness of the
+piece is used separately when applying the finishing test.
+
+\heading{Certificate}
+The file \lab{checks/tables.txt} lists three sets of bounds.
+\begin{center}
+\begin{tabular}{clr}
+\toprule
+List & Role & Tables\\
+\midrule
+$\tableA$ & Branch with an ordinary root & 85\\
+$\tableJ$ & One attachment before union at the root & 59\\
+$\tableL$ & Branch omitting $ycu$ at its root & 77\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are inductive bounds. It is enough to check closure,
+so no assertion is made that every listed table is realized
+by a branch.
+
+The four initial choices in Section~9 are bounded by $\tableA$,
+and the two omitting $ycu$ are also bounded by $\tableL$.
+A single edge with a branch from $\tableA$ gives an immediate
+reduction or is bounded by $\tableJ$ in all 84 eligible cases.
+Unions of $\tableJ$ with $\tableA$ or $\tableL$ similarly return
+to the corresponding branch list or give a reduction, in
+$4\,203$ and $3\,815$ cases respectively. The branch in such
+a union is nonempty because the attachment has a triple.
+
+\newsec{13}{Short paths in the induction}
+At an attachment on a short path, order its vertices in one
+of the first two ways in the table. Use one of the four possible
+links at its leaf from Lemma~3, and take any subset of the two
+possible triples through $y$ on the path edges. This gives
+sixteen choices in each row. At each newly internal point,
+add the number of triples through it and $y$ contributed by
+the attachment before testing the count. Require no previous
+endpoint flag at any new path endpoint.
+
+\begin{center}
+\begin{tabular}{ccccc r}
+\toprule
+Type & Path & Root & At $v$ & At $w$ & Eligible cases\\
+\midrule
+P & $u,v,w$ & $u$ & $\tableA$ & $\tableA$ & 73,554\\
+Q & $v,u,w$ & $u$ & $\tableA$ & $\tableA$ & 49,284\\
+C & $v,c,w$ & $c$ & $\tableL$ & $\tableL$ & 40,804\\
+D & $c,v,w$ & $c$ & $\tableL$ & $\tableA$ & 66,450\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In P and Q every case gives an immediate reduction or is
+bounded by $\tableJ$. Induction from the leaves therefore
+justifies the lists for arbitrary finite branches of Section~9.
+When a piece is discarded by the immediate reduction test, all
+its contacts through $ya,yc,yu$ are paid if those labels are
+used. Every other point of $F$ in the piece is already internal.
+Thus this test supplies a reduction of $\HH$ even if much of
+the forest has yet to be processed.
+
+Suppose there is no long path. There is a short one since
+$X\ne\varnothing$. If a short block uses $c$, take it
+as in C or D. The two branches away from $c$ are processed
+first, leaving any $yc$ contact at the global boundary.
+In C and D every eligible case gives a reduction. If no block
+with a path uses $c$, choose a component with a short path.
+Finish with all its root labels available. Every one of the
+41 tables of $\tableA$ with $h=1$ passes this test. This
+settles the case of short paths only.
+
+\newsec{14}{Choosing a long path at the end of a block}
+Root the incidence forest of Section~8 at $c$ in its component
+and at any point in each other component. Take a block with
+a long path as far from its root as possible. Let $p$ be the
+point in the block towards the root. Outside the block, all
+branches at points other than $p$ involve only ordinary edges
+and short paths, and avoid $c$ apart from the allowed triples
+$ycu$. If $c$ is in the block then $p=c$.
+
+In the corresponding component of $L$, remove each pendant
+edge representing a short path. Two edges representing short
+paths cannot meet by Lemma~5. The remaining tree has at least
+one edge and every leaf is incident to an edge representing
+a long path. Indeed a surviving short path has a long path
+at each end in $L$.
+
+Choose such a leaf, denoted by $rz$ as an edge of $F$, and
+write the long path giving its incident edge as $v,z,r,s,w$.
+There may be one short path $r,z,t$ at $rz$, called a
+\emph{mark} at $z$. This is precisely the possibility in
+Lemma~5. No other edge of the block is incident to $z$ except
+$zv,zr$ and the possible $zt$. The points $v,w$ and the possible
+$t$ are leaves of the block.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.85cm,thick]
+\draw[blue] (0,0) -- (1,0) -- (2,0) -- (3,0) -- (4,0);
+\draw[green,densely dashed] (1,0) -- (1,1);
+\draw[green] (1,0.12) -- (2,0.12);
+\foreach \x/\q in {0/v,1/z,2/r,3/s,4/w}{
+\fill[blue] (\x,0) circle (2pt) node[below=2pt] {$\q$};}
+\fill[green] (1,1) circle (2pt) node[right=3pt] {$t$};
+\node[green,anchor=west,font=\small] at (2.1,1) {optional short path $r,z,t$};
+\end{tikzpicture}
+\end{center}
+
+To justify these incidence statements, start with one central
+turn and add the others in tree order in $L$. Each adds an
+edge of $F$ sharing an endpoint with the previous connected
+set. Its other endpoint must be new since $F$ is a forest.
+In particular, at the end under consideration, $rz$ attaches
+at $r$ and the possible $zt$ at $z$. Finally the extra terminal
+edges of long paths attach new points, again by acyclicity and
+Lemma~5.
+
+\newsec{15}{Points available for the last tests}
+Call a point \emph{free} in a test if we include all its
+incident branches outside the block, and all triples through
+it and $y$ in the block. Each free point will be internal at
+the end of the test. In particular it must differ from $p$.
+We need only the following choices.
+
+\heading{At least two edges in the pruned tree}
+Different leaves of the pruned tree belong to different long
+paths. Their groups of points $v,z,w$ with the possible $t$
+are disjoint. Indeed the points $z$ are leaves in the subtree
+of $F$ formed by the vertices of the pruned tree, before
+the possible marks and the extra terminal edges are added.
+All the added ends are distinct.
+
+Thus some such group avoids $p$. If $c=r$ at a chosen marked
+end, choose another leaf. Two marks at ends with the same $r$
+are impossible since both would have endpoint $r$. This change
+still avoids $p$, since $p=c=r$ is internal in the subtree of
+central edges. We obtain one of two choices.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item With no mark at $z$ take $v,z,w$ free.
+\item With a mark at $z$ take $v,z,t$ free and $c\ne r$.
+\end{itemize}
+Here the incidence statements in Section~14 ensure that the
+other paths in the block cannot contribute additional triples
+at these free points.
+
+\heading{A single edge in the pruned tree}
+There is just one long path with at most one mark. If $p$ is
+neither endpoint, choose an orientation so that $z$ and the
+possible $t$ avoid $p$, choosing an unmarked end when $p=r$.
+The same two choices apply.
+
+Otherwise write $p=w$. If there is a mark at $z$ we can still
+take $v,z,t$ free. If there is no mark at $z$ and $w=c$,
+use just $v,z$. When $w\ne c$ and neither end has a mark,
+use $v,z,s$. When $w\ne c$ and there is a mark at $s$, use
+$v,s,t$ where the short path is $r,s,t$.
+
+\newsec{16}{Local pieces for the long paths}
+For each piece include all triples through the leaf $x$
+corresponding to the long path. Thus for $v,z,r,s,w$ use
+\[
+           x+\{vz,zr,rs,sw\},\qquad
+           xij \quad (i\in\{a,y\},\ j\in\{v,z,s,w\}).
+\]
+In particular $y$ is not adjacent to $r$ in $\Gamma_x$.
+The triples $yvz,ysw$ are absent by Section~5.
+Allow every optional triple specified below to be present or
+absent independently. A dash in the column for $c$ means it is
+outside the named paths.
+
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+Type & Free points in order & Position of $c$ & Optional triples at $y$\\
+\midrule
+T & $v,z,w$ & --- or $r,s$ & $yzr$\\
+U & $v,z$ & $w$ & $yzr$\\
+H & $v,z,s$ & --- & $yzr,ysr$\\
+N & $v,t,z$ & --- or $s,w$ & $yzr,yzt$\\
+O & $v,t,z$ & --- & $yzr,yzt$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In N we also have the short path $r,z,t$. Include the full
+list at its leaf $x'$ with either choice for $x'ay$ and no
+other optional omission by Lemma~5. In O the long path is
+written $w,z,r,s,v$, so that the mark $r,z,t$ is at the
+opposite end from $v$. Again include the short list with the
+two choices for $x'ay$. The terminal triples now absent are
+$ywz,ysv$.
+
+Use $\tableA$ at each free point with two exceptions in T.
+When $r=c$, use $\tableL$ at $z$, handling $ycz$ as $yzr$.
+When $s=c$, use $\tableL$ at $w$ since $ycw$ is forbidden.
+For all other free points the initial piece accounts for
+the possible triple with $y,c$. Substitute $c$ for the
+specified point before testing the piece.
+
+Require payment for each packed $yb$ with $b$ on a named path
+and not free, as well as the usual payments of packed
+labels outside the centres. This permits any other branches
+at those points.
+
+\newsec{17}{The last finite step}
+At each free point take care of its endpoint flag and its
+completed count at $y$ as in Section~13. For instance $v$
+already has the triple $xyv$, and $y$ with the terminal edge
+at $v$ is forbidden. So its branch must supply at least one
+further triple through $y,v$, and have no endpoint flag.
+At $z$ in a marked piece, both $xyz$ and $x'yz$ are present.
+
+For the first two free points, attach their branches to the
+given local piece by Section~11. If a third point remains,
+use it as the root. Test first for an immediate reduction,
+keeping the root exposed as in Section~10. Where that fails,
+add every permitted branch at the third point by the union
+rule and finish with both root labels available. Every such
+test succeeds.
+
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\toprule
+Type & Pieces & Initial pairs & Needing last point & Final tests\\
+\midrule
+T & 6  & 27,005 & 154 & 8,360\\
+U & 2  & 9,295 & 0 & 0\\
+H & 4  & 18,590 & 239 & 20,215\\
+N & 24 & 73,260 & 29 & 2,465\\
+O & 8  & 24,420 & 26 & 2,210\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each successful test is a reduction. In particular a pair
+in a packed triple can lead outside the piece only if it is
+already paid or contains a centre. Every selected leaf has
+its entire list included. At $y$ the only possible unprocessed
+contacts are at a global label, a non-free point or a still
+exposed root label, all paid if used. Thus the finishing rule
+covers the entire touching neighbourhood in $\HH$.
+
+This contradicts the hypothesis of Section~2 in all cases
+and proves Theorem~1.\hfill$\square$
+
+The counts here and in Sections~6, 7, 12 and~13 are finite
+parts of the proof. Section~24 gives the reproduction procedure
+and describes exactly what is checked.
+
+\newsec{18}{Four-sets and higher ranks}
+\heading{Proof of Corollary 2}
+Let a forest cover the rows of a nonempty family of four-sets
+by its edges. Restrict it to active points and take a leaf $x$
+with neighbour $a$. The link at $x$ is the family of triples
+obtained by removing $x$ from rows through $x$. Every triple
+in this link avoiding $a$ contains a forest edge, so Theorem~1
+gives a reduction with packing $P$.
+
+Pack $x+P$. Buy the triples of $P$ and adjoin $x$ to each pair
+of the link cover. A touching row avoiding $x$ contains a triple
+of $P$. A touching row through $x$ projects to a triple touching
+$P$. Hence these at most $3|P|$ labels cover the neighbourhood,
+and iteration proves the claim.\hfill$\square$
+
+\heading{An ordered test}
+Fix an order for a family of $(r+1)$-sets, $r\ge3$. Group rows
+by their $r-2$ smallest points, and omit these points to obtain
+a family of triples in each group. If each such family has
+the property of Theorem~1, with its own apex and forest,
+then $\tau\le r\nu$.
+
+Indeed, take the lexicographically first remaining prefix. Any
+remaining row containing it has that prefix, since a different
+prefix would be earlier. Use Theorem~1 in the group and restore
+the prefix. Lift every purchased pair by the prefix. For each
+packed row also buy each label formed by deleting one point of
+the prefix. A touching row either contains the prefix or shares
+one of those additional labels. This costs at most $r$ per
+packed row and can be iterated. The lifting follows the link
+argument of Davis and contributors~\cite{davis}.
+
+\heading{Erd\H{o}s--Sauer}
+For the family of complete $(r+1)$-point sets in an $r$-graph
+with $h$ edges on $n$ points, deleting a label cover leaves no
+such set. Under the corresponding hypotheses we get
+$h-r\nu\le T_r(n)$, where $T_r(n)$ is the extremal number for
+avoiding this complete $r$-graph. This is the conclusion asked
+for in~\cite[Section~IV.3]{erdos} under a forest condition.
+
+\newsec{19}{Finding a forest from an expansion condition}
+\heading{Lemma 7}
+Take an indexed family of lists of points of two kinds. A list
+of length four requires a division of its four positions into
+two pairs. A list of length three requires one pair of its
+positions. Values in a list may repeat. The selected pairs can
+be made into distinct loopless edges of one forest if and only
+if every nonempty subfamily with $s$ lists of the first kind
+and $t$ of the second uses at least $2s+t+1$ distinct points.
+
+\heading{Proof}
+Necessity follows by counting forest edges. For sufficiency
+induct on the number of lists, with the empty case immediate.
+A single three-position list uses at least two distinct points.
+A single four-position list uses at least three. If one point
+is repeated, join its two occurrences to the other two points.
+With four distinct points any pairing works.
+
+Call a subfamily tight if its point count is exactly $2s+t+1$.
+If there is a nonempty proper tight subfamily, use induction
+there. Its forest is a tree on its points. Contract those points
+to a single point in the remaining lists. Their condition
+persists. For any collection of remaining lists meeting the
+contracted set, apply the condition to its union with the tight
+subfamily and subtract the latter's point count less one.
+Disjoint collections are unchanged. Apply induction and lift the
+pairs using their original positions. Splitting a vertex of a
+forest into a tree and attaching each old incident edge to one
+of its vertices preserves acyclicity and distinctness.
+
+Suppose there is no nonempty proper tight subfamily and there
+are at least two lists. If any list has length three, choose two
+distinct points in it and contract their pair after deleting the
+list. Every remaining nonempty collection could afford the loss
+of one point. Apply induction and lift with the contracted edge.
+
+Otherwise all lists have length four with distinct entries.
+Some point occurs only once, since $4s$ incidences cannot put
+two on each of at least $2s+1$ points. In its list pair two of
+the other three points. Delete the list and contract this pair
+as before. Lift the forest and connect the point occurring
+only once to the remaining point in its list as a leaf.
+This proves the lemma.\hfill$\square$
+
+\newsec{20}{Maximal packings and products}
+\heading{Corollary 8}
+Suppose some maximal packing of four-sets has the property that
+each nonempty subfamily of $s$ packed rows uses at least $2s+1$
+points. Then $\tau\le3\nu$.
+
+\heading{Proof}
+Lemma~7 supplies two disjoint edges inside each packed row in
+a common forest. Every row touches a packed row by maximality.
+Their shared triple contains one of the two edges. Apply
+Corollary~2.\hfill$\square$
+
+The point count need only hold on each component obtained by
+joining two packed rows when they share at least two points,
+provided the packing is maximum. Indeed no row can touch packed
+rows from different components. The family of rows touching a
+given component has packing number equal to the component size,
+since an improvement could replace that component in the
+original packing. Apply Corollary~8 in each family and add.
+
+\heading{Corollary 9}
+Consider a product as in~\cite{products}. Each position is a
+single four-set or two four-sets $A+p,A+q$ sharing a triple
+$A$. Rows at different positions do not touch. Suppose one
+choice per position is a maximum packing. Form the graph of
+the distinct pairs $pq$ from the two-row positions and assume
+it is a forest. Contract each component and keep the resulting
+lists of the singles and of the triples $A$. If every nonempty
+choice of $s$ single lists and $t$ triple lists uses at least
+$2s+t+1$ points, then $\tau\le3\nu$.
+
+\heading{Proof}
+Every row touches a single or both members of some position.
+Otherwise choose a non-touching row at each position and insert
+the given row. A row touching both $A+p,A+q$ contains $A$ or
+both $p,q$. Apply Lemma~7 in the quotient and lift by restoring
+the contracted trees. A row touching a single contains one
+of its selected edges. A row touching both members of a position
+contains its selected edge in $A$ or the restored edge $pq$.
+Again use Corollary~2.\hfill$\square$
+
+\newsec{20A}{A test using only component sizes}
+\heading{Corollary 10}
+Join two rows of a maximum packing when they share two points.
+Suppose each component of $s$ rows has at least $2s$ points in
+its union. Then $\tau\le3\nu$.
+
+\heading{Proof}
+We show that the rows in such a component admit two disjoint
+edges each in a common forest. Different rows may use the same
+edge. The argument of Section~20 then applies component by component.
+
+First suppose there are at least $2s+1$ points. We can prescribe
+any pairing of one row. Start there, then add rows one at a
+time in a connected order. Each new row shares a pair $P$ with
+an earlier row and adds at most two new points. At most one
+step adds just one point, and no step adds zero.
+
+Up to that exceptional step keep the two edges of each row
+in distinct components of the forest. If $P$ is already an
+edge, use it again and join the two new points. Otherwise the
+ends of $P$ are in different components, so attach one new
+point to each. Neither operation merges old components.
+At the exceptional step the other two points are one old and
+one new. If $P$ is an edge, again use it and join the other
+two points. Otherwise join the old point to an end of $P$
+in a different component, and the new point to the other end.
+In all later steps attach the two new points separately to
+the ends of $P$. This proves the assertion with a prescribed
+pairing.
+
+Now suppose there are $2s$ points and induct on $s$. Here
+$s\ge3$. If deleting a row leaves the row graph connected
+and loses two points, apply induction and attach the two new
+points as above. If such a deletion loses one point, prescribe
+in a neighbouring row the pair shared with the deleted row.
+This is possible by the first part. Restore the row by using
+that edge and joining the other two points, one of them new.
+
+Otherwise take a spanning tree of the row graph with $l$ leaves.
+Its non-leaf rows together use at most $2(s-l)+2$ points by
+connectedness. Each leaf row has at most two further points,
+and each such point is in at least two leaf rows. Hence
+$2s\le 2(s-l)+2+l$. Thus $l=2$ and equality holds. The tree
+is a path and its ends share the same two further points.
+Closing this path gives a cycle through every row. Deleting
+any row now leaves a connected graph, so every point occurs
+at least twice. There are exactly $4s$ incidences, giving
+multiplicity two throughout. The pairs shared by successive
+rows of the cycle are therefore disjoint, and the two at each
+row give the required pairing.\hfill$\square$
+
+\heading{Limit of the pairing argument}
+On seven points take the four rows
+\[
+                   0136,\quad 0246,\quad 1256,\quad 3456.
+\]
+Each pair of rows shares two points, including $6$. A choice of
+two disjoint edges per row cannot give a forest. Each point
+other than $6$ has degree two in the selected graph unless
+both its occurrences are paired to $6$. Delete the points of
+the latter kind. The four selected edges avoiding $6$ remain
+and every vertex except possibly $6$ has degree two. A forest
+with an edge needs at least two vertices of degree one.
+This example concerns the pairing condition alone.
+
+\newsec{21}{Examples with dense point links}
+We construct families of four-sets satisfying Corollary~2
+whose triple shadows induce exactly the given families. Every
+point link has a pair shadow containing a clique of arbitrarily
+prescribed size. In particular no point order works for the
+density test in~\cite[Corollary~10]{density}, since it fails at
+the very first point. Every active pair link fails the matching
+reduction test, and no forest of stars covers the rows by edges.
+
+\heading{Groups}
+Fix an integer $l\ge9$ and put $R=l-1$. Take groups indexed
+by $i$, with $R$ batches based at each $i$. The batch $(i,t)$,
+$0\le t<R$, consists of $i$ and $l$ other indices $j_1,\ldots,j_l$.
+Require that two batches share at most one index.
+
+For a realization, take a prime $q>R(2l+1)$ and indices in the
+plane over $\mathbb F_q$. Set
+\[
+             j_u=i+\big(u,u^2+t(2l+1)u\big),\qquad 1\le u\le l.
+\]
+Use $u=0$ for the base $i$. Two different points in an ordered
+pair from a batch determine $u-v$ in $[-l,l]$ by their first
+coordinates. The slope gives $u+v+t(2l+1)$ as an integer since
+it lies between $1$ and $R(2l+1)-1$. Thus the pair determines
+$t,u,v,i$.
+
+\heading{Rows}
+Group $i$ consists of a centre $A_i$ and $R$ disjoint pairs
+of leaves $U_{i,t}$. In batch $(i,t)$ take one block for each
+pair of other indices $j=j_u,h=j_v$. It has six parts, three
+singletons $A_i,A_j,A_h$ and three doubletons. Use $U_{i,t}$
+and one leaf pair from each of $j,h$. At $j$ use a different
+pair for each $h$, and conversely. For instance, take the
+zero-based rank of $v$ among $1,\ldots,l$ with $u$ omitted.
+
+Include all four-sets from four distinct parts of each block.
+Every row contains a centre and a leaf of the same group,
+so the stars from each centre to its leaves cover the rows.
+
+\newsec{22}{Joining two copies}
+Identify a single point of two copies, a centre in one and a leaf
+in the other. The given forests together are still a forest.
+
+\heading{Why stars no longer suffice}
+In a single block suppose a forest of stars covers the rows
+by edges. Choose one centre in each component having an edge,
+arbitrarily on an isolated edge. The set of centres and the
+set of remaining points are independent. Each can meet at
+most three parts of the block. Thus each occupies three whole
+parts. For each centre and any choice of one point in each of
+the three remaining parts, the resulting row must have a forest
+edge at that centre. So the centre is joined to a whole part.
+These parts must be distinct for distinct centres.
+
+There are therefore exactly three centres, occupying the three
+singleton parts, each joined to both points of a doubleton.
+The restriction of any proposed forest of stars to a block
+is again a forest of stars. At the identified point we would
+now have an edge joining two vertices of degree at least two,
+which is impossible in a forest of stars.
+
+\heading{The induced family}
+Suppose all triples of four points are in the shadow. The four
+points must be in a single copy. They cannot include two leaves
+of one group. If they use four groups, every three of the groups
+occur in one batch, necessarily the same batch for each triple
+by the intersection property. But every triple of groups
+appearing together there includes the base index, a contradiction.
+For three groups there is only one possible block and the two
+triples using all three groups put all four points in it.
+For two groups use the triple containing both leaves. A block
+containing them includes both required centres. In every case
+that remains, the row is present.
+
+\heading{Parameters}
+One row per batch gives a packing since at most two points of
+any row come from one group. The triple $A_i,A_j$ with a leaf of
+$U_{i,t}$ occurs in at least $l-1$ rows by varying $h$. For each
+point of group $i$, use its own batch, or any of them if it is
+the centre. The $l$ other centres form a clique in the pair
+shadow of its link. Complete any two of them with the chosen
+point and its centre, or for a chosen centre use a leaf of
+$U_{i,t}$ in the chosen batch.
+
+\newsec{23}{All active pair links in the examples}
+In a block, deleting a chosen pair from the rows containing it
+gives the complete graph between the four remaining parts.
+The identification of one point between copies affects no
+pair link.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Two leaves occur together in at most one block by
+the choices in the secondary groups. Their link there is
+$K_5$ minus one edge.
+\item A centre and a leaf of another group give $K_6$ minus two
+disjoint edges or copies thereof sharing just the base centre.
+The latter occurs for a base leaf and a secondary centre.
+The other points are separate because the second group uses
+different leaf pairs for different third groups.
+\item Two centres give $K_7$ minus three disjoint edges or
+copies thereof sharing just the nonadjacent pair $U_{i,t}$.
+\item A centre and its own leaf give disjoint pieces for the
+different batches through that group. In a secondary role the
+leaf is used in just one block. In its own batch, the link has
+one copy of $K_6$ minus two disjoint edges for each pair of
+secondary indices. Only their centres can recur across copies,
+and the edges of the copies are disjoint.
+\end{itemize}
+
+In $K_6$ designate as shared the two vertices outside the missing
+pairs. In $K_7$ designate one missing pair, and in $K_5$ designate
+none. For a nonempty matching of size $j$ using $i$ shared
+vertices, allow the other shared vertices as free payments.
+The minimum additional cost for the matching test is as follows,
+by trying every matching and vertex subset. Blank entries are impossible parameter pairs.
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+$j/i$ & $1/0$ & $1/1$ & $1/2$ & $2/0$ & $2/1$ & $2/2$ & $3/1$ & $3/2$\\
+\hline
+$K_5$ case & 2 & & & 3 & & & &\\
+$K_6$ case & 2 & 2 & 2 & 2 & 3 & 4 & & 4\\
+$K_7$ case & 2 & 2 & & 3 & 4 & 4 & 4 & 5
+\end{tabular}
+\end{center}
+
+Charge each shared vertex only in the piece where matched, if
+any. The total exceeds the budget unless all selected pieces
+are in the $K_6$ case with $j/i=2/0$ and no shared vertex is
+bought. But then an unpaid matched endpoint in one such piece
+meets both unpaid shared vertices. This excludes every matching
+reduction.
+
+\newsec{24}{Reproducing the proof}
+The \supplement{} in \repo{} includes the finite data used in the proof.
+Run \lab{bash verify.sh} there with Python 3.10 or later, a
+C++17 compiler and standard Unix tools. The checks are offline.
+
+\heading{Direct tests}
+The program \lab{links.py} performs the two-leaf tests of
+Sections~6--7 using the actual triples. For fixed packed rows it
+computes the minimum additional cover by recursively trying each
+pair of an uncovered triple. It verifies the returned packing and
+payments again on all touching triples. The program
+\lab{blocks.py} checks Section~23 and an instance of the indexing
+formula. For Section~20A, \lab{components.py} tests the construction on
+all $7\,770$ connected packings of four rows using all eight given
+points and including a fixed row. It checks all 81 choices for the
+seven-point example.
+
+\heading{Local pieces}
+The program \lab{pieces.py} builds the 113 pieces. There are four
+initial choices, one ordinary edge, $4\cdot16$ short pieces and
+$6+2+4+24+8$ long pieces. It enumerates packings, forces payment
+of prescribed pairs, then branches on pairs of uncovered triples
+to complete the payments. It may discard a strategy requiring
+more boundary payments or occupations for no better bound.
+For marked pieces, it combines the two lists at their common
+pairs before checking the resulting packings and payments
+directly. The remaining $17\,101$ strategies suffice.
+
+\heading{Induction}
+The program \lab{close.cpp} takes the checked local strategies
+and the 221 tables in \lab{tables.txt}. It verifies all initial,
+attachment, union and terminal conditions in Sections~12--17.
+A state on two labels is encoded by $Q+4M$ with the two sets
+written as binary masks. Each table lists entries in increasing
+global state order and, within each, increasing root state
+order. It suffices to check these inequalities on the listed
+bounds. No search program or optimality certificate for the
+bounds is required.
+
+The program \lab{printed.py} compares the numerical results in the
+tables of Sections~7, 13, 17 and~23 with the computed output.
+The checks include twenty-two negative controls. Separate Lean~4
+proofs verify the general rules for combining and closing bounds,
+the two constructions at turns and the extra restriction of
+Section~5. The graph and forest arguments are written proofs.
+The larger finite cases use the programs above.
+
+\newsec{25}{Related work and attribution}
+Aharoni and Zerbib~\cite{az} study covers and packings of
+uniform families. For triangles of graphs, Puleo~\cite{puleo}
+uses local reductions and weak K\H{o}nig--Egerv\'ary graphs.
+Section~2 uses the matching test and strict expansion
+in~\cite[Sections~22 and 28]{tight}. The argument for the
+two-exception case, followed by the induction on the forest,
+uses the triples actually present at each point.
+
+For four-sets the ordered link argument in Section~18 is based
+on~\cite{davis}. The criteria in~\cite{rep,singles}
+choose disjoint representatives for single positions in products.
+These include a $2s+1$ condition with a common point, and
+$5s/2$ in general for the representative condition without
+reciprocal contacts. Lemma~7 instead pairs all four positions
+of each single, allowing pairs in different rows to meet at
+vertices of a forest. Corollary~8 applies already to maximal
+packings. In Corollary~9 the expansion is tested after
+contracting the pairs from the two-row positions.
+
+With only three-position lists, Lemma~7 is a form of the
+shrinking property of hyperforests. For instance, the choice of
+one forest edge in each triple in~\cite[Section~7]{roots} uses
+a bound of two on the number of occurrences of each variable.
+
+\heading{Acknowledgements}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6)
+extensively in the mathematical research, proof development,
+programming, testing and preparation of the manuscript.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H{o}s--Sauer}, 12 December 2026.
+\bibitem{erdos} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+\emph{Combinatorica} 1 (1981), 25--42, Section IV.3.
+\bibitem{products} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf}{Products of maximum packings of four-sets}, 18 December 2026.
+\bibitem{rep} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-representatives/blob/f379fbeb2433a459df1ae091fd00ac8e3a438429/paper.pdf}{Disjoint representatives in products of four-sets}, 18 December 2026.
+\bibitem{roots} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-paired-roots/blob/12915c99bb5c2b75e72f19c22afe921b264c0d0a/paper.pdf}{Paired roots in graph links}, 18 December 2026.
+\bibitem{tight} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\bibitem{singles} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/2e577454d42a4a71a68e2b6ab1b24aa117c34656/supplements/single-positions/paper.pdf}{Expansion and reciprocal contacts in products of four-sets}, 19 December 2026.
+\bibitem{density} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/e8f4488ba93fb7a309be2234c45370cb16d8191f/supplements/sparse-shadows/paper.pdf}{A density bound for arbitrary families of triples}, 19 December 2026.
+\bibitem{puleo} G. J. Puleo.
+\href{https://arxiv.org/abs/1308.2211}{Tuza's conjecture for graphs with maximum average degree less than 7}.
+\emph{European Journal of Combinatorics} 49 (2015), 134--152.
+\end{thebibliography}
+\endgroup
+\end{document}

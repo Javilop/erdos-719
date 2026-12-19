@@ -1,0 +1,3 @@
+'ForestCovers.Turns.short' does not depend on any axioms
+'ForestCovers.Turns.long' does not depend on any axioms
+'ForestCovers.Turns.endTriangle' does not depend on any axioms
