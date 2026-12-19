@@ -17,6 +17,7 @@ For all orders in sufficiently large ranks, see [Paired exchanges](https://githu
 Each article directory under `supplements/` contains the PDF, source, a description of its scope and a verification script. The article's own README distinguishes written arguments from finite checks and Lean proofs.
 
 - [Persistence after deletion at any active point](supplements/persistence/paper.pdf) · [Proof and checks](supplements/persistence/) · Strengthens [the original persistence theorem](https://github.com/Javilop/erdos-719-active-points/blob/85f60db9339614b4ae4e3e0ee00d597688df08da/paper.pdf) for every choice of the deletion point and every packing in its link.
+- [Private squares in packing and covering](supplements/private-squares/paper.pdf) · [Proof and checks](supplements/private-squares/) · Extends [the private replacement criterion](https://github.com/Javilop/erdos-719-two-replacements/blob/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa/paper.pdf) to simultaneous exchanges of one or two rows. In four-sets, three square partners on a common pair reduce the charge at a row to at most two triples.
 
 ## Earlier articles by subject
 

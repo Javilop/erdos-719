@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Private squares in packing and covering},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.14}
+\renewcommand{\ttdefault}{lmtt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/private-squares}{\texttt{supplements/private-squares}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Private squares in packing and covering\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+We use two kinds of exchanges in a maximum packing of $k$-sets.
+A private replacement changes one row. A private square changes
+two rows, both touched by each new member. At two owners of a
+prospective extra member, conflicts between lists of exchanges form
+a matching, even when both lists use the same partner. This permits
+simultaneous choices with $b-1$ options at some of the $b$ owners.
+For four-sets, three square partners on a common pair reduce the
+covering cost of a row from four triples to two. The savings can pay
+for rows having no exchanges. We give families of tetrahedra of
+unbounded packing number to which this criterion applies.
+
+\sect{1}{The exchanges}
+Let $\F$ be any finite family of distinct $k$-sets, $k\ge3$.
+A \emph{face} has size $k-1$. Members \emph{touch} if they share
+a face, including equality, and \emph{avoid} one another otherwise.
+A packing consists of mutually avoiding members. Write $\nu$ for
+its maximum size and $\tau$ for the least number of faces covering
+$\F$ by inclusion. Fix a maximum packing $M$ of size $m=\nu$.
+Call its members \emph{rows}. The owners of $T\in\F\om M$ are the
+rows it touches.
+
+A \emph{private replacement} at $U\in M$ is a member $U-c+y$
+with sole owner $U$. Signs with points indicate deletion and
+insertion. A \emph{private square} at $U$ has a partner $W\in M$
+and base $D=U\cap W$ of size $k-2$. In suitable notation
+\[
+  U=D+c+d,\quad W=D+y+z,\qquad
+  D+d+y,\ D+c+z\in\F .
+\]
+Each of the last two members must have precisely $U,W$ as owners.
+They avoid one another and can replace the two rows together.
+
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=1cm]
+\draw[very thick,ink] (0,0) -- (1,0) (0,1.15) -- (1,1.15);
+\draw[very thick,sea,densely dashed] (0,0) -- (0,1.15) (1,0) -- (1,1.15);
+\foreach \x/\y/\s/\pos in {0/0/d/below,1/0/c/below,0/1.15/y/above,1/1.15/z/above}
+  \fill[ink] (\x,\y) circle (2pt) node[\pos] {$\s$};
+\draw[very thick,ink] (1.8,1) -- (2.35,1) node[right] {\small Packed rows};
+\draw[very thick,sea,densely dashed] (1.8,.47) -- (2.35,.47) node[right] {\small Inserted members};
+\node[anchor=west] at (1.74,-.08) {\small Adjoin $D$ to each edge.};
+\end{tikzpicture}
+\end{center}
+
+\heading{How an exchange saves a face}
+Buying all faces of $M$ costs $km$ and covers $\F$ by maximality.
+Suppose we omit some faces but keep at least one per row.
+For each member $T$ left uncovered, we try to move all its
+owners away from it. If the moves can be made together, adding
+$T$ then increases the packing. The issue is that owners must be
+moved simultaneously even when one exchange uses a row that
+another exchange might need. We give local counts at each row
+that suffice for this argument.
+
+\newsec{2}{A covering bound}
+Count each private replacement once and each square partner once
+at a row. If a partner permits both orientations, fix one. A point
+of $U$ is \emph{retained} by an exchange if it belongs to every
+inserted member. For $a\in U$ let $p_U(a)$ count the exchanges
+retaining $a$. For a $(k-2)$-set $D\subset U$ put
+\[
+ q_U(D)=
+ \#\{\text{square partners on }D\}
+ +\#\{y:\ U-c+y\text{ is private at }U\text{ for some }c\in U\om D\}.
+\]
+Thus the second count uses distinct added points. Define
+\[
+ A_U=\{a\in U:\ p_U(a)\ge k\}
+ \ \cup\
+ \bigcup_{\substack{D\subset U,\ |D|=k-2\\ k\ge4,\ q_U(D)\ge k-1}} D .
+\]
+
+\heading{Theorem 1}
+For any such family and maximum packing,
+\[
+ \tau\le \sum_{U\in M} c_U,\qquad
+ c_U=k-\min\{k-1,|A_U|\}.
+\]
+For even $k\ge4$ one may replace $c_U$ by $\min\{c_U,k-1\}$
+at every row with at least two private replacements.
+
+\heading{Corollary 2}
+For four-sets let $h$ count the rows with $A_U=\varnothing$
+and at most one private replacement. Then
+\[
+ \tau\le 3m+h-
+ \sum_{\substack{U\in M\\ |A_U|\ge2}}(\min\{3,|A_U|\}-1).
+\]
+In particular, one pair $D$ with $q_U(D)\ge3$ saves at least one
+triple below three, and two distinct such pairs save two. The
+conjectured factor three of Aharoni and Zerbib~\cite[Conjecture~1.10]{az}
+follows whenever the sum covers $h$.
+
+\heading{Application}
+In a simple $r$-uniform hypergraph let $\F$ consist of the vertex
+sets of the copies of $K_{r+1}^{(r)}$, so $k=r+1$. Deleting a
+cover leaves at most $\ex_r(n,K_{r+1}^{(r)})$ of the original
+$e$ edges. If the bound above gives $\tau\le rm$, grouping the
+$m$ packed copies and leaving all remaining edges single gives
+$e-rm\le e-\tau\le\ex_r(n,K_{r+1}^{(r)})$ parts. This proves the
+corresponding cases of Erd\H{o}s--Sauer~\cite{er,epd}.
+
+\heading{Earlier exchanges}
+Private replacements occur in~\cite{exch,two}. We use the
+contact rule and the private selection argument of~\cite{two}.
+The matching and cycle domains of~\cite{dom,cyc} require rows in
+different domains to avoid one another. Here choices at different
+rows may touch, and two choices may draw on the same partner.
+The paired contacts of~\cite[Section~8]{paired} use separated
+auxiliary rows. In a private square both insertions touch the
+same auxiliary row.
+
+\newsec{3}{Conflicts at two owners}
+Consider $T\in\F\om M$ with $b$ owners. Write them as
+$U_i=T-a_i+x_i$ for $1\le i\le b$. The omitted points $a_i$
+are distinct, as are the outside points $x_i$, since the rows
+avoid one another. In particular $1\le b\le k$, using maximality for the lower bound.
+
+A list at $i$ consists of exchanges retaining $x_i$ whose
+inserted members all avoid $T$, with the counting conventions
+of Section~2. Every square partner contains $x_i$ and hence
+cannot be another owner of $T$. Thus each inserted member, called a
+\emph{move}, avoids every owner of $T$ except $U_i$. It has form
+\[
+  U_i-c+y=(T\om\{a_i,c\})\cup\{x_i,y\},\qquad
+  c\in T-a_i,\quad y\notin T+x_i .
+\]
+Call $c$ the deletion and $y$ the tip. A move occurs in at most
+one choice at $i$, since its owners determine whether it is private
+or which partner it uses.
+
+\heading{Contact rule}
+For moves $(c,y)$ at $i$ and $(d,z)$ at $j\ne i$, contact is
+equivalent to one of the following two conditions~\cite[Section~3]{two}.
+\[
+\begin{array}{lll}
+ \mathrm{I}  & y=z,                 & c=a_j,\ d=a_i,\\
+ \mathrm{II} & y=x_j,\ z=x_i,       & c=d .
+\end{array}
+\]
+Indeed, if the outside pairs share one point, contact needs
+identical omitted pairs in $T$. A cross equality such as $y=x_j$
+would then give contact with $U_j$. If the outside pairs coincide,
+the omissions must intersect. The same avoidance excludes
+$c=a_j$ and $d=a_i$, leaving $c=d$. With disjoint outside pairs
+there is no contact. Both displayed conditions suffice.
+
+\heading{Lemma 3}
+Declare two choices incompatible if their moves touch across
+the choices or their squares use the same partner. Between any
+two lists the incompatible pairs form a matching.
+
+\heading{Proof}
+Fix a private move at $i$. At most one rule can apply against
+$j$, since $c=a_j$ and $y=x_j$ together are forbidden. That
+rule determines the opposing move.
+
+Now fix a square at $i$. Rule I can use just one deletion $a_j$
+and rule II just one tip $x_j$. If both occur they are on different
+moves, say $(a_j,y),(d,x_j)$. The same pattern is necessary
+for a shared partner, since a surviving partner at $j$ contains
+$x_j$ and omits $a_j$. Put $H=T\om\{a_i,a_j,d\}$. Our partner
+is $W=H+x_i+x_j+y$. The only possible opposing moves are
+$U_j-a_i+y$ and $U_j-d+x_i$. Both touch $W$, so either requires
+a square at $j$ with this very partner. There is at most one such
+choice. In all other cases at most one rule applies and gives at
+most one move. Interchanging $i,j$ proves the assertion.\done
+
+\heading{A shared partner}
+For instance, abbreviate $\{1,2,3,4\}$ by $1234$ and let
+$T=1234$. Use the rows $2345,1346,4567$. The first two own $T$
+and both can use the third as partner. Their inserted members are
+\[
+  \begin{array}{c|cc}
+     & \text{First move} & \text{Second move}\\ \hline
+    2345 & 3457 & 2456\\
+    1346 & 3467 & 1456
+  \end{array}
+\]
+The first moves touch by rule I and the second by rule II. These
+two contacts and the shared partner forbid just one pair of choices.
+
+\newsec{4}{Choosing exchanges simultaneously}
+Call a private choice \emph{isolated} if it is compatible with every
+choice on all other lists. In a \emph{short list} the sets of tips
+of different choices are disjoint, and some $a_j$ with $j\ne i$ is
+never deleted by any move at $i$.
+
+\heading{Lemma 4}
+One can choose compatible exchanges at all $b$ owners if each
+list has one of the following forms.
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item An isolated private choice, or two private choices.
+\item At least $b$ choices, called a long list.
+\item For $b\ge3$, a short list of at least $b-1$ choices.
+\end{itemize}
+
+\heading{Proof}
+Fix isolated choices first and postpone the long lists.
+At the $t$ owners with two private choices, use the selection
+argument of~\cite[Lemma~2]{two}, recalled in Section~5. It
+applies to any subset of the owners. Let $s$ count short lists.
+Each now has at least $b-1-t$ available choices by Lemma~3.
+Whenever each has at least $s$ we finish them greedily. The
+same works if each has at least $s-1$ and one has at least $s$,
+by leaving that one last. Thus we need only consider $s>0$ and
+$b=s+t$.
+
+\heading{At least three short lists}
+A private move can block at most two other owners, since its
+deletion determines the other owner in rule I and its tip does
+so in rule II. If $t>0$, take any selected private move.
+It misses at least one short owner, whose list therefore loses
+fewer than $t$ choices. If $t=0$, take $i,j$ with $a_j$ never deleted at
+$i$. Rule I is impossible between them, as is a shared partner
+by the proof of Lemma~3. Rule II gives at most one incompatible
+pair by disjointness of tips. Fix a choice at $i$ compatible with
+all choices at $j$ and keep $j$ last.
+
+\heading{Two short lists}
+If both are down to one option, every selected private move
+affects both. It deletes the omitted point of one short owner and
+uses the outside point of the other as tip. At any one private
+owner, its alternative touches its selected move by maximality
+of $M$. Hence they agree in deletion or tip. The two ways to affect both
+lists differ in both coordinates, so the alternative cannot do so. It is also compatible with all the other
+selected private moves, whose deletions and tips refer only to
+short owners. Switching to it leaves at least two choices on
+one short list, as required.
+
+\heading{One short list at $i$}
+If it is blocked, all $t=b-1$ private moves hit distinct choices.
+Choose $j$ with $a_j$ never deleted at $i$. The move at $j$
+uses rule II, with tip $x_i$. No other selected move deletes
+$a_j$, since a conflict with $i$ needs deletion $a_i$ or a deletion
+used at $i$. No other selected move has tip $x_j$, since it
+would hit by rule I the same choice at $i$ as the move at $j$.
+Thus we can switch at $j$ without a private conflict. The new
+move cannot hit the short list, since only rule II is possible
+and the unique move there with tip $x_j$ determines its opponent.
+This frees the previously blocked choice.
+
+In all cases finish the long lists greedily by Lemma~3.\done
+
+\newsec{5}{From the lists to a cover}
+
+\heading{Private selection used in Lemma 4}
+Here is the argument of~\cite[Sections~2--4]{two} for completeness.
+Two private moves at one owner touch, since otherwise they could
+replace that row and increase the packing. Give $a_i,x_i$ the same
+symbol $i$ and use fresh, distinct symbols for other points.
+Encode a move by the ordered triple of owner, tip and deletion
+symbols. All three are distinct by avoidance. Contact between
+different owners requires a transposition by Section~3.
+
+Form a multigraph with the unordered triples as vertices.
+An owner with two private choices gives one edge, labelled by
+that owner, joining the corresponding vertices. Its endpoints
+are distinct and share two symbols including the label, because
+the moves agree in exactly one of deletion and tip. Labels are
+distinct and degrees at most three. Orient an edge toward its
+selected option. Fix an order on the symbols to compare the
+parities of codes as permutations of their unordered triple.
+Incoming codes of the same parity at a vertex cannot conflict.
+
+A connected subgraph on $v\ge2$ vertices uses at most $v+2$
+symbols, by adding vertices in a rooted spanning tree order.
+At equality the final new symbol cannot label an edge there.
+Thus there are at most $v+1$ edges. No bridge separates two
+cyclic parts. Indeed one part uses neither shared symbol of the
+bridge as an internal label. One labels the bridge and the other
+is used at most once. On $w$ vertices this part would have at
+least $w$ internal labels plus both symbols, forcing equality.
+Starting at its bridge endpoint, the final new symbol is then
+a third unavailable label, a contradiction.
+
+Orient trees outwards and cycles in unicyclic components
+consistently, directing branches outwards. With $v+1$ edges
+strip off leaves, again orienting outwards. The remaining degrees are
+two and three, and the number of edges exceeds the number of vertices
+by one. Thus exactly two vertices have degree three.
+It consists of three paths between those two vertices, since two
+cycles joined by a path were excluded. At one branch vertex,
+direct the paths of two equal-parity codes toward that vertex
+and the third path away. This proves the private selection.
+
+\heading{Proof of Theorem 1, basic costs}
+At $U$ omit the faces obtained by deleting points of
+$A_U$, restoring one arbitrary face if $A_U=U$. Buy the remaining faces. If $T$ escapes, every
+owner has $x_i\in A_{U_i}$. For $p_{U_i}(x_i)\ge k$ discard
+exchanges using tip $a_i$. These are exactly the ones touching
+$T$. The moves $U_i-c+a_i$ responsible for
+discards have distinct deletions $c$. They avoid $U_j$ for
+$j\ne i$ since even a square partner contains $x_i$.
+Hence $c$ cannot equal any such $a_j$. Thus at most $k-b$ exchanges are lost, leaving a long list.
+
+For $x_i\in D$ with $q_{U_i}(D)\ge k-1$ take one private move
+per counted tip and one square per partner. The partners' tip
+pairs are disjoint by packing, and private tips avoid them by
+privacy. Discarding tip $a_i$ loses at most one choice. If fewer
+than $b$ remain, either $b=k$, with no loss, or $b=k-1$ with
+one loss. We have $b\ge3$ and at least $b-1$ choices. Only two
+deletions are possible outside $D$. In the second case one of
+them is unowned. In both cases some $a_j$, $j\ne i$, is never
+deleted, giving the short list.
+
+\newsec{6}{The additional saving in even uniformity}
+For even $k\ge4$ we describe the alternative payments at rows
+having at least two private replacements. These are the
+payments of~\cite[Sections~5--6]{two} with a choice that gives
+isolation against square moves as well. A \emph{mark} at $U$
+is the deletion of a private replacement.
+
+\heading{At least two marks}
+All private replacements use the same tip $y$, since any two
+with different deletions touch. With at least three marks cover
+all $k$-subsets of $U+y$ by pairing them and taking one common
+face per pair, plus a face for a singleton. The cost is at most \mbox{$\lceil(k+1)/2\rceil\le k-1$}. With exactly two marks take the two
+marked faces, then pair the $k-2$ still uncovered subsets, at
+total cost $2+(k-2)/2\le k-1$. Any missed neighbor of $U$ lies
+outside $U+y$, so it can touch a private member only by using
+the same deletion from $U$. At least two private choices remain.
+
+\heading{One mark $d$}
+Write $U=H+d$. With at least three private tips take just $H$.
+A missed neighbor changes a point of $H$ and uses at most one of
+those tips. With exactly two private tips $e,f$, choose $u\in H$
+for which there is no $v\in H-u$ satisfying
+\[
+             (U\om\{u,v\})\cup\{e,f\}\in M.
+\]
+Distinct pairs giving such rows are disjoint by packing, and
+$|H|$ is odd. Buy all faces of $U$ except $U-u$. A missed
+$T=U-u+w$ avoids both private members unless $w=e$ or $f$.
+Say $w=e$. Then $H+f$ survives. Rule I would need another
+owner missing $d$ from $T$, touching the private member $H+e$.
+Rule II needs an owner adding $f$ and missing a point of $H-u$,
+excluded by the choice of $u$. This private choice is isolated.
+
+\heading{Conclusion}
+Every uncovered $T$ would now satisfy Lemma~4. Remove all its
+owners and the selected square partners. They are distinct.
+Insert the selected moves and $T$. The moves in each exchange
+avoid one another, those in different exchanges are compatible,
+and all their owners were removed. The packing grows by one,
+a contradiction. This proves Theorem~1 and the cost count gives
+Corollary~2.\done
+
+\heading{Why two partners do not suffice for the same rule}
+Let $T=\{a_1,a_2,a_3,z\}$, $U_i=T-a_i+x_i$, $D_i=\{z,x_i\}$.
+For each unordered pair $\{i,j\}$ use two fresh points
+$p_{ij,\ell}=p_{ji,\ell}$, $\ell\in\{0,1\}$. With $\{i,j,k\}=\{1,2,3\}$
+take $W_{i,\ell}=D_i+p_{ij,\ell}+p_{ik,\ell}$. Include $T$, these nine
+rows $U_i,W_{i,\ell}$ and all twelve moves $U_i-a_j+p_{ij,\ell}$.
+The moves for fixed $i,\ell$ give a private square at $U_i$ with
+partner $W_{i,\ell}$ by direct intersection. The nine rows form a maximum packing.
+
+Each group of seven members consisting of $U_i$, its partners
+and its moves has packing number three. To take three without $U_i$
+one must take both moves of one colour $\ell$ and the partner of
+the other colour. Indeed moves with the same deletion touch,
+and each move touches its corresponding partner. To pack ten
+members one would need $T$ and three from each group. The chosen
+colours must differ for every pair $i,j$, since the moves using
+$p_{ij,\ell}$ touch. Two colours cannot do this. Buying only the
+two faces through $D_i$ at each $U_i$ and all faces at all
+partners misses $T$. Thus reducing the three-partner threshold
+to two can invalidate the prescribed cover. This example concerns
+the choice rule alone.
+
+\newsec{7}{An unbounded family of tetrahedra}
+Take $t\ge8$ core points and four other points $z_1,\ldots,z_4$.
+For each pair $D$ of core points introduce four fresh points
+$y_{D,j}$ for $1\le j\le4$. The block at $D$ consists of $D$
+adjoined to each edge of the following graph on eight points.
+\[
+ \{z_jy_{D,j}:1\le j\le4\}\ \cup\
+ \{z_jz_\ell,\ y_{D,j}y_{D,\ell}:1\le j<\ell\le4\}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.25cm]
+ \foreach \j in {1,2,3,4}{
+   \draw[very thick,ink] (\j,0) -- (\j,1);
+   \fill[ink] (\j,0) circle (2pt);
+   \fill[ink] (\j,1) circle (2pt);
+   \ifnum\j=1
+     \node[left] at (\j,0) {$y_{D,\j}$};
+     \node[left] at (\j,1) {$z_{\j}$};
+   \else\ifnum\j=4
+     \node[right] at (\j,0) {$y_{D,\j}$};
+     \node[right] at (\j,1) {$z_{\j}$};
+   \else
+     \node[below] at (\j,0) {$y_{D,\j}$};
+     \node[above] at (\j,1) {$z_{\j}$};
+   \fi\fi
+ }
+ \draw[very thick,sea,densely dashed] (1,1) to[bend left=55] (4,1)
+  (1,0) to[bend right=55] (4,0);
+ \node[anchor=west,align=left,text width=6.2cm] at (5.0,.5)
+  {\small A square in the block at $D$. Any two columns admit
+   the same exchange. Dashed edges on the $z$'s can conflict
+   across different blocks.};
+\end{tikzpicture}
+\end{center}
+Let $\F$ be the union of the blocks. It is the family of all
+tetrahedra in its triple shadow. Indeed a tetrahedron needs
+exactly two core points $D$, since no triple consists entirely
+of core or entirely of other points. Each remaining point must
+occur with $D$. A pair involving a local $y_{D,j}$ must be an
+edge of that block by the triples through one core point.
+All pairs of $z$'s are already edges.
+
+A packing takes at most four members per block. The four edges
+$z_jy_{D,j}$ in every block attain $m=4\binom t2$, since members
+in different blocks so chosen share at most one core point and
+one $z$. Every maximum packing gives a perfect matching within
+each block. Any member outside that packing meets two matched
+edges in its own block, hence has at least two owners.
+In the displayed packing every row has three square partners on
+its own $D$. Indeed the two inserted edges $z_jz_\ell$ and
+$y_{D,j}y_{D,\ell}$ avoid selected members in other blocks.
+Corollary~2 gives $\tau\le2m$.
+
+\heading{Comparison with independent domains}
+Even allowing any maximum packing, this family cannot supply
+the domain data of~\cite[Section~2]{dom} at size $m$. Each domain
+has a fixed pair, each of its rows may be omitted in some option,
+and arbitrary choices in different domains are compatible. Vary
+one domain. In a block that changes, a perfect matching loses at
+least two edges. The corresponding removed members intersect in
+exactly $D$, forcing the fixed pair of that domain to be $D$.
+Every row in that domain contains $D$, so the whole domain lies in one block. The same holds for the
+cycle domains of~\cite{cyc}, and varying a one-row option there
+cannot change a perfect matching.
+
+Each block must use some $z_jz_\ell$ in at
+least one option, since the four edges $z_jy_{D,j}$ give the unique
+perfect matching with no such pair. Select one resulting pair
+of $z$'s per block. Blocks meeting in a core point need distinct
+pairs by compatibility across domains. At a single core point
+there are $t-1>6$ incident blocks but only six pairs, a contradiction.
+
+\newsec{8}{Verification and provenance}
+\heading{Finite checks}
+The argument above is independent of computation. The accompanying
+Python program tests the conflict rule on actual sets, constructs
+the prescribed covers and checks the examples. For the two-owner
+test it fixes $T$ and the two outside points in rank four. Three
+exchanges together use at most six further tips. The program
+enumerates single choices at the two owners, then tests whether
+two incompatible alternatives at one owner can coexist against
+the same choice at the other. It tests privacy and packing again
+on the combined configuration. The $134$ choices per owner give
+$17\,020$ jointly legal pairs, of which $764$ conflict.
+
+The program also checks the two-colour obstruction by an exact
+packing computation and literal triple inclusion. For eight core
+points in the larger example it reconstructs the tetrahedra from
+the shadow and tests the displayed packing and cover. Additional
+tests and negative controls are specified in the accompanying
+README. These checks cover finite instances. The general theorems
+are proved in the text.
+
+\heading{Lean 4}
+The supplementary file \texttt{Conflicts.lean} proves the contact rule
+and the matching assertion of Lemma~3 in normalized coordinates.
+It takes the two-pair description of contact, the rule for recognizing
+a move's partner and the list conditions as hypotheses.
+It checks both statements in Lean 4.34.1 without additional libraries.
+The reduction from sets, Lemma~4 and the covering proof are written
+arguments.
+
+\heading{Materials}
+The manuscript, checks and run instructions accompany the article
+in \supp\ at \repo.
+
+\heading{Reproduction}
+From the supplementary directory run \texttt{bash verify.sh}.
+The program uses only the Python standard library. The expected
+output is recorded alongside the source.
+
+\heading{Authorship}
+Javi Lopez directed this research and used OpenAI Codex (GPT-6) extensively
+in developing and checking the arguments, preparing the manuscript
+and writing the verification code.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{epd} Erd\H{o}s Problem a Day.
+\href{https://erdosproblemaday.com/problem/719}{Problem 719}.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H{o}s--Sauer problem}, 12 December 2026.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{dom} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-matching-domains/blob/72b103b0295c77f5f6db0e1fc8a272d706b299f7/paper.pdf}{Matching domains for packing and covering four-sets}.
+18 December 2026.
+\bibitem{paired} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-paired-exchanges/blob/8bccbc341d5b0012c2649edd87640b1c4fff1fa3/paper.pdf}{Paired exchanges for the Erd\H{o}s--Sauer problem}.
+19 December 2026.
+\bibitem{cyc} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-cycle-savings/blob/eb7a2f644fa45eabe186758b8d8af6de4bb7f09c/paper.pdf}{Simultaneous savings on cycles of four-sets}.
+18 December 2026.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/blob/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa/paper.pdf}{Two private replacements in every rank}.
+18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,11 @@
+Two owners: 134 x 134 choices, 17020 legal pairs, 764 conflicts (I 678, II 98, shared 12).
+Pairs of distinct opposing choices excluded by joint geometry: 3252.
+Shared partner: optimum 3, both squares present, incomplete square rejected.
+One and two short lists: 4 and 5 augmenting assignments out of 8, respectively.
+k=3 on k+2 points: 274 normalized inputs, 0 with a strict budget saving.
+k=4 on k+2 points: 4981 normalized inputs, 540 with a strict budget saving.
+Uniformities 3 through 9: 28 exact common, mixed and varying-base tests.
+Two colours: 22 members, optimum 9, all 8 assignments fail, lowered threshold misses T, split example optimum 10.
+Eight cores: 124 vertices, 832 triples, 448 tetrahedra, 112 packed, 224 purchases.
+Even uniformities 4 through 12: 5 forced omissions, a wrong omission creates a private conflict.
+Input controls: empty family accepted, 5 invalid inputs rejected.
