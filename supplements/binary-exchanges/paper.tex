@@ -1,0 +1,947 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,tikz,booktabs}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Two scales of exchange in simplex decompositions},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/binary-exchanges}{\texttt{supplements/binary-exchanges}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Two scales of exchange}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\F}{\mathcal F}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\qedmark}{\nobreak\hfill$\square$}
+\newcommand{\smallitem}{\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\begin{document}
+
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Two scales of exchange\\in simplex decompositions\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+
+\heading{Abstract}
+For each fixed $r\ge3$ we construct $r$-graphs for which
+exactly one nonidentity change keeps at least as many faces
+without creating a new simplex. It replaces $\Theta_r(n^r)$
+faces. If we may also store a packing, the smallest number of
+deletions falls to $\Theta_r(n^2)$. We prove the lower bound
+by counting overlaps among stars and allowing errors in the
+local conditions. The large change is detected by a system of
+binary implications and saves on the order of $n^r$ parts.
+A stability bound also allows arbitrary new rows.
+
+\sect{1}{Admissible changes}
+
+A \emph{face} is an $r$-set of a fixed set of $n$ points. For an
+$r$-graph $H$, let $\F(H)$ consist of all $(r+1)$-sets whose
+faces belong to $H$. Call them simplices or rows. A packing of
+rows repeats no face. Let $\nu(H)$ be its maximum size. Then
+\[
+                        D(H)=|H|-r\nu(H)
+\]
+is the least number of parts in a decomposition into simplices
+and individual faces. The Erd\H{o}s--Sauer problem~\cite{er}
+asks whether $D(H)\le T_r(n)$, the largest size of an $r$-graph
+on these points with no simplex.
+
+A \emph{reduction} consists of another $r$-graph $K$ on the same
+points and a packing $J$ in $\F(H)$, of size $j$, such that
+\begin{enumerate}\smallitem
+\item $\F(K)\subseteq\F(H)$,
+\item no row of $\F(K)$ shares a face with any row of $J$,
+\item $g=|K|-|H|+rj\ge0$.
+\end{enumerate}
+Any packing of $K$ extends by $J$, so $D(H)+g\le D(K)$.
+We call $g$ the gain, count deletions by $d=|H\ol K|$,
+and call a reduction with $j=0$ an \emph{exchange}.
+The identity has $K=H$ and $J=\varnothing$.
+
+These reductions compose. A sequence ending with no row
+certifies a decomposition of $H$ into at most $T_r(n)$ parts
+by the stored packing and individual faces. In this paper we
+measure the size of one step, allowing every packing compatible
+with the remaining rows.
+
+\newsec{2}{Main result and a binary test}
+
+\heading{Theorem 1}
+For every $r\ge3$ there is an infinite sequence of $r$-graphs
+$H$ of increasing orders $n$ with the following properties.
+\begin{enumerate}\smallitem
+\item There is exactly one nonidentity exchange. It deletes and
+inserts $\Theta_r(n^r)$ faces and erases $\Theta_r(n^{r+1})$ rows.
+It leads to a reduction of gain $\Theta_r(n^r)$.
+\item The minimum $d$ among all nonidentity reductions is
+$\Theta_r(n^2)$. Also, at every order of this sequence, the
+full test of~\cite[Theorem 1]{hole} for a nonidentity reduction
+at one star fails at every core.
+\end{enumerate}
+The theorem concerns reductions with the conditions of
+Section~1. It gives no obstruction to other methods of proving
+the decomposition inequality.
+
+\heading{Binary test}
+Partition some faces into blocks so that every $(r+1)$-set
+has faces in at most two blocks. For each block give an alternative
+to its current set of present faces, of at least the same size.
+All other faces are fixed. To \emph{flip} a block is to take this
+alternative. For example, taking one block for each possible
+least point of a face works, since only the first two points
+of a row can occur as such minima.
+
+For each $(r+1)$-set outside $\F(H)$ inspect the at most four
+settings on the incident blocks. Forbid each setting that creates
+the row. Since no prohibition excludes the original setting,
+the possibilities are a forbidden flip, an implication $x\to y$
+between flips, and a forbidden simultaneous pair. These are
+Horn clauses~\cite{horn}.
+
+To force any specified flips, take all blocks reachable from them
+in the implication digraph. This set is closed under the rules and
+is necessary in every extension. Hence a solution exists exactly
+when the set contains no forbidden flip or forbidden pair.
+Trying each block that increases size or deletes a face of an
+old row detects exactly whether one can increase size or erase
+a row by an exchange in the given template. This is polynomial
+in $n$ and $\binom nr$ for a supplied template.
+
+If such steps are used repeatedly, the number of successful
+steps is polynomial too. Indeed $\F$ never grows and $D$
+never decreases. A step with gain at least one increases $D$,
+and a step of gain zero erasing a row decreases $|\F|$.
+Thus $D-|\F|$ strictly increases at each of these steps,
+with a total range at most $\binom nr+\binom n{r+1}$.
+
+\newsec{3}{The construction}
+
+Fix $r\ge3$ and an integer $b\ge1$. Set $\ell=r-2$ and $k=100r$.
+Use the following disjoint sets of points.
+\begin{itemize}\smallitem
+\item $U$ is the union of $\ell$ pools, each with $b$ points of
+each of two signs. A transversal $u$ takes one point of every pool.
+Its sign is the product of those signs. A partial transversal
+$p$ omits exactly one pool.
+\item The terminals $I$ form $k$ groups $I_i$ of $b$ points each.
+Write $\kappa=kb$.
+\item The set $X$ has $b$ copies of each directed arc $i\to j$
+with $i\ne j$ in $\{1,\ldots,k\}$. An arc is one point of
+our ground set. Write $N=|X|=k(k-1)b$.
+\item The set $Z$ has $s=8\kappa$ points.
+\end{itemize}
+Thus $n=(k^2+8k+2\ell)b$. At a positive transversal $u$ read the
+arcs as written. At a negative transversal read them in reverse.
+Let $S_i(u)$ and $D_i(u)$ be the classes of arcs with source
+and destination $i$, respectively, at $u$. They are disjoint,
+both of size $t=(k-1)b$. Their union $R_i$ is independent of $u$.
+
+Write juxtaposition for union, using distinct points within a
+face. Throughout, $a,c$ denote terminals, $x,y$ arcs and $z\in Z$.
+Take all faces except those in the following table.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Type & Face & Condition\\
+\midrule
+B & $u a x$ & $a\in I_i,\ x\notin S_i(u)$\\
+C & $u x y$ & $x,y\in D_i(u)$ for some $i$\\
+D & $p a x z$ & $a\in I_i,\ x\in R_i$\\
+E & $p a c x$ & $a,c\in I_i,\ x\in R_i$\\
+F & $u v a$ & $v$ has the same sign as the point\\
+  &         & of $u$ in its pool\\
+\bottomrule
+\end{tabular}
+\end{center}
+In type F, $v\in U\ol u$. When $r=3$, $p$ is empty.
+Call $u a x$, with $a\in I_i$, a source face if $x\in S_i(u)$
+and a destination face if $x\in D_i(u)$.
+
+We will use $k\ge300$, $\ell b\le\kappa/100$ and
+$N=(k-1)\kappa$. In particular $n\ge k\kappa$.
+
+\newsec{4}{A simultaneous exchange}
+
+For every $u,x$ make the faces $u a x$ a block indexed by the
+terminals $a$. The block currently has its $b$ source faces.
+The alternative is its $b$ destination faces. A row using one
+of these faces has just one extra point. Thus it can meet a
+second block only by changing $x$ or a single entry of $u$.
+
+Flip every block and denote the resulting graph by $H^*$.
+No destination face $u a x$ with $a\in I_i$ is in a new row.
+Indeed, an extra arc would have to belong to $D_i(u)$, failing
+by type C. A point of $Z$ fails by D, using any partial
+transversal of $u$. Another terminal would have to lie in $I_i$,
+failing by E. A point $v\in U\ol u$ fails by F if its sign agrees
+with the sign of the point in $u$ from its pool. Otherwise
+changing to $v$ reverses the transversal sign, so $x$ cannot
+have the same destination. This proves $\F(H^*)\subseteq\F(H)$.
+The deletion count, equal to the insertion count, is
+\begin{equation}
+                 d_*=(2b)^\ell\kappa t .
+\end{equation}
+
+\heading{Implications within $u$}
+Flipping the block of an arc $x$ with destination $i$ forces the
+flip of every $y\in S_i(u)$. Keeping such a $y$ would create the
+row $u a x y$, for $a\in I_i$. The two arcs have different
+destinations, so every other face is present and fixed.
+From the destination of any arc one can follow the directed
+complete graph to the source of any other arc, then choose any
+copy of it. This proves strong connectivity for fixed $u$.
+
+\heading{Implications between transversals}
+Replace one entry of $u$ by $v$ of opposite sign to obtain $u'$.
+At the same arc $x$, a flip at $u$ forces a flip at $u'$.
+Otherwise $u v a x$ is a new row for a destination terminal $a$
+at $u,x$, since it is a source terminal at $u',x$. All other
+faces are fixed and present. In particular removing a point of
+another pool leaves a repeated pool, so it cannot give type B.
+
+Within each pool the edges between opposite signs form a
+connected graph. This proves strong connectivity over all blocks.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,1.3) {$(u,i\to j)$};
+\node (b) at (6,1.3) {$(u,j\to h)$};
+\node (c) at (0,0) {$(u',j\to i)$};
+\node (d) at (6,0) {$(u',h\to j)$};
+\draw[->,sea,thick] (a) -- node[above] {\small $a\in I_j$} (b);
+\draw[->,sea,thick] (d) -- node[above] {\small $a\in I_j$} (c);
+\draw[<->,ink,thick] (a) -- (c);
+\draw[<->,ink,thick] (b) -- (d);
+\end{tikzpicture}
+
+\small Each arrow between blocks is an implication. A column
+uses the same copy of an arc, read at opposite signs.
+\end{center}
+
+\newsec{5}{A packing of the erased rows}
+
+An old row through a source face $u a x$, $a\in I_i$, must
+use another arc $y\in S_i(u)$ of different destination from $x$.
+Indeed D, E, F and the reversal of signs exclude all other types
+of extra point, as in Section~4. Type C excludes equal
+destinations. Conversely all these rows occur. Each loses exactly
+two faces on passing to $H^*$. Hence the number of erased rows is
+\[
+          (2b)^\ell\kappa\binom{k-1}{2} b^2 .
+\]
+
+\heading{Claim}
+The maximum packing size among the erased rows is
+\begin{equation}
+                 j_*=(2b)^\ell\kappa\lfloor t/2\rfloor .
+\end{equation}
+For fixed $u,a$ the pairs $x y$ must form a matching.
+This gives the upper bound. For the lower bound, fix a sign
+and a source index. On the $t$ arcs of this class take the
+complete multipartite graph on its $k-1$ destination classes,
+each of size $b$. There are $b$ edge-disjoint matchings $M_h$,
+$h\in\mathbb Z/b\mathbb Z$, each of size $\lfloor t/2\rfloor$.
+After fewer than $b$ have been removed, minimum degree is still
+at least $t-2b+1\ge t/2$. In a maximum matching, two uncovered
+vertices would be independent and have all their neighbors
+matched. They send at most two edges in total to each matched
+edge, since three would give an augmenting path. The sum of
+their degrees would be less than $t$.
+
+Index each terminal group by residues modulo $b$, and likewise
+the points of each sign within each pool. For $u,a$ use
+$M_h$ where $h$ is the sum of the residues of $a$ and all
+entries of $u$. A shared face across different terminals would
+require the same transversal and the same two arcs. This puts
+both terminals in one group, so their residues give disjoint
+matchings. Across different transversals, a contact requires
+the same terminal and the same two arcs, with the transversals
+differing in one entry. Their signs must agree to have the same
+source index at that arc. The changed entries have the same sign
+and distinct residues, giving edge-disjoint matchings.\qedmark
+
+\newsec{6}{Rigidity for arbitrary changes}
+
+If a packing of erased rows loses at least two faces per row in
+an exchange, delete its remaining faces from the result.
+Any surviving row then avoids the packing, and at most $r-1$
+further deletions per row suffice. Applied to~(2), this gives
+a reduction of gain $j_*$. In fact we delete exactly $r-1$
+further faces per row of this packing.
+
+We next show that the full exchange in Section~4 is forced,
+even without restricting which faces may change. Take any $K$
+with $\F(K)\subseteq\F(H)$. For now impose no size condition.
+Let $P$ count the deleted source faces, and $O$ count all
+other deletions. Separate the insertions into four counts.
+\begin{center}
+\begin{tabular}{cl}
+$G$ & destination faces\\
+$B$ & other type B faces, called bad insertions\\
+$L$ & faces of types C, D or E\\
+$F$ & faces of type F
+\end{tabular}
+\end{center}
+We shall prove
+\begin{equation}
+ |K|-|H|=G-P+B+L+F-O\le -O/12 .
+\end{equation}
+
+An \emph{old completion} of any face is a point outside it
+making every other face on the resulting row belong to $H$.
+For every old completion of an inserted face, at least one of
+the other faces must be deleted.
+
+For C use as completions all arcs outside $D_i(u)$.
+For D and E use all arcs outside $R_i$. Each insertion counted
+by $L$ thus gives at least $N-2t$ requirements. All the
+other faces in these rows are present and are not source
+faces, by the table. For C, the new arc has a different
+destination from each old arc, and removing a pool entry leaves
+three arcs. For D and E, any other face retaining the displayed
+pattern of point types has its new arc outside $R_i$. The rest
+have two arcs and at most $\ell-1$ pool entries, so cannot
+be type C or a source face.
+
+\newsec{7}{Counting the deletions}
+
+A fixed $(r-1)$-set extends to at most $12\kappa$ absent
+faces of types C, D or E. There are at most
+$s+2\ell b+\kappa$ possible additions from outside $X$.
+For an addition from $X$, the fixed set must consist of a
+transversal and an arc, a partial transversal with a terminal
+and a point of $Z$, or a partial transversal with two terminals.
+In each case there are at most $2t$ arc choices.
+
+A deleted face counted by $O$ can therefore satisfy at most
+$12r\kappa$ of the preceding requirements. It shares an
+$(r-1)$-set with the inserted face, and the two faces determine
+the completion. Since $N-2t\ge(k-3)\kappa$ and $k=100r$,
+\[
+                     L\le\frac{12r\kappa}{N-2t}O\le O/4.
+\]
+For type F take all $s$ points of $Z$ as completions.
+Again the required deletions belong to $O$. Removing the
+point of $Z$ from a deleted face leaves either just pool
+entries or a terminal and pool entries. There are at most
+$\kappa$ possible insertions in the first case and at most
+$2\ell b\le\kappa$ in the second. Hence $F\le O/8$.
+
+\heading{Two disjoint counts}
+Let $H_0$ count deletions of the forms $u x y$ and $p a x y$,
+and $Z_0$ those of the forms $u a z$, $u x z$ and $p a x z$.
+Thus $H_0+Z_0\le O$. At each $u,a$ let $p_{ua}$ be the number
+of source faces kept and $g_{ua}$ the number of destination
+faces inserted. Both are at most $t$. Every pair of one of
+each requires a deletion in $H_0$ by Section~4.
+
+A face $u x y$ occurs in at most $2b$ such pairs, with two
+assignments of the arcs to roles and at most $b$ terminal
+choices for each. A face $p a x y$ has at most $2b$ choices
+of the missing entry, and the roles are then fixed if possible.
+By $(t-p_{ua})(t-g_{ua})\ge0$,
+\[
+  2bH_0\ge\sum_{u,a}p_{ua}g_{ua}
+   \ge t\sum_{u,a}(p_{ua}+g_{ua}-t)=t(G-P).
+\]
+
+For the last equality, $t-p_{ua}$ counts deleted source faces
+at $u,a$, so their total is $P$. This estimates the net change
+$G-P$ without any restriction on its sign.
+
+\newsec{8}{The remaining insertions}
+
+Take a maximal collection of $q$ bad insertions $u a x$ with
+no repeated $(r-1)$-set. For $a\in I_i$ we have $x\notin R_i$.
+Every $z\in Z$ is an old completion requiring a deletion among
+$Z_0$. These $s q$ deletions must all be distinct, since
+removing $z$ leaves the $(r-1)$-set shared with the insertion.
+Thus $s q\le Z_0$.
+
+By maximality each bad insertion shares an $(r-1)$-set
+with a chosen one. For each chosen $u a x$ at most
+$\kappa+2\ell b$ bad insertions share a set obtained by removing
+$a$ or a pool entry. We control separately those sharing $u a$.
+
+Let $c_{ua}$ count bad insertions at $u,a$. Of the pairs of
+their arcs let $e_{ua}$ count those of different destinations.
+Since a destination class has $t$ arcs,
+\[
+                  2e_{ua}\ge c_{ua}(c_{ua}-t).
+\]
+Each such pair requires a deletion in $H_0$ to exclude
+$u a x y$. A face $u x y$ allows at most $\kappa$ choices of
+$a$, and a face $p a x y$ allows at most $2b$ choices of the
+missing entry. Thus $\sum e_{ua}\le\kappa H_0$. Also
+\[
+                    c_{ua}\le 2\kappa+e_{ua}/(2\kappa),
+\]
+since $c^2-(4\kappa+t)c+8\kappa^2>0$ for all real $c$, by
+$t\le\kappa$ and $25<32$. The chosen insertions have distinct
+sets $u a$. Consequently
+\[
+       B\le(3\kappa+2\ell b)q+H_0/2\le (Z_0+H_0)/2 .
+\]
+With $G-P\le 2H_0/(k-1)$, $L\le O/4$ and $F\le O/8$
+this proves~(3).
+
+For $|K|\ge|H|$ we now have $O=B=L=F=0$ and $G=P$.
+A single insertion at $u,x$ forces deletion of all $b$ source
+faces there. Keeping one creates $u a c x$, using two different
+terminal groups, with all other faces present. At most $b$
+insertions are available in the block. Equality forces all
+$b$ there and no extra deletion. Thus we are in the binary
+template, and Section~4 forces $K=H$ or $K=H^*$.\qedmark
+
+\newsec{9}{A local test with errors}
+
+Return to an arbitrary $r$-graph $H$. For an $(r-1)$-set $A$
+called the core, use positions $v$ outside $A$. Put
+\[
+ C_A=\{v:Av\in H\},\qquad
+ v w\in G_A\quad\Longleftrightarrow\quad
+      (A-i)v w\in H\ \text{for all }i\in A,
+\]
+where $A-i$ removes $i$. The graph $G_A$ includes all
+positions. Write $\Gamma_A=G_A[C_A]$. Its edges correspond to
+old rows containing $A$. A position outside $C_A$ is a hole.
+For any $v$, the degree into $C_A$ in $G_A$ equals the
+number of old completions of $Av$.
+
+Choose paid positions $Y\subseteq C_A$, inserted holes $W$,
+and a matching $M$ in $\Gamma_A$. Let $y,w,q$ denote their
+sizes. An edge of $G_A$ is a \emph{defect} if
+\begin{itemize}\smallitem
+\item both endpoints belong to $(C_A\ol Y)\cup W$,
+\item it is outside $M$, and
+\item it meets $W$ or an endpoint of $M$.
+\end{itemize}
+With no defect and $q+w\ge y$, this is the one-star test
+of~\cite{hole}. Indeed, delete $Av$ for $v\in Y$, insert $Av$
+for $v\in W$ and store $Avw$ for $vw\in M$. Delete the
+$r-1$ faces $(A-i)vw$ for each stored row. They are pairwise distinct
+and all lie outside the star of $A$.
+The definition of a defect guarantees that every surviving
+row is old and avoids the stored packing. The gain is $q+w-y$.
+
+\heading{Defects in a reduction}
+In any reduction $(K,J)$ take the actual deletions and
+insertions at $A$ for $Y,W$, and take $M$ from any subfamily
+of rows of $J$ through $A$. Each defect $v w$ forces at least
+one deletion of an opposite face $(A-i)v w$, since $Avw$
+cannot survive. At fixed $A$ these deletions are distinct for
+distinct defects. Thus even a reduction making changes at
+many stars has at most $d=|H\ol K|$ defects at each one.
+
+A single deletion may account for defects at more than one
+core. We use the bound at each core separately. We then sum
+only over cores that account for many actual deletions.
+
+\newsec{10}{From stars to a lower bound}
+
+\heading{Theorem 2}
+Let $r\ge2$. Suppose $n\ge1$ and every possible face, present or absent, has at least
+$\alpha n$ old completions, where $\alpha>0$. Suppose there are
+$\gamma,C,\beta>0$ such that at every core, for every choice in
+Section~9 with at most $\rho^2$ defects and $0\le\rho\le\beta n$,
+\begin{equation}
+                      q+w\le (1-\gamma)y+C\rho .
+\end{equation}
+Put $\lambda=\alpha/r$. Then every nonidentity reduction satisfies
+\[
+  \frac{d}{n^2}>
+    \min\left\{\beta^2,\left(\frac{\gamma\lambda}{4C}\right)^2,
+                     \frac{\gamma\lambda^2}{2r(r+1)}\right\}.
+\]
+
+\heading{Proof}
+Take a reduction and let $d,e$ count all its deletions and
+insertions. We have $d\le rj+e$. Suppose that $d/n^2$ is at
+most the displayed minimum. Call a core heavy if it has
+$y\ge\lambda n$ deletions. Denote by $h$ the number of heavy
+cores and by $Y_*$ the sum of their deletion counts. Thus
+\[
+                      h\lambda n\le Y_*\le rd .
+\]
+
+Every inserted face and every retained face of a row in $J$
+contains a heavy core. Each of its old completions forces
+deletion of some other face, and different completions force
+distinct deletions. Each deletion meets the original face at
+one of its $r$ cores. This proves the assertion by averaging.
+
+Let $j_0,j_1,j_2$ count rows of $J$ with zero, one, or at least
+two heavy cores. Two distinct cores have union of size at
+least $r$, so are together in at most one packed row. Hence
+$j_2\le\binom h2$. We also have
+\begin{equation}
+  d\ge(r+1)j_0+(r-1)j_1+Y_*-\binom h2 .
+\end{equation}
+In each of the $j_0$ rows all faces are deleted. For the $j_1$
+rows the $r-1$ faces avoiding the unique heavy core are deleted.
+These deletions are disjoint from one another and from $Y_*$.
+Within $Y_*$ the overcount is at most the number of pairs of
+heavy cores, each sharing at most one face.
+
+\newsec{11}{Summing the local inequalities}
+
+For each heavy core $A$, take the matching from the $j_1$
+rows whose unique heavy core is $A$. Use the actual payments
+and insertions at $A$. Section~9 gives at most $d$ defects
+there. Sum~(4) with $\rho=\sqrt d$, counting each insertion at
+least once, to get
+\[
+                 j_1+e\le (1-\gamma)Y_*+C h\sqrt d .
+\]
+Combining this with~(5) gives
+\[
+\begin{aligned}
+ 0\le rj+e-d
+    &\le -j_0-\gamma Y_*+C h\sqrt d+(r+1)\binom h2\\
+    &\le -j_0+h\left(-\gamma\lambda n+C\sqrt d+
+                       \frac{r(r+1)d}{2\lambda n}\right).
+\end{aligned}
+\]
+The two positive terms in parentheses are each at most
+$\gamma\lambda n/4$. Thus the parentheses give a strictly
+negative number. Hence $h=0$
+and $j_0=0$. Now $e=j=0$, so $d=0$ and the reduction is the
+identity.\qedmark
+
+\sect{12}{Degrees in the construction}
+
+Return to Section~3. Call a core \emph{special} if it has the
+form $u a$. A present face containing a special core is either
+a source face of degree $t-b$ by Section~5, or it has no arc
+and has degree at least $s-r$ by taking completions in $Z$.
+A present face containing no special core has degree at least
+\begin{equation}
+                 N-r-2rt>3n/4+b+1 .
+\end{equation}
+Indeed, use arcs as completions. At each of the $r$ cores
+of the face at most $2t$ arc choices fail by C, D or E,
+as in Section~7. Only a special core can fail by B, and F
+does not involve an arc.
+
+For the holes, a destination face has at least $t$ completions
+by the source class in Section~4. A bad face of B, or a face
+of F, has $s$ completions in $Z$. Every other hole has at least
+$N-2t$ completions by Section~6. Thus Theorem~2 may use
+$\alpha=(t-b)/n$.
+
+\newsec{13}{The estimate at a nonspecial core}
+
+We verify~(4) everywhere with
+\[
+   \gamma=1/10000,\qquad C=k+10,\qquad \beta=b/n .
+\]
+For $0\le\rho\le b$, assume at most $\rho^2$ defects.
+Call a position clean if at most $\rho$ defects meet it.
+At most $2\rho$ positions are not clean, by summing degrees.
+Every clean insertion of degree $c$ needs at least $c-\rho$
+payments. A clean unpaid matched vertex of degree $c$ needs
+at least $c-1-\rho$, allowing its own matched edge.
+
+Take a nonspecial $A$. At least $N-2t-r$ arcs belong to
+$C_A$, by the same count as~(6) at one core. Hence $w\le13\kappa$.
+For $y\ge3n/4$ this gives $q+w\le n/2+13\kappa\le3y/4$,
+using $k\ge300$. Assume now $y<3n/4$. By~(6) and Section~12,
+a clean unpaid matched vertex gives a face containing a special
+core, and clean insertions have type B or F.
+
+\heading{Counting clean insertions}
+At any nonspecial core, a position for one of these two types
+is adjacent in $G_A$ to every other such position except
+at most $b-1$. Here is the full check.
+\begin{itemize}\smallitem
+\item For B, the core is $u x$ or $p a x$. At $u x$, terminals
+in different groups are joined. At $p a x$, choices of opposite
+signs in the missing pool are joined. The two copied entries
+have opposite signs and cannot create an exclusion by F.
+\item For F, dropping the terminal leaves all terminal choices
+mutually adjacent. Otherwise one must drop a pool point
+outside the repeated pool, since $A$ is nonspecial.
+Choices of opposite signs in the missing pool are joined.
+A further exclusion by F would require the two entries of this
+new pool to have the same sign.
+\end{itemize}
+Only the B cores above have an arc. Thus the two types cannot
+coexist here. If there is a clean insertion it is adjacent to
+at most $\rho$ other insertions. Including the possible
+$2\rho$ positions that are not clean gives $w\le b+3\rho$.
+
+\newsec{14}{Matched vertices and special cores}
+
+Continue with the nonspecial core and $y<3n/4$. If $A$
+has an arc, every present $Av$ containing a special core is
+a source face. There are at most $b$ such choices of $v$.
+They are the source terminals at $u x$, or the points of a
+specified sign in the missing pool at $p a x$. Hence
+\[
+           2q\le y+b+2\rho,\qquad q+w\le y/2+3b/2+4\rho .
+\]
+For $y\ge6b$ this gives~(4). For $y<6b$, the minimum degree
+and completion bound $t-b$ excludes any clean insertion or
+clean unpaid matched vertex. Thus $q+w\le y/2+3\rho$.
+
+If $A$ has no arc, the positions $v$ giving a face with
+a special core lie in $I\cup U$, since $A$ is nonspecial.
+Thus $2q\le y+\kappa+2\ell b+2\rho$. For $y\ge4\kappa$ this
+gives $q+w\le3y/4+4\rho$, using $w\le b+3\rho$.
+For $y<4\kappa$, the degree bound $s-r$ excludes clean unpaid
+matched vertices. Only F could give a clean insertion, but it
+has $s$ completions by $Z$. This proves~(4) in these cases.
+
+\heading{Special core}
+Now let $A=u a$ with $a\in I_i$. The present positions are
+the source class $P=S_i(u)$ and the set $R$ consisting of
+$I\ol\{a\}$, the $\ell b$ points of $U$ of sign opposite to
+their own pool entry in $u$, and $Z$. These are two components
+of $\Gamma_A$. On $P$ we have the complete multipartite graph
+of Section~5. A vertex
+in $P$ has all its $t-b$ neighbors there by Section~5.
+On $R$, the clique $Z$ is joined to all others by the table.
+
+A clean inserted arc has at most $\rho$ other inserted arcs
+outside its destination class by type C, since all opposite
+faces $p a x y$ are present. If there is no clean inserted arc,
+at most $2\rho$ arcs are inserted. Thus $w\le t+\ell b+2\rho$.
+For $y\ge7\kappa$ we get
+\[
+ q+w\le(t+\kappa+\ell b+s)/2+t+\ell b+2\rho\le7y/8+2\rho.
+\]
+
+\newsec{15}{The last local estimate}
+
+Take $A=u a$ as before with $y<7\kappa$. All clean insertions
+are destination faces since all other holes require $s$
+completions in $Z$. Every clean matched vertex in $R$ is paid
+by degree at least $s-1$. Use $q_P,q_R$ and $y_P,y_R$ for
+the matching and payment counts in the two components.
+Then $2q_R\le y_R+2\rho$.
+
+If there is no clean insertion then $w\le2\rho$.
+For $y_P\ge4t/5$ we have $q_P\le t/2\le5y_P/8$.
+Otherwise no clean matched vertex in $P$ is unpaid,
+by degree $t-b$. Then $q_P\le y_P/2+\rho$. Together these
+bounds give $q+w\le3y/4+4\rho$.
+
+\heading{With a clean insertion}
+Every clean insertion lies in $D_i(u)$.
+For such an arc $x$ with source $h$, its neighbors in $C_A$
+include
+\begin{itemize}\smallitem
+\item all of $P$, by the implication within $u$,
+\item all $\ell b$ points of $U$ opposite to their pool entries,
+by the implication between transversals,
+\item all $b$ terminals of $I_h$, since $h\ne i$.
+\end{itemize}
+All but at most $\rho$ of these neighbors must be paid.
+A source group occurs among the clean insertions at most $b$
+times, as all have destination $i$. Thus at least
+$w-(k+2)\rho$ terminal positions are paid, allowing $2\rho$
+insertions that are not clean and at most $\rho$ missing
+payments per group. As $w\le t+2\rho$,
+\[
+ y\ge t+\ell b+w-(k+4)\rho\ge 2w+\ell b-(k+6)\rho .
+\]
+Moreover $2q_P\le t\le y_P+\rho$. Together with the bound
+on $q_R$ this gives
+\[
+                q+w\le y-\ell b/2+(k+9)\rho/2 .
+\]
+Here $\ell/k\ge1/300$ implies $\ell b/2\ge y/4200$.
+This completes the proof of~(4).\qedmark
+
+\heading{Consequence}
+The parameters $\alpha,\beta,\gamma,C$ in Theorem~2 now
+depend on $r$ alone. We obtain the lower bound of order $n^2$
+in Theorem~1. With $\rho=0$, (4) also excludes every nonempty
+choice satisfying $q+w\ge y$ in the one-star test.
+
+\newsec{16}{The quadratic scale}
+
+The lower bound allows reductions much smaller than the
+exchange in Section~4. We give one that uses no insertions.
+It suffices to erase all rows through a single set of $r-2$
+points, lifting a packing from that projection.
+
+\heading{An upper bound by a packing}
+Select any set $A$ of $\ell=r-2$ points of $Z$. Every triple
+in $X$ gives an old row on adjoining $A$, since all faces within
+$X\cup Z$ are present.
+
+Take $N_0\le N$ as large as possible with $N_0\equiv3\pmod6$.
+Choose a Steiner triple system on $N_0$ arcs. We recall the
+Bose construction~\cite{bose}. Write $N_0=3h$ with $h$ odd
+and identify these arcs with the points
+$(i,c)\in\mathbb Z/h\mathbb Z\times\mathbb Z/3\mathbb Z$.
+Take the triples with one fixed $i$, and also
+\[
+               (i,c),\quad (j,c),\quad ((i+j)/2,c+1)
+\]
+for each unordered pair of distinct $i,j$ and each $c$.
+Every pair of equal second coordinates is used once.
+For a pair of different second coordinates use their cyclic
+order $c,c+1$. If the first coordinates agree use the triple
+at one fixed $i$. Otherwise solve uniquely for $j$ in the
+displayed rule. This proves the pair decomposition.
+
+Lift the triples by $A$, giving $j=N_0(N_0-1)/6$ packed rows.
+Delete the $\ell j$ faces obtained by dropping a point of $A$
+from a packed row. On all points outside $A$ take a balanced
+bipartition. Delete every present $Avw$ for $v,w$ in the
+same part. At most $n^2/4$ further deletions suffice.
+Every row containing $A$ has two of its three other points
+in a common part, so all such rows disappear. The remaining
+rows avoid every face of the packing.
+
+Since $N\ge0.96n$ and $N_0\ge N-5$, we have $j\ge n^2/8$.
+Thus $d\le(r-2)j+n^2/4\le rj$. This gives the quadratic
+upper bound, finishing Theorem~1.\qedmark
+
+\newsec{17}{Stability under arbitrary perturbations}
+
+For the construction of Section~3 we can allow new rows as
+well as changes of size. Write $\triangle$ for symmetric
+difference and put
+\[
+  \Delta(K)=\min\{|K\triangle H|,\ |K\triangle H^*|\}.
+\]
+\heading{Theorem 3}
+For every $r$-graph $K$ on the same points, put
+$z=|\F(K)\ol\F(H)|$ and $E=|H|-|K|+5z/\kappa$. Then
+\begin{equation}
+              \Delta(K)\le (24+416k)E .
+\end{equation}
+For $z=0$, a coefficient at least $2k-1$ is necessary in
+place of $24+416k$. In particular the linear order in $r$
+is sharp.
+
+Each extra face in the size of $K$ thus forces at least
+$\kappa/5$ new rows on average. For a reduction storing $j$
+rows, $\Delta(K)\le(24+416k)rj$.
+
+\heading{Errors in the counts}
+Keep the notation of Sections~6--8. Each unfulfilled deletion
+requirement gives a new row. In the counts for $L$ and $F$,
+the inserted face is the only old hole, so the new row determines
+the requirement. Thus
+\[
+     L\le O/4+z/(N-2t),\qquad F\le O/8+z/s .
+\]
+In each of the counts at $u,a$ for pairs of arcs, the
+row determines the pair. Therefore
+\[
+ t(G-P)\le2bH_0+z,\qquad \sum e_{ua}\le\kappa H_0+z .
+\]
+Set aside bad insertions creating more than $s/5$ rows
+by completion in $Z$. There are at most $5z/s$ of them,
+again by the unique old hole. Choose the maximal collection
+of Section~8 among the other bad insertions. Then
+$4s q/5\le Z_0$. With the same $c_{ua}$ as before,
+\[
+\begin{aligned}
+ B&\le5z/s+(3\kappa+2\ell b)q+H_0/2+z/(2\kappa)\\
+  &\le(Z_0+H_0)/2+5z/s+z/(2\kappa)
+\end{aligned}
+\]
+since $3\kappa+2\ell b\le2s/5$.
+
+\newsec{18}{A cut on the changing faces}
+
+In particular $B+L+F\le7O/8+2z/\kappa$ and
+$G-P\le O/99+2z/\kappa$. Hence the size identity in
+Section~6 gives
+\[
+             E\ge O/12+z/\kappa,\qquad P-G\le E.
+\]
+
+Make a bipartite graph on all source and destination faces.
+Join a source and a destination if they differ only in their
+arc, only in their terminal, or only by replacing one pool
+entry by another of opposite sign. Its degree is
+$t+b+\ell b\le2\kappa$. Each edge spans a potential row whose
+other faces are present in $H$ and are neither sources nor
+destinations, as in Sections~4 and~8. This row identifies
+the edge.
+
+Mark deleted sources and inserted destinations. Let $m$ count
+edges with source unmarked and destination marked. Each gives
+a new row or uses a deletion counted by $O$. Here are all
+the ways a deleted face can block such edges. In the last line
+$v$ is the opposite-sign replacement in $u$, and $w$ is an
+entry in a different pool.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Change & Deleted face & Possible completions\\
+\midrule
+Arc & $u x y,\ p a x y$ & at most $2b$ each\\
+Terminal & $u a c,\ p a c x$ & at most $2b$ each\\
+Pool & $u v x$ & at most $2b$ terminals\\
+Pool & $u v a$ & at most $2t$ arcs\\
+Pool & $(u-w)v a x$ & at most $2b$ pool entries\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first line use the two roles of the arcs or fill the
+missing pool. In the second use an arc between the terminal
+groups or fill the missing pool. In the pool changes, the
+terminal group must be one endpoint of the arc, or the
+missing pool is determined. All face types in this table
+are disjoint, including the last with both a repeated and a
+missing pool. Thus $m\le2tO+z$. The number of edges across
+the cut is
+\[
+       e=2m+(t+b+\ell b)(P-G)\le52\kappa E .
+\]
+
+\newsec{19}{Routing paths across the cut}
+
+Write $V$ for the number of vertices of this bipartite graph.
+Ignoring which side is the source, a vertex is specified by a
+transversal, a physical arc and a terminal at either endpoint.
+Simultaneous reversal of all roles in a transversal does not
+affect adjacency within it.
+
+Permute the indices, permute the copies in each terminal or
+arc class, reverse all physical arcs, and within each pool
+permute its elements preserving or interchanging its two sign
+classes. These operations generate a vertex-transitive group
+of automorphisms preserving the type of each edge, including
+the particular pool changed. Each orbit of edges has size at
+least $bV/2$. Indeed, fixing one vertex, one may permute the
+$b$ copies of the new arc, the $b$ terminals at the opposite
+endpoint or the $b$ possible entries of opposite sign.
+
+Choose a path for every ordered pair of vertices. First adjust
+the transversal, using at most two edges per pool. At a fixed
+terminal the arcs incident with its group induce a complete
+bipartite graph by direction, so any change of arc there takes
+at most two edges. Between different terminal groups, go to
+an arc joining the groups, change terminal and then go to
+the final arc. Within one group change terminals via a terminal
+at the other end of the initial arc and then adjust the arc.
+Thus each path uses at most four arc changes, two terminal
+changes and two changes in any given pool.
+
+Average these paths over the group, counting edge uses with
+multiplicity. Total load on any orbit is at most $4V^2$ since
+it has one type. Average load on each edge is thus at most
+$8V/b$. If $w$ vertices lie on the smaller side of the cut,
+the $2w(V-w)\ge wV$ separated ordered pairs must all cross.
+It follows that $w\le8e/b$. Since $H$ and $H^*$ differ on
+exactly the vertices of this graph,
+\[
+\begin{aligned}
+ \Delta(K)&=w+O+B+L+F\\
+ &\le8e/b+2O+2z/\kappa\le (416k+24)E .
+\end{aligned}
+\]
+
+\newsec{20}{A perturbation showing the order is sharp}
+
+Flip every block for which the entry of $u$ in the first
+pool is positive. Keep all other blocks unchanged. This
+performs exactly half the flips taking $H$ to $H^*$.
+
+For an inserted destination face $u a x$, the checks in
+Section~4 still exclude an extra arc, terminal or point of
+$Z$. An extra pool point of the same sign as the corresponding
+entry of $u$ is still excluded by type F. Changing any entry
+outside the first pool to one of opposite sign stays in the
+flipped half, and therefore reverses the role of the arc.
+The only remaining possible new rows are $u v a x$ with
+$v$ negative in the first pool.
+
+For every such $u$ and $v$, and every terminal $a$, delete
+$u v a$. These faces were present by the opposite signs in
+the repeated pool. They are distinct since $u$ uses the
+positive entry there. The deletions remove all new rows.
+Let $K$ be the resulting graph and put
+\[
+            Q=(2b)^{\ell-1}b^2\kappa .
+\]
+The flips preserved size, the $Q$ extra deletions were outside
+the blocks and $z=0$. Thus $E=Q$. On the changing faces
+the distance to either endpoint is $d_*$, giving
+\[
+             \Delta(K)=d_*+Q=(2k-1)Q .
+\]
+This proves the coefficient claim in Theorem~3.\qedmark
+
+\heading{A consequence for sequences}
+Fix $r$ and let $b$ tend to infinity. Consider any sequence
+joining $H$ to $H^*$ in which every intermediate graph has
+size at least $|H|-o(n^r)$ and at most $o(n^{r+1})$ new rows
+relative to $H$, uniformly over the sequence.
+By Theorem~3 each graph is within $o(n^r)$ changes of one
+endpoint. Since $|H\triangle H^*|=2d_*$, some consecutive
+graphs have symmetric difference at least $2d_*-o(n^r)$.
+This conclusion allows the sequence length to grow.
+
+\newsec{21}{Sources and verification}
+\begingroup\setlength{\parskip}{4pt}\linespread{1.08}\selectfont
+
+The link deletion and exchange methods in~\cite{link,exch}
+and the projected graph including absent faces in~\cite{hole}
+motivate the class of reductions in Section~1. The implication
+algorithm is a special case of the standard Horn method.
+The new ingredients here are the construction forcing the entire
+exchange, the counting proof against unrestricted changes,
+the lower bound from local estimates that allow defects, and
+the stability estimate for unrestricted perturbations.
+
+The article source, checks and output records are available at
+\begin{center}
+\repo\quad\textbullet\quad\supp
+\end{center}
+Run \texttt{bash verify.sh} in the article directory. The checks
+include all binary implication systems with individual and pair
+prohibitions on three blocks, direct tests of simplicial templates,
+and weighted enumeration of ordered point types for the
+construction at ranks three and four. They also check the
+packing rule with seven terminal groups in small ranks,
+the Bose systems through order $75$, heavy cores, the cut
+in Sections~18--20 and negative controls.
+
+The Lean 4 certificate verifies the implication criterion, an
+abstract completion witness, and the final arithmetic deductions
+from the stated counts. The geometric arguments and the general
+constructions are proved in the article.
+
+\heading{Acknowledgements}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6)
+extensively in the mathematical research, proof development,
+computations, verification and writing.
+
+\begingroup\fontsize{10.5}{12.5}\selectfont\setlength{\parskip}{3pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{bose} R. C. Bose. \href{https://doi.org/10.1111/j.1469-1809.1939.tb02219.x}{On the construction of balanced incomplete block designs}. Ann. Eugenics \textbf{9} (1939), 353--399.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H{o}s--Sauer}, 12 December 2026.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H{o}s--Sauer problem}, 12 December 2026.
+\bibitem{horn} W. F. Dowling and J. H. Gallier. \href{https://doi.org/10.1016/0743-1066(84)90014-1}{Linear-time algorithms for testing the satisfiability of propositional Horn formulae}. J. Logic Programming \textbf{1} (1984), 267--284.
+\bibitem{er} P. Erd\H{o}s. \href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}. Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{hole} J. Lopez. \href{https://github.com/Javilop/erdos-719/blob/262ce42e18afe91d6a7e091ae67b58a57d7e8a86/supplements/hole-exchanges/paper.pdf}{Inserting missing faces in the Erd\H{o}s--Sauer decomposition problem}, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\endgroup
+\end{document}

@@ -1,0 +1,3 @@
+r 3 b 1 n 92402 ordered signatures 5690 changed faces 179400 removed rows 26730600
+r 3 b 5 n 462010 ordered signatures 7683 changed faces 22425000 removed rows 16706625000
+r 4 b 2 n 326408 ordered signatures 292679 changed faces 10214400 removed rows 4065331200

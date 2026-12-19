@@ -1,0 +1,9 @@
+'BinaryChanges.sat' does not depend on any axioms
+'BinaryChanges.least' does not depend on any axioms
+'BinaryChanges.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryChanges.witness' does not depend on any axioms
+'BinaryChanges.rigidity' depends on axioms: [propext, Quot.sound]
+'BinaryChanges.aggregate' depends on axioms: [propext, Quot.sound]
+'BinaryChanges.lift' depends on axioms: [propext, Quot.sound]
+'BinaryChanges.perturbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryChanges.routed' depends on axioms: [propext, Quot.sound]

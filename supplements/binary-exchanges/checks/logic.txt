@@ -1,0 +1,3 @@
+Three blocks, systems / seeds / feasible seeds: 4096 32768 6704
+Simplicial templates / assignments / positive instances: 600 19200 130
+Five negative controls passed.

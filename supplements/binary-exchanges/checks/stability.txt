@@ -1,0 +1,5 @@
+r 3 b 1 groups 5 edges 240 max load 8 extra deletions 5 new rows without these deletions 20
+r 3 b 2 groups 4 edges 1920 max load 12 extra deletions 32 new rows without these deletions 192
+r 4 b 2 groups 4 edges 9216 max load 12 extra deletions 128 new rows without these deletions 768
+r 5 b 1 groups 4 edges 672 max load 6 extra deletions 16 new rows without these deletions 48
+r 6 b 1 groups 3 edges 672 max load 4 extra deletions 24 new rows without these deletions 48

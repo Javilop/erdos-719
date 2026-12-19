@@ -1,0 +1,6 @@
+r 3 b 1 groups 7 lifted rows 42 distinct faces 168
+r 3 b 3 groups 7 lifted rows 1134 distinct faces 4536
+r 4 b 2 groups 7 lifted rows 1344 distinct faces 6720
+r 5 b 2 groups 7 lifted rows 5376 distinct faces 32256
+r 6 b 2 groups 7 lifted rows 21504 distinct faces 150528
+Bose construction on orders 3, 9, ..., 75.
