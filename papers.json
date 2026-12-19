@@ -1,0 +1,248 @@
+[
+  {
+    "repository": "Javilop/erdos-719-paired-exchanges",
+    "commit": "8bccbc341d5b0012c2649edd87640b1c4fff1fa3",
+    "file": "paper.pdf",
+    "sha256": "f17c49b33fe45b240bcabcc984bda0a6ee37d8753b3ef8eec35506f3ba92abac"
+  },
+  {
+    "repository": "Javilop/erdos-719-rank-threshold",
+    "commit": "19b3dfb1ff53a7f78403f27b4c2edf8604507c76",
+    "file": "paper.pdf",
+    "sha256": "fc0321d8359cb08de02dc7f90e193959a44a40d3070ec89e423e7faaef80509f"
+  },
+  {
+    "repository": "Javilop/erdos-719-large-rank",
+    "commit": "126dbd6f2eb681180f7837d8fc80ca2bd547385a",
+    "file": "paper.pdf",
+    "sha256": "afdf937de2c36570b81e2f14d4f7e2b5a6d97399bca89257b9d700e7471e758a"
+  },
+  {
+    "repository": "Javilop/erdos-719-large-rank",
+    "commit": "126dbd6f2eb681180f7837d8fc80ca2bd547385a",
+    "file": "logarithm.pdf",
+    "sha256": "832994ef53314f7420b9b7ef34be40f852f1d8581716ea5f49fb5caaeb472da8"
+  },
+  {
+    "repository": "Javilop/erdos-719-superpolynomial",
+    "commit": "d81dfe4d16cff337be7c097f8c4868942f368b73",
+    "file": "paper.pdf",
+    "sha256": "15572d2b73638e0ba427bf58d981599f1c3f0c7fc88a5af7982bd47c40d94ba8"
+  },
+  {
+    "repository": "Javilop/erdos-719-quadratic",
+    "commit": "edfa740b80674b381e32ccb5dd597b698dd766b7",
+    "file": "paper.pdf",
+    "sha256": "1e4f3498a874993eb7797a5e1aa7c44c0126564e630dd6ed8981670ccf7346f3"
+  },
+  {
+    "repository": "Javilop/erdos-719-link-covers",
+    "commit": "6929656f4423321bcf5b69bb7e81b2a28060f6a1",
+    "file": "paper.pdf",
+    "sha256": "def2019e05ad9ef2160f45bc9a56c312aed951330386a77d567d56522eccc63a"
+  },
+  {
+    "repository": "Javilop/erdos-719-link-covers",
+    "commit": "6929656f4423321bcf5b69bb7e81b2a28060f6a1",
+    "file": "eight.pdf",
+    "sha256": "06c59ec33b5aef0b7a69a76b79e85794c4e0dcd86686985c2d3be4a54a1584de"
+  },
+  {
+    "repository": "Javilop/erdos-719-link-covers",
+    "commit": "6929656f4423321bcf5b69bb7e81b2a28060f6a1",
+    "file": "nine.pdf",
+    "sha256": "5c04cf5e169eba7f5fe8eb2487175696b19725e8902d5d1272159f180256cf8f"
+  },
+  {
+    "repository": "Javilop/erdos-719-active-points",
+    "commit": "85f60db9339614b4ae4e3e0ee00d597688df08da",
+    "file": "paper.pdf",
+    "sha256": "d75540a938007ee27581526f77e67c8ac5511a0a5fa9708be443ffddcd47e295"
+  },
+  {
+    "repository": "Javilop/erdos-719-johnson-potential",
+    "commit": "0a849427d29d18425df1b0ac68ebd485563cf8d2",
+    "file": "paper.pdf",
+    "sha256": "29ad254e1ecef088f5296bbf4c79960a105008bcfe29c25a53827900c256b7c6"
+  },
+  {
+    "repository": "Javilop/erdos-719-rotational-design",
+    "commit": "55c47fb2daec7b7f2e7dce58b46f50e9426c5649",
+    "file": "paper.pdf",
+    "sha256": "339e6bc30d35c8422852ee4afffd3cb7ede83824b45f219d39485da115c700a3"
+  },
+  {
+    "repository": "Javilop/erdos-719-local-squares",
+    "commit": "ae903cc0c1006bc786fc98ef393266d6b2e6dfc5",
+    "file": "paper.pdf",
+    "sha256": "22100858f65898cf04463971edd7508f4791221947564126cbe18897b47ab30a"
+  },
+  {
+    "repository": "Javilop/erdos-719-twenty-one",
+    "commit": "d1c9acaa57a057d07856ca05bff1587b2617641f",
+    "file": "paper.pdf",
+    "sha256": "bb105ca739b331e3cdabd0592cde2f27ecc53fff67896224c7704abcd4e59cc8"
+  },
+  {
+    "repository": "Javilop/erdos-719-nineteen-vertices",
+    "commit": "9c4a8d0f310d3dedb30f5b7d1ee393525d0ee2f4",
+    "file": "paper.pdf",
+    "sha256": "16c18460fa608b457313f039b8249620abb5f1430ae62c87180c0702879a4062"
+  },
+  {
+    "repository": "Javilop/erdos-719-eighteen-vertices",
+    "commit": "46fff23656a2c482f2744aa02895f6ebc2172127",
+    "file": "paper.pdf",
+    "sha256": "68d0609312569bc1ca4869f93b8543dcc74d8ad3015ffec8937abe5e8cb98ec9"
+  },
+  {
+    "repository": "Javilop/erdos-719-seventeen-vertices",
+    "commit": "66a683bd06d8511bb17f26239667327e5c62abe7",
+    "file": "paper.pdf",
+    "sha256": "ff2678a31c005364393aed6bacfd9125595087d87ea2ecb3e160036309cf99c1"
+  },
+  {
+    "repository": "Javilop/erdos-719-sixteen-vertices",
+    "commit": "ef5de48406c3b3e2cab18631e5d39510154498bd",
+    "file": "paper.pdf",
+    "sha256": "4b20e480ac740da4081981fce9341844b5e4636ab2852189ae0e0bd29d6110f0"
+  },
+  {
+    "repository": "Javilop/erdos-719-fifteen-vertices",
+    "commit": "36993ded89a838093819bf0cd96f5cddb461e41f",
+    "file": "paper.pdf",
+    "sha256": "783d14d3ffd96e82a3b19c267fe33a0b55333774924363ad77d89178522bee83"
+  },
+  {
+    "repository": "Javilop/erdos-719-fourteen-vertices",
+    "commit": "b7072efdcd9248149d115a23e9cab6c6e18857bc",
+    "file": "paper.pdf",
+    "sha256": "ec20f6eb484665a60d6fce4dea1e92578a2c58c4eef7efd849ce85bd773fcfde"
+  },
+  {
+    "repository": "Javilop/erdos-719-fourteen-vertices",
+    "commit": "b7072efdcd9248149d115a23e9cab6c6e18857bc",
+    "file": "pinned.pdf",
+    "sha256": "0887dee489cb967f5fb9449a5fa9d429e272ec2c1b620c4a905e6f9de109ba95"
+  },
+  {
+    "repository": "Javilop/erdos-719-tight-families",
+    "commit": "08dab950350e33a88115d428701059229bbee3c3",
+    "file": "paper.pdf",
+    "sha256": "80d00b1860bcc0179cd10ec3dc406f8bdde3ce4819f065a4d0438f6847f3aa20"
+  },
+  {
+    "repository": "Javilop/erdos-719-twenty-three",
+    "commit": "1cdd2979f1fab9fd198f8cba680d5607010e5f8e",
+    "file": "paper.pdf",
+    "sha256": "4ae4f0372b580101ff7b1cca5a899d69326c36bff22104d76d6bb7929e3a6227"
+  },
+  {
+    "repository": "Javilop/erdos-719-shadow-defects",
+    "commit": "ed04e9db8481d575e013522ea854dcaa6602c6a1",
+    "file": "paper.pdf",
+    "sha256": "d066ddccc374a84de794272f7257805bfcc27c26ebc4a443a7ad22e99031a03a"
+  },
+  {
+    "repository": "Javilop/erdos-719-small-packings",
+    "commit": "07bee487fa47143ce78e1e67630e7748acc6b923",
+    "file": "paper.pdf",
+    "sha256": "bde0ffda2c01c9b8c993ff2a64162bf6a89c932ad55f3117d1b2cb3a22c6bbd2"
+  },
+  {
+    "repository": "Javilop/erdos-719-three-weak-rows",
+    "commit": "213b424413b0feffcd26a0f8e3a5d5d7f15fc898",
+    "file": "paper.pdf",
+    "sha256": "8822749589f82ae70310db28d2a1e111166679fa32d7c7130abaf9d1beaf2a6b"
+  },
+  {
+    "repository": "Javilop/erdos-719-double-insertions",
+    "commit": "89e4542b140fca96346bfa374503385f85418517",
+    "file": "paper.pdf",
+    "sha256": "d405c8695e2fc48a008896da99407d26660776dfed153fdbc37d96b9fa8bcdb5"
+  },
+  {
+    "repository": "Javilop/erdos-719-rigidity",
+    "commit": "79066fbf320efe36e73d2e83f2bb80d3a7687950",
+    "file": "paper.pdf",
+    "sha256": "39c6cdf61bc0a2d7061a387bbb192a9f35de9b540d7c519af6a45f93729f35db"
+  },
+  {
+    "repository": "Javilop/erdos-719-single-replacements",
+    "commit": "b705824bd5c0db395b4b46728a6eb608235197f3",
+    "file": "paper.pdf",
+    "sha256": "e27a6e38ab096f3b396ce26c4fd22ecef64bc7f2a993ad2bc39000d1f839182e"
+  },
+  {
+    "repository": "Javilop/erdos-719-packing-products",
+    "commit": "e73bb213d301d9bbc980db3cf5cbfb0d7bee8942",
+    "file": "paper.pdf",
+    "sha256": "2bc0cc2d16663594d889ad178cde75a7df39b98dc1ec7316b5f6e0a9b96e6ea8"
+  },
+  {
+    "repository": "Javilop/erdos-719-matching-domains",
+    "commit": "72b103b0295c77f5f6db0e1fc8a272d706b299f7",
+    "file": "paper.pdf",
+    "sha256": "c78b23d33d1113f81a76bba51ba52e5c167782e9db8228dd25542e622b974bfe"
+  },
+  {
+    "repository": "Javilop/erdos-719-representatives",
+    "commit": "f379fbeb2433a459df1ae091fd00ac8e3a438429",
+    "file": "paper.pdf",
+    "sha256": "6f9388cb5272599d07718240ea4f7a19a5cbc11a56035cc62806b5f784332c27"
+  },
+  {
+    "repository": "Javilop/erdos-719-cubic-reduction",
+    "commit": "ac93484e10f0b2ea8abd59028290e7602ffeb744",
+    "file": "paper.pdf",
+    "sha256": "93c30c4d7b895e4609c1b72845c200b5e9bb841ba32b1ec3ebf5a8499e7a2c05"
+  },
+  {
+    "repository": "Javilop/erdos-719-cycle-savings",
+    "commit": "eb7a2f644fa45eabe186758b8d8af6de4bb7f09c",
+    "file": "paper.pdf",
+    "sha256": "1c1d6668effc192e2cb6aefba8abc8b57b3c5abaac049538ca56c8eb0d4686c8"
+  },
+  {
+    "repository": "Javilop/erdos-719-four-incidences",
+    "commit": "ba9a70e014eb90aaa7f49e9e3a9a66c57e241608",
+    "file": "paper.pdf",
+    "sha256": "22a2631612c23b5aa8a46b6d03decf1edba61aee813d6c0969aa556c2ac79849"
+  },
+  {
+    "repository": "Javilop/erdos-719-clique-gap",
+    "commit": "72cb7cf00a78b7f89879d1e5be9eb4014b78b440",
+    "file": "paper.pdf",
+    "sha256": "dcecc0e8dd31b38e5665cf517fc2df3e118e6396e0f4caec605fcacf9140330f"
+  },
+  {
+    "repository": "Javilop/erdos-719-two-replacements",
+    "commit": "bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa",
+    "file": "paper.pdf",
+    "sha256": "044762c21c9a0323dd23b0d4b6340ff8de500c5519113a9e28f740b1c34137f6"
+  },
+  {
+    "repository": "Javilop/erdos-719-random-matchings",
+    "commit": "266ad2c917fcdac41415a7d38f8e32b8e46f71bb",
+    "file": "paper.pdf",
+    "sha256": "665d8ae64ac59ecca2faef6abef7640c02555018115d298c9b9f136dbf5e23ad"
+  },
+  {
+    "repository": "Javilop/erdos-719-paired-roots",
+    "commit": "12915c99bb5c2b75e72f19c22afe921b264c0d0a",
+    "file": "paper.pdf",
+    "sha256": "25b9274fe522ec9c4e9c3cc5d8ca1770f6bd4d065f76845b0cd802548fe770a6"
+  },
+  {
+    "repository": "Javilop/erdos-719-light-faces",
+    "commit": "570243199fdf8d595cb20432485656f1569c33e7",
+    "file": "paper.pdf",
+    "sha256": "429a76485f97304852466641b1e11aba32373b0466fefa8fd4f5697c4238928e"
+  },
+  {
+    "repository": "Javilop/erdos-719-link-switches",
+    "commit": "b34effea26c7ea733796237379eba0e2949d543e",
+    "file": "paper.pdf",
+    "sha256": "96a01a64164af78fa0cd0b01daf122551d0e28312e511574395bfb87f313a15f"
+  }
+]

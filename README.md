@@ -1,0 +1,88 @@
+# Erdős #719 · Papers and proofs
+
+Javi Lopez
+
+[Problem statement](https://www.erdosproblems.com/719) · [Verification runs](https://github.com/Javilop/erdos-719/actions) · [File digests](papers.json)
+
+For an r-uniform hypergraph with h edges, let m be the maximum number of complete (r+1)-vertex subhypergraphs with no shared edge. Each such subhypergraph saves r parts in a decomposition into single edges and complete (r+1)-vertex subhypergraphs. The Erdős–Sauer problem asks whether h − rm is at most the extremal number for avoiding that complete hypergraph.
+
+This collection records partial results. The cited revisions specify the hypotheses, dependencies, proofs and scope of each computation. The results overlap. The number of articles is not a count of independent cases of the conjecture.
+
+## Reading guide
+
+For all orders in sufficiently large ranks, see [Paired exchanges](https://github.com/Javilop/erdos-719-paired-exchanges). For the rank-three result on up to 27 vertices, see [Persistence of active points](https://github.com/Javilop/erdos-719-active-points). For the covering argument through packing number 29, see [Tight families](https://github.com/Javilop/erdos-719-tight-families).
+
+## Articles in this repository
+
+Each article directory under `supplements/` contains the PDF, source, a description of its scope and a verification script. The article's own README distinguishes written arguments from finite checks and Lean proofs.
+
+## Earlier articles by subject
+
+The links below pin both the PDFs and the corresponding source trees to specific commits. These revision dates need not coincide with the first public appearance of the results.
+
+### Decomposition bounds and higher ranks
+
+| Paper | Source | PDF |
+|---|---|---|
+| Paired exchanges for the Erdős–Sauer problem | [`8bccbc34`](https://github.com/Javilop/erdos-719-paired-exchanges/tree/8bccbc341d5b0012c2649edd87640b1c4fff1fa3) | [PDF](https://github.com/Javilop/erdos-719-paired-exchanges/blob/8bccbc341d5b0012c2649edd87640b1c4fff1fa3/paper.pdf) |
+| The Erdős–Sauer decomposition bound from rank 262143 | [`19b3dfb1`](https://github.com/Javilop/erdos-719-rank-threshold/tree/19b3dfb1ff53a7f78403f27b4c2edf8604507c76) | [PDF](https://github.com/Javilop/erdos-719-rank-threshold/blob/19b3dfb1ff53a7f78403f27b4c2edf8604507c76/paper.pdf) |
+| The Erdős–Sauer decomposition problem in all sufficiently large ranks | [`126dbd6f`](https://github.com/Javilop/erdos-719-large-rank/tree/126dbd6f2eb681180f7837d8fc80ca2bd547385a) | [PDF](https://github.com/Javilop/erdos-719-large-rank/blob/126dbd6f2eb681180f7837d8fc80ca2bd547385a/paper.pdf) · [logarithm](https://github.com/Javilop/erdos-719-large-rank/blob/126dbd6f2eb681180f7837d8fc80ca2bd547385a/logarithm.pdf) |
+| A superpolynomial range for the Erdős–Sauer decomposition problem | [`d81dfe4d`](https://github.com/Javilop/erdos-719-superpolynomial/tree/d81dfe4d16cff337be7c097f8c4868942f368b73) | [PDF](https://github.com/Javilop/erdos-719-superpolynomial/blob/d81dfe4d16cff337be7c097f8c4868942f368b73/paper.pdf) |
+| A density bound for face covers and two applications to the Erdős–Sauer problem | [`edfa740b`](https://github.com/Javilop/erdos-719-quadratic/tree/edfa740b80674b381e32ccb5dd597b698dd766b7) | [PDF](https://github.com/Javilop/erdos-719-quadratic/blob/edfa740b80674b381e32ccb5dd597b698dd766b7/paper.pdf) |
+| Pair covers of triples and triple covers of four-sets | [`6929656f`](https://github.com/Javilop/erdos-719-link-covers/tree/6929656f4423321bcf5b69bb7e81b2a28060f6a1) | [PDF](https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/paper.pdf) · [eight](https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/eight.pdf) · [nine](https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf) |
+
+### Rank three by number of vertices
+
+| Paper | Source | PDF |
+|---|---|---|
+| Persistence of active points in tetrahedron packings | [`85f60db9`](https://github.com/Javilop/erdos-719-active-points/tree/85f60db9339614b4ae4e3e0ee00d597688df08da) | [PDF](https://github.com/Javilop/erdos-719-active-points/blob/85f60db9339614b4ae4e3e0ee00d597688df08da/paper.pdf) |
+| A neighbourhood potential for tetrahedron packings | [`0a849427`](https://github.com/Javilop/erdos-719-johnson-potential/tree/0a849427d29d18425df1b0ac68ebd485563cf8d2) | [PDF](https://github.com/Javilop/erdos-719-johnson-potential/blob/0a849427d29d18425df1b0ac68ebd485563cf8d2/paper.pdf) |
+| Residual degrees in tetrahedron packings | [`55c47fb2`](https://github.com/Javilop/erdos-719-rotational-design/tree/55c47fb2daec7b7f2e7dce58b46f50e9426c5649) | [PDF](https://github.com/Javilop/erdos-719-rotational-design/blob/55c47fb2daec7b7f2e7dce58b46f50e9426c5649/paper.pdf) |
+| Local squares and tetrahedron packings | [`ae903cc0`](https://github.com/Javilop/erdos-719-local-squares/tree/ae903cc0c1006bc786fc98ef393266d6b2e6dfc5) | [PDF](https://github.com/Javilop/erdos-719-local-squares/blob/ae903cc0c1006bc786fc98ef393266d6b2e6dfc5/paper.pdf) |
+| Ten triples after deletion and twenty-one four-sets | [`d1c9acaa`](https://github.com/Javilop/erdos-719-twenty-one/tree/d1c9acaa57a057d07856ca05bff1587b2617641f) | [PDF](https://github.com/Javilop/erdos-719-twenty-one/blob/d1c9acaa57a057d07856ca05bff1587b2617641f/paper.pdf) |
+| Packing tetrahedra on nineteen vertices | [`9c4a8d0f`](https://github.com/Javilop/erdos-719-nineteen-vertices/tree/9c4a8d0f310d3dedb30f5b7d1ee393525d0ee2f4) | [PDF](https://github.com/Javilop/erdos-719-nineteen-vertices/blob/9c4a8d0f310d3dedb30f5b7d1ee393525d0ee2f4/paper.pdf) |
+| Packing tetrahedra on eighteen vertices | [`46fff236`](https://github.com/Javilop/erdos-719-eighteen-vertices/tree/46fff23656a2c482f2744aa02895f6ebc2172127) | [PDF](https://github.com/Javilop/erdos-719-eighteen-vertices/blob/46fff23656a2c482f2744aa02895f6ebc2172127/paper.pdf) |
+| Packing tetrahedra on seventeen vertices | [`66a683bd`](https://github.com/Javilop/erdos-719-seventeen-vertices/tree/66a683bd06d8511bb17f26239667327e5c62abe7) | [PDF](https://github.com/Javilop/erdos-719-seventeen-vertices/blob/66a683bd06d8511bb17f26239667327e5c62abe7/paper.pdf) |
+| Packing tetrahedra on sixteen vertices | [`ef5de484`](https://github.com/Javilop/erdos-719-sixteen-vertices/tree/ef5de48406c3b3e2cab18631e5d39510154498bd) | [PDF](https://github.com/Javilop/erdos-719-sixteen-vertices/blob/ef5de48406c3b3e2cab18631e5d39510154498bd/paper.pdf) |
+| The Erdős–Sauer bound on fifteen vertices in rank three | [`36993ded`](https://github.com/Javilop/erdos-719-fifteen-vertices/tree/36993ded89a838093819bf0cd96f5cddb461e41f) | [PDF](https://github.com/Javilop/erdos-719-fifteen-vertices/blob/36993ded89a838093819bf0cd96f5cddb461e41f/paper.pdf) |
+| The Erdős–Sauer bound through fourteen vertices in rank three | [`b7072efd`](https://github.com/Javilop/erdos-719-fourteen-vertices/tree/b7072efdcd9248149d115a23e9cab6c6e18857bc) | [PDF](https://github.com/Javilop/erdos-719-fourteen-vertices/blob/b7072efdcd9248149d115a23e9cab6c6e18857bc/paper.pdf) · [pinned](https://github.com/Javilop/erdos-719-fourteen-vertices/blob/b7072efdcd9248149d115a23e9cab6c6e18857bc/pinned.pdf) |
+
+### Packing and covering four-sets
+
+| Paper | Source | PDF |
+|---|---|---|
+| Tight families of four-sets and the bound through twenty-nine | [`08dab950`](https://github.com/Javilop/erdos-719-tight-families/tree/08dab950350e33a88115d428701059229bbee3c3) | [PDF](https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf) |
+| Conflicts of private replacements and twenty-three four-sets | [`1cdd2979`](https://github.com/Javilop/erdos-719-twenty-three/tree/1cdd2979f1fab9fd198f8cba680d5607010e5f8e) | [PDF](https://github.com/Javilop/erdos-719-twenty-three/blob/1cdd2979f1fab9fd198f8cba680d5607010e5f8e/paper.pdf) |
+| Packing and covering near a triple shadow | [`ed04e9db`](https://github.com/Javilop/erdos-719-shadow-defects/tree/ed04e9db8481d575e013522ea854dcaa6602c6a1) | [PDF](https://github.com/Javilop/erdos-719-shadow-defects/blob/ed04e9db8481d575e013522ea854dcaa6602c6a1/paper.pdf) |
+| Face covers for packings of size at most eight | [`07bee487`](https://github.com/Javilop/erdos-719-small-packings/tree/07bee487fa47143ce78e1e67630e7748acc6b923) | [PDF](https://github.com/Javilop/erdos-719-small-packings/blob/07bee487fa47143ce78e1e67630e7748acc6b923/paper.pdf) |
+| Three weak rows in triple covers | [`213b4244`](https://github.com/Javilop/erdos-719-three-weak-rows/tree/213b424413b0feffcd26a0f8e3a5d5d7f15fc898) | [PDF](https://github.com/Javilop/erdos-719-three-weak-rows/blob/213b424413b0feffcd26a0f8e3a5d5d7f15fc898/paper.pdf) |
+| Two simultaneous insertions around a packing row | [`89e4542b`](https://github.com/Javilop/erdos-719-double-insertions/tree/89e4542b140fca96346bfa374503385f85418517) | [PDF](https://github.com/Javilop/erdos-719-double-insertions/blob/89e4542b140fca96346bfa374503385f85418517/paper.pdf) |
+| Rigidity and two weak rows in triple covers | [`79066fbf`](https://github.com/Javilop/erdos-719-rigidity/tree/79066fbf320efe36e73d2e83f2bb80d3a7687950) | [PDF](https://github.com/Javilop/erdos-719-rigidity/blob/79066fbf320efe36e73d2e83f2bb80d3a7687950/paper.pdf) |
+| Single private replacements for four-sets | [`b705824b`](https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3) | [PDF](https://github.com/Javilop/erdos-719-single-replacements/blob/b705824bd5c0db395b4b46728a6eb608235197f3/paper.pdf) |
+| Products of maximum packings of four-sets | [`e73bb213`](https://github.com/Javilop/erdos-719-packing-products/tree/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942) | [PDF](https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf) |
+| Matching domains for packing and covering four-sets | [`72b103b0`](https://github.com/Javilop/erdos-719-matching-domains/tree/72b103b0295c77f5f6db0e1fc8a272d706b299f7) | [PDF](https://github.com/Javilop/erdos-719-matching-domains/blob/72b103b0295c77f5f6db0e1fc8a272d706b299f7/paper.pdf) |
+| Disjoint representatives in products of four-sets | [`f379fbeb`](https://github.com/Javilop/erdos-719-representatives/tree/f379fbeb2433a459df1ae091fd00ac8e3a438429) | [PDF](https://github.com/Javilop/erdos-719-representatives/blob/f379fbeb2433a459df1ae091fd00ac8e3a438429/paper.pdf) |
+| A cubic reduction for triple covers | [`ac93484e`](https://github.com/Javilop/erdos-719-cubic-reduction/tree/ac93484e10f0b2ea8abd59028290e7602ffeb744) | [PDF](https://github.com/Javilop/erdos-719-cubic-reduction/blob/ac93484e10f0b2ea8abd59028290e7602ffeb744/paper.pdf) |
+| Simultaneous savings on cycles of four-sets | [`eb7a2f64`](https://github.com/Javilop/erdos-719-cycle-savings/tree/eb7a2f644fa45eabe186758b8d8af6de4bb7f09c) | [PDF](https://github.com/Javilop/erdos-719-cycle-savings/blob/eb7a2f644fa45eabe186758b8d8af6de4bb7f09c/paper.pdf) |
+| Four incidences on lightly marked rows | [`ba9a70e0`](https://github.com/Javilop/erdos-719-four-incidences/tree/ba9a70e014eb90aaa7f49e9e3a9a66c57e241608) | [PDF](https://github.com/Javilop/erdos-719-four-incidences/blob/ba9a70e014eb90aaa7f49e9e3a9a66c57e241608/paper.pdf) |
+| Four-set covers at small clique covering gap | [`72cb7cf0`](https://github.com/Javilop/erdos-719-clique-gap/tree/72cb7cf00a78b7f89879d1e5be9eb4014b78b440) | [PDF](https://github.com/Javilop/erdos-719-clique-gap/blob/72cb7cf00a78b7f89879d1e5be9eb4014b78b440/paper.pdf) |
+
+### General packing methods
+
+| Paper | Source | PDF |
+|---|---|---|
+| Two private replacements in every rank | [`bd968a40`](https://github.com/Javilop/erdos-719-two-replacements/tree/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa) | [PDF](https://github.com/Javilop/erdos-719-two-replacements/blob/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa/paper.pdf) |
+| A matching distribution with local codegree bounds | [`266ad2c9`](https://github.com/Javilop/erdos-719-random-matchings/tree/266ad2c917fcdac41415a7d38f8e32b8e46f71bb) | [PDF](https://github.com/Javilop/erdos-719-random-matchings/blob/266ad2c917fcdac41415a7d38f8e32b8e46f71bb/paper.pdf) |
+| Paired roots in graph links | [`12915c99`](https://github.com/Javilop/erdos-719-paired-roots/tree/12915c99bb5c2b75e72f19c22afe921b264c0d0a) | [PDF](https://github.com/Javilop/erdos-719-paired-roots/blob/12915c99bb5c2b75e72f19c22afe921b264c0d0a/paper.pdf) |
+| One light face per member | [`57024319`](https://github.com/Javilop/erdos-719-light-faces/tree/570243199fdf8d595cb20432485656f1569c33e7) | [PDF](https://github.com/Javilop/erdos-719-light-faces/blob/570243199fdf8d595cb20432485656f1569c33e7/paper.pdf) |
+| Switches in links of simplex families | [`b34effea`](https://github.com/Javilop/erdos-719-link-switches/tree/b34effea26c7ea733796237379eba0e2949d543e) | [PDF](https://github.com/Javilop/erdos-719-link-switches/blob/b34effea26c7ea733796237379eba0e2949d543e/paper.pdf) |
+
+## Checking the archive
+
+Run `python3 -B ci/index.py` to check the pinned bibliography and `python3 -B ci/supplements.py` to check the accompanying article directories. Use `python3 -B ci/index.py --download` to compare the PDFs with the SHA-256 digests in the index over HTTPS.
+
+The verification workflow records its commit. It validates each article's SHA256SUMS file before running `bash -euo pipefail verify.sh` from the article directory. The manifest uses paths relative to that directory, without a leading `./`, and covers all files except itself. The manifest includes README.md, paper.pdf, paper.tex and verify.sh. Passing these checks establishes only what the individual programs verify. The earlier repositories have their own verification runs.
+
+## Attribution and licensing
+
+Javi Lopez used OpenAI Codex extensively in the research, writing and verification. The original code in this index is available under the [MIT license](LICENSE). The explanatory text and index data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each linked work retains its own attribution and licensing terms.
