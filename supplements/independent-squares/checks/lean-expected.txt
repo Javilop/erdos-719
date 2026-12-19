@@ -1,0 +1,3 @@
+'IndependentSquares.exclusive_priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentSquares.no_obstruction' does not depend on any axioms
+'IndependentSquares.two_faces' depends on axioms: [propext]

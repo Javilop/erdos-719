@@ -1,0 +1,18 @@
+Double normal forms 4
+Ordered helper pairs including the two fresh symbols 2 0 1 1 2
+Priority orientation and the nine possible overlaps
+Two-label configurations 49626 independent with 2,3,4 squares 0 0 5618
+Final profiles at costs 0,1,2 1 24 96
+Admissible local, double and assignment profiles 5241
+Four-row control requires more than two faces
+Comparison example 42 rows, optimum (11, 3), 31 faces with budget 33
+Priority example 21 rows, optimum (8, 2), 21 faces with budget 24
+Both cases of a double with two opposing locals
+Three controls rejected for the expected reasons
+All 2048 families containing one square on six points 1024 1020 4
+Two squares and a double with 9 pairs, varying 14 locals 15600 0 784
+Two exposed labels give an improved product (9, 2)
+Partial injections, compatible, incompatible with equal and unequal complements 1441729 384777 16 144
+Opposition profiles, allowed, residual cases, free and near assignments 784 129 592 461 131
+Odd cycle, central rows, blocked pairs, marked singles 5 5 15
+Combined example 129 rows, optimum (37, 6), 92 explicit purchases, bound 111

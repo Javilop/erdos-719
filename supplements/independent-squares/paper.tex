@@ -1,0 +1,1025 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Independent squares in packing and covering},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.14}
+\renewcommand{\ttdefault}{lmtt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/independent-squares}{\texttt{supplements/independent-squares}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\dom}[3]{#1\!\mid\!#2\!\mid\!#3}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Independent squares in packing and covering\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+Among all maximum packings of four-sets, allow independent changes
+to a second member at as many positions as possible. Suppose the remaining positions
+can be grouped in twos, each group admitting a simultaneous change of
+its two members along a four-cycle. If the groups are independent, three
+triples per packed member suffice to cover the family. We allow all
+contacts between other members and the groups. We show how to choose
+one prescribed triple per paired position and where to cover members
+obstructing two groups at once. A second theorem allows additional
+square changes at ungrouped positions.
+
+\sect{1}{Packing data}
+Let $\F$ be any finite family of distinct four-sets. A \emph{face}
+is a triple. Members \emph{touch} if they share a face, including
+equality, and \emph{avoid} each other otherwise. A packing consists of
+mutually avoiding members. Let $\nu$ be the maximum size of a packing
+and let $\tau$ be the minimum number of faces covering $\F$ by inclusion.
+
+A \emph{product}~\cite{prod} consists of $m$ positions. Each offers a
+single member or a pair of distinct touching members called its
+\emph{ends}. Members offered at different positions avoid each other.
+Choosing one member at every position gives a packing of size $m$.
+
+Group some of the single positions in twos. Each group must give a
+\emph{square}~\cite{sq}, with core $pq$ and rim $a,b,c,d$ in cyclic
+order. We denote it by $\dom{pq}{ac}{bd}$, listing opposite rim points
+together. All six points are distinct. Its members and two options are
+\[
+  \{pqab,pqcd\},\qquad \{pqbc,pqda\}.
+\]
+We write sets by juxtaposition. The original singles form one option.
+Require all four members to belong to $\F$. We now have three kinds
+of groups, namely squares, paired positions and leftover singles.
+Members offered by different groups must avoid each other. This is
+\emph{independence}. Points may be shared. Choosing one option in
+each square, one end of each pair and all leftover singles still
+gives a packing of size $m$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\draw[very thick,ink] (0,0)--(1,0) (0,1.15)--(1,1.15);
+\draw[very thick,sea,densely dashed] (0,0)--(0,1.15) (1,0)--(1,1.15);
+\foreach \x/\y/\s/\pos in {0/0/a/below,1/0/b/below,1/1.15/c/above,0/1.15/d/above}{
+  \fill[ink] (\x,\y) circle(2pt) node[\pos] {$\s$};}
+\draw[very thick,ink] (1.7,1.07)--(2.1,1.07);
+\draw[very thick,sea,densely dashed] (1.7,.5)--(2.1,.5);
+\node[right] at (2.18,1.07) {\small First option on the rim};
+\node[right] at (2.18,.5) {\small Second option on the rim};
+\node[right] at (1.65,-.07) {\small Adjoin the core $pq$ to each edge.};
+\end{tikzpicture}
+\end{center}
+
+\newsec{2}{Result and first payments}
+Write $s$ for the number of squares, $r$ for the number of paired
+positions and $h$ for the number of leftover singles. Thus
+$m=2s+r+h$.
+
+\heading{Theorem 1}
+From the explicit data of Section~1 one can construct in polynomial
+time at least one of the following.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item A packing of size $m+1$.
+\item A product of size $m$ with at least $r+1$ paired positions.
+\item A cover with at most $3m+h$ faces.
+\end{itemize}
+A new product need not retain the groupings into squares. In particular
+if $m=\nu$ and the number $r$ is largest possible among products of this
+size, then
+\[
+             \tau\le 3\nu+h.
+\]
+If all single positions can be grouped, we get $\tau\le3\nu$.
+
+\heading{Context}
+The latter inequality is the four-set case of a conjecture of Aharoni
+and Zerbib~\cite[Conjecture~1.10]{az}. For the family of tetrahedra
+of a triple system with $n$ points and $e$ edges, deleting a cover
+leaves at most $\ex_3(n,K_4^{(3)})$ edges. If $\tau\le3\nu$, grouping
+the four faces of each packed tetrahedron and leaving all other edges
+as singletons gives $e-3\nu\le \ex_3(n,K_4^{(3)})$ parts. This proves
+these cases of Erd\H{o}s--Sauer~\cite{er}.
+
+The matching and cycle criteria~\cite{match,cycle} allow larger
+domains. Here we use independence of the offered rows and dispense
+with conditions on the contacts of other members. Only one square
+partner per grouped single is needed. Section~8 compares the tests
+on the same data.
+
+\heading{First payments}
+Buy the four faces of every leftover single. In each square
+buy the four triples consisting of the core and one rim point.
+For a pair $P=H+b$, $Q=H+z$ with common triple $H$, three faces
+cover every member touching both ends. Such a member contains $H$
+or is $(H-v)+b+z$ for some $v\in H$. We may prescribe $P-u$ for
+\emph{any} $u\in H$, then buy
+\[
+                     H,\qquad P-u,\qquad bzu.
+\]
+We may prescribe at $Q$ instead. We defer the choice of prescription
+until Section~7.
+
+\heading{Plan}
+The allowance left at each square is two faces. Some members can
+be covered at either of two squares. We assign them after choosing
+the prescriptions, using a local change involving up to five new
+packing members to control the choices.
+
+\newsec{3}{The remaining members}
+Remove from consideration the members covered by the first payments
+at squares and leftover singles, and all members touching both ends
+of any pair. Call the remaining members \emph{targets}.
+
+A target \emph{blocks} a square if it touches a member in each of
+the two options. A target blocking no square gives a larger packing.
+Choose at each group an option avoiding it, then add it. Henceforth
+suppose no such augmentation is available.
+
+A blocker at $i=\dom{pq}{ac}{bd}$ uses exactly one core point.
+Using both would give a paid face, and avoiding both gives no
+contact. Its other three points must contain a rim edge in each
+option, so they are three rim points. Call the omitted point the
+\emph{slot} and the core point the \emph{colour}. For instance
+\[
+  T=pabc\qquad\text{has slot }d\text{ and colour }p .
+\]
+It touches one member in each option, through $pab$ and $pbc$.
+Its other faces are the \emph{slot label} $abc$ and the
+\emph{diagonal label} $pac$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+\draw[very thick,sea] (0,0)--(1,0)--(1,1.15);
+\draw[thick,ink,densely dashed] (1,1.15)--(0,1.15)--(0,0);
+\foreach \x/\y/\s/\pos in {0/0/a/below,1/0/b/below,1/1.15/c/above}{
+  \fill[sea] (\x,\y) circle(2pt) node[\pos] {$\s$};}
+\draw[ink,thick,fill=white] (0,1.15) circle(2.4pt) node[above] {$d$};
+\node[right] at (1.55,1.04) {\small The two contacts of $pabc$ in $i$};
+\node[right] at (1.55,.47) {\small lie over the solid edges $ab,bc$.};
+\node[right] at (1.55,-.10) {\small The opposite slot $b$ also uses $pac$ in colour $p$.};
+\end{tikzpicture}
+\end{center}
+
+No face appears in two groups. Thus a target blocks one square
+(a \emph{local} member) or two (a \emph{double}). A double uses
+all four faces and cannot touch any further group. Any face of
+a target occurs in at most one offered member, since the face shared
+by two members of a square is paid and two ends of a pair are
+already dealt with.
+
+A local member must touch some paired end, or we get a product
+with one more paired position. Indeed we can choose any option
+in its square and avoid it at every other square. Pair it with
+the unique member touched in the chosen options and retain all
+the original pairs. In the rest of the proof we assume this
+improvement and the later explicit improvements are unavailable.
+
+\newsec{4}{Doubles and adjacent local members}
+A double has the following form up to names, as in~\cite[Section~4]{match}.
+\[
+       D=pabc,\qquad i=\dom{pq}{ac}{bd},\qquad j=\dom{az}{bp}{ce}.
+\]
+Indeed, $j$ uses $abc,pac$, so its core point in $D$ is $a$ or $c$.
+Choose $a$. The two edges $bc,pc$ determine three rim points, and
+we call the other $e$. All eight symbols are distinct. For the only
+possible extra equalities, $z=q$ or $e=q$ would give a contact of
+$azbc$ or $azpe$ with $pqab$, respectively. Similarly $z=d$ or $e=d$
+would give a contact of $azpc$ or $azpe$ with $pqad$.
+
+\heading{Uniqueness}
+There is at most one double at a slot. Doubles in opposite slots
+have different colours. A second double through $abc$ or $pac$ at
+$i$ would have to involve $j$, since this face belongs to an offered
+member there. The candidate $qabc$ would require $qac$ in $j$, but
+$q$ is absent. The candidate $pacd$ would require $acd$ in $j$, but
+$d$ is absent.
+
+Call a local member \emph{exposed} if the opposite slot holds a
+double of its colour. They have the same diagonal label. This label
+already occurs in a second square, so the local member has just one
+possible face for its required paired contact, its slot label.
+
+\heading{Mixed edges}
+Draw an edge between adjacent slots when they carry local members
+of different colours. The two members avoid one another. Keep the
+square member on the edge joining their slots and take both locals.
+Unless this gives an augmentation, some other group has no option
+avoiding both. Call it a \emph{helper}. Each local separately can
+be avoided there. Hence the helper has members $W,Z$ in opposite
+options touching the two locals respectively, with each avoiding
+the other local. They touch one another, as is true of any two
+members in opposite options of a square or pair.
+
+For $T=pabc$ and $T'=qbcd$ the only possibility is
+\[
+                   W=abc+t,\qquad Z=bcd+t
+\]
+for a new point $t$. Indeed the available faces are $abc,pac$
+and $bcd,qbd$. The diagonal labels are disjoint. With $abc,qbd$,
+contact would require $W=abc+q$ or $abc+d$, touching $i$ or $T'$.
+The other mixed choice is symmetric. With $abc,bcd$ the added
+points must agree, since neither row may touch the opposite local.
+The contacts exclude all six points of $i$ as the added point.
+
+Thus mixed edges form a matching. Two neighbours at one slot would
+require the same helper member at its slot label. The two members
+needed in the opposite option have different slot labels and the
+same added point. They touch, which is impossible in one option.
+
+\newsec{5}{Opposition at both ends of a double}
+Keep the notation $D=pabc$, $i=\dom{pq}{ac}{bd}$ and
+$j=\dom{az}{bp}{ce}$. A local member \emph{opposes} $D$ at one
+of its squares if it is in an adjacent slot and has the opposite
+colour. Its slot is \emph{near} if the slot point belongs to the
+core of the other square and \emph{far} otherwise. The candidates are
+\[
+   N_i=qbcd,\quad F_i=qabd,\qquad
+   N_j=zbce,\quad F_j=zcpe .
+\]
+Choose one opposing local at each square, if possible. In each
+square keep the member on the edge between the slots of $D$ and
+the local. The retained members are $pqad,pqcd$ for $N_i,F_i$
+respectively and $azep,azeb$ for $N_j,F_j$. By direct intersection
+these two members, $D$ and the two locals form a packing of five.
+
+Thus some helper outside $i,j$ must prevent the augmentation,
+or we are done. Only the two locals can touch the helper. Write
+$W,Z$ for its members as in Section~4. The table gives all possibilities,
+where $t$ is outside the eight points.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Locals & $W$ & $Z$\\
+\midrule
+$F_i,F_j$ & \multicolumn{2}{l}{Impossible}\\
+$N_i,F_j$ & $bcde$ & $zcde$\\
+$F_i,N_j$ & $qbde$ & $bcde$\\
+$N_i,N_j$ & $bcd+t$ & $bce+t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To check this, the available faces are
+\[
+\begin{array}{c|c|c|c}
+ N_i&F_i&N_j&F_j\\ \hline
+ bcd,\ qbd & abd,\ qbd & bce,\ zce & cpe,\ zce .
+\end{array}
+\]
+The two far members are disjoint. For $N_i,F_j$ only $bcd$ has
+a point in common with the opposite faces, namely $c$. Thus $W$
+adds $p,z$ or $e$ to $bcd$. Adding $p$ or $z$ touches $i$ or $j$.
+The other row adds $b$ or $d$ to $cpe$ or $zce$. Both $cpe$
+choices touch $i$, and $zce+b$ touches $j$. This leaves the stated
+pair. Exchanging the roles of the squares gives the third row.
+
+For $N_i,N_j$, using $qbd$ against $bce$ would require $Z=bce+q$
+or $bce+d$, touching $N_i$. Using $bcd$ against $zce$ is symmetric,
+and the two diagonal labels are disjoint. Thus only $bcd,bce$
+remain, with a common fourth point since a cross contact with the
+other local is forbidden. That point is none of the eight by
+avoidance of $i,j$ and of the opposite local.
+
+\newsec{6}{Prescribing faces at paired positions}
+We need two consequences of the table when both ends of a double
+have opposition.
+
+\heading{Unique opponents}
+If $F_i$ and $N_i$ both occur, the other square has only $N_j$.
+The two tests require $bcde$ and $bce+t$ through the same slot
+label $bce$ of $N_j$, impossible. The other end is symmetric.
+
+\heading{A near opponent lies on no mixed edge}
+For $N_i$, a mixed edge to the slot of $D$ would require a local
+member equal to $D$. At the other adjacent slot the only candidate
+is $pacd$. It is exposed by $D$, so its slot label $acd$ occurs
+in a paired end. This pair would have to be the helper of the mixed
+edge by Section~4. Its member through $bcd$ would be $W$ in the
+table, either $bcde$ or $bcd+t$. Its opposite end would have to
+be $acde$ or $acd+t$ respectively, different from $Z$ in the table.
+The same reasoning applies to $N_j$.
+
+\heading{One exposed label per end}
+An exposed local member $T=pabc$ in $i=\dom{pq}{ac}{bd}$
+has a corresponding double $pacd$. Write $j=\dom{az}{pd}{ce}$
+for the other square of that double, exchanging $a,c$ if needed.
+Call $i$ primary and $j$ secondary. The slot label $Y=abc$ occurs
+in a paired end $P$. The only other contacts of $T$ are through
+$pab,pbc$ in $i$ and $pac$ in $j$. The end $P$ cannot contain
+$d$, as then it meets $j$ through $acd$. It cannot contain $p,q$
+or $z$ by avoidance of $i,j$.
+
+Suppose two distinct exposed labels $Y,Y'$ occur at $P$, for
+members $T=p+Y$, $T'=p'+Y'$. Use primes for the corresponding
+second set of coordinates. The primary squares differ since
+otherwise $Y\cup Y'=P$ is the whole rim, impossible as just seen.
+A primary cannot be a secondary since the former core misses $P$
+and the latter meets $P$. If $j=j'$, then $a=a'$ since $P$
+contains the rim point $c$ and cannot contain both core points.
+The rim points $c,c'$ cannot be adjacent since $P$ contains $a$.
+Hence they have the same neighbours, so $\{p,d\}=\{p',d'\}$.
+The primary members $pqad$ and $p'q'a'd'$ then touch through
+$apd$. Thus the four squares are distinct.
+
+The outside points differ. If $p=p'$, the face $p+(Y\cap Y')$
+would occur in one of $i,j$ and one of $i',j'$. Hence $T,T'$
+avoid one another. Choose an option in each secondary avoiding
+the respective local member. Keep the end opposite $P$ as a
+single. Pair $T,T'$ each with the unique member touched in its
+primary and retain all other pairs. This gives one more paired
+position. We may therefore assume each end supports at most
+one exposed label.
+
+\newsec{7}{Assignment and completion of the cover}
+\heading{Priority}
+Use the table before buying faces at pairs. In an $N_i,F_j$
+case with $N_i$ exposed, the helper must be a paired group since
+it uses the slot label of $N_i$. Give its end $W$ priority, and
+likewise in the symmetric case. In the display the pair is
+$bcde,zcde$. Of the three faces made up of the two tips $b,z$
+and one point of $cde$, two occur in $j$, namely $bzc,bze$.
+Here $z$ is in the core of $j$ and $b$ on its rim.
+
+One pair cannot have priority in both directions. The two sets
+of two faces out of three would intersect. Their corresponding
+squares would therefore coincide, impossible since the two tips
+would reverse their roles as core and rim points.
+
+At each pair prescribe the exposed label of the priority end,
+or of either end supporting such a label if there is no priority.
+With no request choose arbitrarily. Buy the three faces of
+Section~2. This removes every $N,F$ case with the near member
+exposed and every $N,N$ case with both exposed. In the latter
+case both slot labels in the table are in opposite ends of one
+pair, so one is prescribed. For the assignment we retain all doubles, even if a purchase
+has already covered one.
+
+\heading{Assignment}
+Assign each double to an end with no remaining opposing local
+member if possible. Otherwise assign it to a near end with an
+unexposed opponent. This exists by the preceding choices. Thus
+each double at its assigned end has at most one opposing local
+member. If present, this opponent is unexposed and on no mixed
+edge of locals.
+
+\heading{Two faces at each square}
+Consider the remaining locals and assigned doubles. No member
+can have members of the opposite colour at both neighbouring
+slots. These neighbours cannot both be doubles by Section~4.
+If both are locals, a local centre contradicts the matching of
+mixed edges, and a double centre contradicts assignment. If one
+is local and one a double, a local centre opposes an assigned
+double and lies on a mixed edge. A double centre has an opposing
+local exposed by the other double. Both are excluded.
+
+Two members of one colour share a face, since their rims share at least
+two points. Two in one slot share its label.
+With at most two occupied slots, pay one face per slot. With
+three, if the middle has one colour, a neighbour has just that
+colour. Pair those two and pay the remaining slot. A middle
+with both colours forces two single-colour neighbours of
+different colours, so pair by colour. With four occupied slots
+a two-colour slot would force these same neighbours, leaving no
+possible colour opposite it. Thus each has one colour, and a
+three-to-one split is forbidden at the minority slot. Pair by
+colour again.
+
+This gives $6s+3r+4h=3m+h$. All tests involve lists of bounded
+length of targets, and all choices at untouched groups can be
+made separately. This proves the theorem.\done
+
+\newsec{8}{Comparison on one product}
+The theorem permits contacts excluded in the matching-domain
+test~\cite[Section~2]{match} and configurations of sides outside
+the cycle test~\cite[Theorem~1]{cycle}. Here is one connected example
+for both comparisons, on the same packing data throughout.
+It is an arbitrary family of four-sets.
+
+Take the eight offered members of
+\[
+             i=\dom{pq}{ac}{bd},\qquad j=\dom{az}{bp}{ce}.
+\]
+Add one pair $qbdk,qbkl$ and the following five members.
+\[
+                 pabc,\quad qabd,\quad qbcd,\quad qacd,\quad qabc .
+\]
+Add the four chords $pqac,pqbd,azbp,azce$ and the member
+$qbdl$. Take a second copy, capitalizing all letters except $a,c$.
+Include one more pair $qacx,Qacx$, where $x$ is new. All different
+letters, including upper and lower case, denote different points.
+These are the $42$ members of $\F$. They form a connected graph
+under touching. In each copy $pabc$ joins the two squares, the four
+members of colour $q$ touch $i$, and $qabd$ touches the first pair.
+The final pair joins the copies through $qabc$ and $Q a B c$.
+The recurrence of Section~20 verifies that $(m,r)=(11,3)$ is optimal.
+With $h=0$ our bound is $33$.
+
+\heading{Cycle test}
+The sides of $i$, meaning members with one core point and three
+rim points, are exactly the five displayed members. They need three
+faces. Indeed $pabc$ can be paired only with $qabc$ and the other
+three have no common face. A three-face cover is $abc,qbd,qac$.
+The only side of colour $p$ touches two offered members of $j$, so
+is not simple. Thus neither all sides are simple nor are there two
+simple sides of different colours at adjacent centres.
+
+\heading{Matching-domain test}
+Represent each pair by its two one-member options with a two-point
+core in their intersection. The initial payments are the square
+payments and, at each pair, two faces of a chosen end. Each copy
+has a surviving double $pabc$ joining $i,j$ in the graph of
+domains. At least one of $qabc$ and its copy survives, since only
+its own end of the last pair can cover it by an initial payment.
+This member blocks $i$ alone but touches $j$ in the same component,
+violating separation. This holds for every choice of initial
+options and pair cores.
+
+\heading{Partners}
+Among members avoiding all paired ends, each copy has just the
+two squares, the two chords on core $az$ and the double.
+The chords on core $pq$ meet paired ends. Each chord on $az$
+touches both singles of $j$, so only the double can have exactly
+one owner in each of two squares. A private square joining them
+would require two such members.
+Thus every single has exactly one private square partner, outside the
+two-partner condition of~\cite{partners}.
+
+\newsec{9}{Combining two kinds of square changes}
+Keep the assumptions on the groups in Section~1, now with $m=\nu$
+and the largest possible number of paired positions. Write $L$ for
+the $h$ leftover singles, calling the original independent squares
+\emph{square groups}. We also allow the following changes among
+the rows of $L$.
+
+\heading{Lists}
+At $U\in L$ one may mark two or three square changes on a common
+two-point base $D_U\subset U$, using distinct partners in $L$.
+One may also leave the row unmarked. In a marked change write
+\[
+  U=D+z+w,\qquad W=D+y+y',\qquad
+  D+z+y,\quad D+w+y'
+\]
+for the row, the partner, and the two \emph{moves} respectively,
+where $D=D_U$ and all six points are distinct. The moves must
+belong to $\F$, touch exactly $U,W$ among the rows of $L$, and
+avoid every offered member of every square group and every end of
+every paired position. No compatibility of moves from different
+lists is assumed. The partner need not itself have a list.
+
+For $w\in C_U=U\om D_U$, let $K_U(w)$ be the set of tips $y$ in
+the moves deleting $w$. All tips in the list are distinct, since
+the partners have the same base and avoid one another.
+
+\heading{Theorem 2}
+Let $b$ count unmarked rows of $L$ and $g$ count its rows with
+three changes. Then
+\[
+                     \tau\le 3\nu+b-g .
+\]
+In particular $b\le g$ suffices for $\tau\le3\nu$. This includes
+products with one independent option change for each grouped
+single and two changes on a common base at each other single.
+
+\heading{Payments}
+At a marked row buy the two faces through its base. At an unmarked
+row buy all four faces. Make the square group payments of
+Section~2. Again set aside members touching both ends of a paired
+position, with the prescription still arbitrary. Call the remaining
+unpaid members targets. Sections~10--13 adapt the common-base part
+of~\cite{partners}. Sections~14--18 treat the interaction with
+square groups.
+
+\newsec{10}{Targets avoiding a choice in each square group}
+A target blocking no square group allows a choice of two members in
+each square group avoiding it. Fix those choices temporarily.
+All lists avoid them, so all arguments about the rows of $L$ can
+retain these choices as singles. In particular a member avoiding
+all paired ends and all these choices cannot touch just one row
+of $L$ without being that row. It would give an extra pair. This
+remains true after any changes leaving a packing of the same size
+avoiding all ends and the retained choices.
+
+Let $T$ be a target blocking no square group.
+Suppose it touches $l$ rows of $L$ and $t$ paired ends. Each end
+is at a different position. Write all these rows and ends as
+$T-a_i+x_i$, with the $l$ rows first, and call $a_i$ a hole.
+All holes are distinct and all the outside points $x_i$ are
+distinct by independence. Thus $l+t\le4$. We have $l>0$, since
+otherwise the opposite ends allow us to add $T$. When $t=0$ we
+have $l\ge2$ by the extra-pair argument.
+
+\heading{Lists at the owners}
+Each of the $l$ rows $U_i$ is marked and its base contains $x_i$,
+since the face $U_i-x_i$ was unpaid. Write the base as
+$\{x_i,h_i\}$. Every partner therefore contains $x_i$ and is no
+other owner of $T$.
+
+A change is discarded if a move touches $T$. This requires tip
+$a_i$ at a deletion $c$. The move then contains $T-c$, so $c$
+is no hole, by avoidance of the other owners and paired ends.
+Thus each list loses at most one change, and none when $l+t=4$.
+Every remaining move has form
+\[
+             (T\om\{a_i,c\})\cup\{x_i,y\},\qquad y\notin T+x_i.
+\]
+Write it as $(c,y)$ at $i$. The same form applies to the move
+avoiding $T$ in a discarded change.
+
+\heading{Goal}
+When $t=0$ it suffices to make changes simultaneously at $l-1$
+owners, leaving $T$ available at the last one for a new pair.
+When $t>0$ it suffices to change all $l$, then take the opposite
+ends and add $T$. Changes at different owners are compatible if
+their partners differ and moves across them avoid each other.
+
+\newsec{11}{Compatibility at a single target}
+For moves $(c,y)$ at $i$ and $(d,y')$ at $j$, the possible
+contacts are
+\[
+\begin{array}{lll}
+ {\rm I} & y=y', & c=a_j,\ d=a_i,\\
+ {\rm II}& y=x_j,\ y'=x_i, & c=d.
+\end{array}
+\]
+Indeed if just one outside point is shared, the inside pairs
+must coincide. The choice $y=x_j$ at $c=a_j$ would touch $U_j$,
+and similarly at $j$. With two shared outside points the inside
+pairs must meet, and the same exclusions force $c=d$.
+
+For two surviving changes with distinct partners, rule II forces
+$h_i=a_j$ and $h_j=a_i$. The partner at $i$ contains $x_i,x_j,h_i$,
+so the move at $j$ must omit $h_i$. Since $h_i\ne c$, this requires
+$h_i=a_j$. Reverse the roles for the other equality. This rules
+out I. Either rule alone gives at most one contact.
+
+A common partner has form $\{h,x_i,x_j,y\}$ with $h=h_i=h_j$,
+since each surviving partner has only its held point $h$ in $T$.
+At $i$ the deletion $a_j$ must use $y$, and the other deletion
+uses $x_j$. Similarly at $j$. Both rules occur.
+
+\heading{Consequences}
+Between two lists incompatibilities form a matching. Indeed if
+$h_i=a_j$, only II can occur, with one particular tip at $i$ and
+one at $j$. The case $h_j=a_i$ is symmetric. Otherwise I is
+necessary and the tip at deletion $a_j$ determines at most one
+choice at $j$. In particular if two lists of size two have a
+perfect matching of incompatibilities, neither held point is
+the other owner's hole.
+
+\heading{Selection for $t=0$}
+For $l=2$ one change suffices. For $l=3$ we can make
+two unless all lists now have size one. Then the only non-hole
+was a deletion in every list, so each held point is another
+owner's hole. Conflict requires two owners to hold each other's
+holes or both to hold the third hole. If $i$ holds $a_j$ and they
+conflict, $j$ must hold $a_i$. The third owner cannot then conflict
+with both. For $l=4$ every list has size at least two.
+Some pair of lists has a choice on one side excluding none on
+the other, since each $h_i$ is a hole. Make that choice, then
+a choice at a third owner and finally one on the other side.
+
+\newsec{12}{Three owners and one paired end}
+For $t>0$ one owner causes no difficulty. With two owners,
+we can make both changes unless the two lists have fallen to
+size one and conflict. This requires $t=1$ and is treated in
+Section~13.
+
+Suppose $l=3,t=1$. The lists all have at least two choices.
+A list of size three can be processed last after choosing two
+other changes greedily. If between two lists of size two the
+matching is imperfect, use the last order of Section~11.
+Thus we need only consider three lists of size two with all
+matchings perfect. Every $h_i$ must equal the hole $p$ of the
+paired end.
+
+Label the choices in each list 0 and 1 so that equal labels
+conflict across all three edges. This is possible on two edges,
+and if on the third edge opposite labels conflicted, alternating
+on the first two would give three compatible changes. On any
+edge at most one label has a common partner, since that uses the
+reciprocal tips. Call the other label or labels available on
+that edge. Each gives just the contact I of Section~11.
+
+Replace the touched pair by its opposite end as a single.
+We shall gain at least two new pairs.
+
+\heading{Two edges with different available labels}
+Say these are $ij,ik$ with labels $c,d$, respectively. Make
+the changes at $j,k$ with those labels. They are compatible.
+Replace $U_i$ by $T$. At $i$ the two partners are retained,
+since the matches on these edges have distinct partners and
+opposite labels are compatible. In each change at $i$ just
+one move is blocked by the changes at $j,k$. The two unblocked
+moves delete $a_k,a_j$ respectively and have distinct tips.
+They avoid each other. Pair each with its partner.
+
+\heading{One available label throughout}
+The other label gives the same partner $W=\{p,x_1,x_2,x_3\}$
+on all three edges. Its moves at $i$ are
+$S_{ij}=\{p,x_i,x_j,a_j\}$ for $j\ne i$, since deleting $a_j$
+cannot use tip $x_j$. Replace the three owners and $W$ by
+$T,S_{12},S_{23},S_{31}$, which avoid one another. At each $i$
+take the move of the available label deleting a different point
+from the chosen $S_{ij}$. It avoids that move by distinct deletion
+and tip, and the others by compatibility. The three new moves avoid
+each other, since rule I would need mutual deletions and rule II
+is excluded. Pair them with their three retained partners.
+
+\newsec{13}{The first kind of residual edge}
+For $l=2,t=1$ write
+\[
+  T=abpw,\qquad U=T-a+x,\quad V=T-b+y,\quad P=T-p+z .
+\]
+Here $P$ is the touched paired end. Suppose each owner has just
+one surviving choice and those choices conflict. Both lost
+a change at deletion $w$, the only non-hole, so both lists
+originally had two choices. The held points are in $\{b,p\}$ at
+$U$ and $\{a,p\}$ at $V$.
+
+\heading{Partners}
+The surviving changes cannot share a partner. Otherwise both held
+points equal $p$. At $V$ the surviving move deleting $w$ then
+uses $x$ and is $apxy$. The discarded partner at $U$ contains
+$apx$ by the loss of the change with tip $a$. Thus it touches
+that move at $V$, contrary to the list condition. The discarded
+partner cannot be the surviving one, since it contains two
+points of $T$.
+
+\heading{Excluding rule I}
+Under rule I the held points must both be $p$, since $w$ is a
+deletion at both. Make the surviving change at $V$, replace $U$
+by $T$ and keep only the opposite end at the position of $P$.
+At $U$ take the surviving move deleting $w$ and the move of the
+discarded change deleting $b$. Both avoid $T$. The former avoids
+the change at $V$ by uniqueness of the contact. The latter cannot
+give another contact I since the tips are all distinct within
+the list at $U$, and cannot give II since $b$ is not in $V$.
+The two moves avoid each other by different deletions and tips.
+Their partners are retained, so pair each move with its partner,
+a net gain of one pair.
+
+\heading{Rule II}
+We must therefore have $D_U=bx$, $D_V=ay$ and the contact
+uses deletion $w$ on both sides. Altogether
+\[
+          C_U=C_V=\{p,w\},\qquad K_U(w)=D_V,\quad K_V(w)=D_U .
+\]
+We record an edge $UV$ whenever these identities hold at two
+rows with two changes, even without reference to $T$. Both $U,V$
+have a face in $T$, so buying all remaining faces at either covers it.
+The edge test uses only the lists. Thus the same graph works for
+all choices of the retained square options in Section~10.
+
+\newsec{14}{Clearing contacts with leftover singles}
+Now take targets blocking a square group. As in Section~3 they
+are locals or doubles. A double has no contact with $L$.
+
+\heading{A local must touch a paired end}
+Suppose otherwise. Its two square contacts leave at most two
+faces for contacts with $L$. If there are none we get the extra
+pair of Section~3. For one contact at $U$, its face misses a base
+point by our initial payments. No move at $U$ contains that face.
+No move can use a face in the square group either. At most one
+choice can use the fourth face. Indeed a move containing a face
+outside all rows of $L$ uses a tip in that face, since a face of
+a move containing the base occurs in $U$ or the partner. The face
+thus identifies a unique move by its point of $C_U$ and its tip.
+Make any other change.
+
+For two contacts in $L$, neither owner can be a partner in the
+other's changes, since the base includes the point outside the
+target, distinct at the two owners. All four faces are accounted
+for. No change at either owner can touch the target, since a move
+must avoid the other owner. Take compatible changes at both by
+the matching property in Section~11. In each case we have removed
+all contacts in $L$ and can gain a paired position as in Section~3.
+
+\heading{Two locals}
+Each local thus touches at most one row of $L$. When it does, all
+four faces are accounted for. To use the augmentations in Sections
+4 and 5 we wish to clear such contacts for two locals that avoid
+one another. When just one of the locals touches $L$, the possible
+free face of the other excludes at most one change, as above.
+A common owner can be changed once to avoid both locals.
+
+If one owner is a partner in the other's list, the change between
+them suffices. To see that the bases agree, view that change at
+the partner $V$. If its base differs from $D_V$, take its move
+at a deletion in $D_V$. Switch $V$ by either marked change at $V$.
+That move has lost $V$ and must touch a new row, or it would allow
+a new pair with its retained owner. This requires a common deletion
+or tip. The deletion is impossible, and the two marked changes have
+disjoint tips. This proves agreement. Otherwise it suffices to find
+two compatible changes, as each avoids the other owner and all
+the other faces are protected.
+
+\newsec{15}{Incompatible lists at different targets}
+\heading{Compatibility lemma}
+Write $U=D\cup C$, $V=E\cup R$ for two distinct marked rows,
+neither a listed partner of the other. Suppose no two choices,
+one from each list, are compatible. Then both lists have size
+two, $D\cap V=E\cap U=\varnothing$, and
+\[
+  C=\{z,w\},\qquad R=\{z,v\},\qquad K_U(w)=E,\quad K_V(v)=D .
+\]
+We allow $w=v$. In particular for every $d\in D,e\in E$ the
+face $zde$ occurs in a move, so cannot occur in any square group
+or paired end.
+
+\heading{Proof}
+Take two changes from each list. Write $P_1,P_2$ for the disjoint
+pairs of tips outside $U$ and $Q_1,Q_2$ for those outside $V$.
+A move at $U$ consists of $D$, a point of $C$ and a point of
+$P_i$. Within each change the two points of each of these pairs
+are used once, and similarly at $V$.
+
+For changes with distinct partners, a move containing the other
+base cannot touch an opposing move. Otherwise it would contain
+a further point of the other owner or partner, contradicting
+avoidance. Thus $D=E$ is impossible, as some two choices have
+distinct partners.
+
+\heading{Bases meeting in one point}
+For a contact between moves of changes with distinct partners,
+their two-point sets outside their respective bases must be
+equal. Indeed neither move can contain the other base. A common
+partner would have form $D\cup E+y$. Its change at $U$ could
+not conflict with the other choice at $V$. One move contains
+$E$ and the other uses $y$, absent from $R$ and the other pair
+of tips at $V$.
+
+With no common partner, each move can meet at most one opposing
+move, since a pair of one point of $R$ and one tip determines
+that move at $V$. All four moves on each side must therefore be
+used in contacts. Choose a point of $C$ absent from $R$, possible
+since $U,V$ avoid each other. Both moves using it must meet moves
+at $V$ using it outside $E$, so it would be a repeated tip. This
+excludes intersecting bases.
+
+\newsec{16}{Disjoint bases and a graph of purchases}
+When $D,E$ are disjoint a contact of moves from changes with
+different partners must use one point of $D$, one of $E$ and
+one point outside both. Again neither move contains the other base.
+
+If $C$ meets $E$ and $R$ meets $D$, choose $P_i$ disjoint from $E$
+and $Q_j$ disjoint from $D$. One intersection has size one, say
+$|R\cap D|=1$, since $U\ne V$. Only one move with $Q_j$ meets $D$.
+Its third contact point must be a tip in $Q_j$ and must belong to
+$P_i$, since the contact point in $E$ comes from $C$. Thus this
+tip is absent from $C$ and from the other tip pair at $U$. The
+change with $Q_j$ cannot meet that other change or share its
+partner.
+
+We may now take $C$ disjoint from $E$. Each $P_i$ must meet $E$,
+whether for a contact or to give a common partner. Thus each takes
+one point of $E$ and there is no common partner. If $R$ meets $D$,
+choose $Q_j$ disjoint from $D$. Each of the two moves at $U$
+using a point of $E$ must meet a move of this choice at $V$. Its
+contact point outside the bases must lie in $C\cap Q_j$. This
+point cannot occur in the other choice at $V$, so those moves at
+$U$ cannot meet it.
+
+Hence $R$ is also disjoint from $D$. Exactly one move per change
+on each side can meet the other side. The four required contacts
+force their points outside the bases to be the same $z\in C\cap R$.
+This proves all assertions for two changes. A third would require
+every two tip pairs on its side to exhaust the same opposite base,
+impossible by disjointness.\done
+
+\heading{Residual graph}
+On the rows with two changes add all incompatibilities of the lemma
+to the edges of Section~13. For each $U,w$ the neighbour $V$ is
+unique if present, since it contains the face $K_U(w)+z$. The
+index $w$ is unique for fixed $U,V$ by disjointness of tip sets.
+Thus the graph has maximum degree two. In a path or even cycle
+buy both remaining faces at each vertex of the smaller side of a
+bipartition. This costs at most the order and meets all edges.
+
+\newsec{17}{A single purchase on an odd cycle}
+On an edge with $C=R$ the indices $w,v$ at its ends agree.
+Thus a cycle of such edges has a common two-point complement and
+alternating indices, and its length is even.
+
+In any odd cycle select one edge $UV$ with $C\ne R$. This edge
+can only come from the compatibility lemma. On the path from $V$
+to $U$ around the rest of the cycle buy both pending faces at
+the odd indices, counting from zero at $V$. This meets every
+other edge and leaves one purchase in the budget of one per vertex.
+In particular all edges needed in Section~13 have been met.
+
+We use the last purchase to ensure that for two locals in a mixed
+edge of Section~4 we can clear their contacts with $L$. Only the
+edge $UV$ needs attention in this cycle. Here $U\cap V=\{z\}$
+and we keep the notation of the compatibility lemma.
+
+For locals $pabc,qbcd$ at $i=\dom{pq}{ac}{bd}$ the two faces
+in $U,V$ must be one of $abc,pac$ and one of $bcd,qbd$. They
+intersect in exactly $z$. Thus one is a slot label and the other
+a diagonal label. By renaming, let $abc$ be in $U$ and $qbd$ in
+$V$, so $z=b$. Since their paid faces have been removed, write
+\[
+           abc=\{z,w,d_0\},\qquad qbd=\{z,v,e_0\},
+           \qquad d_0\in D,\quad e_0\in E .
+\]
+If $e_0=q$, the group $i$ uses the face $zd_0q$, impossible by the
+lemma. Hence $v=q$ and $e_0=d$.
+
+In particular the group offers a member containing $zwv$.
+This also holds if the roles of the rows are reversed, so only
+one group can occur for the edge $UV$. At that group exactly
+one of $w,v$ belongs to the core, fixing the roles. The two
+neighbours of $z$ on the rim are $w,d_0$, fixing the slot label
+$zwd_0$. Buy this one face if any such mixed edge occurs.
+
+After the purchases all mixed edges between remaining locals
+have the helper of Section~4 by Section~14. They therefore form
+a matching as before. We keep all doubles for assignment.
+
+\newsec{18}{Assigning doubles in the combined argument}
+The table of Section~5 still applies to any choice of opponents
+at both ends if we can clear their contacts with $L$. In
+particular it applies if one lacks such a contact or if the two
+faces in $L$ are disjoint, by Sections~14--15. Thus $F_i,F_j$
+cannot coexist, since they are disjoint.
+
+\heading{Exposed requests}
+An exposed local uses its diagonal label in a second square group
+and its slot label in a paired end, so has no contact with $L$.
+The one-label proof in Section~6 therefore applies unchanged.
+Use the same priorities as in Section~7 for every exposed near
+opponent facing a far one. The table applies in each such case,
+so priorities cannot be reversed. Make the prescriptions and
+purchases at pairs. This also pays at least one of two exposed
+near opponents facing each other.
+
+\heading{Near opponents on mixed edges}
+Call a near opponent mixed if it lies on a mixed edge of remaining
+locals. As in Section~6, a mixed $N_i$ requires $pacd$ as its
+mixed neighbour. That neighbour is exposed. Thus its helper for
+this edge is paired, so $bcd$ belongs to the paired end required
+by the helper. If $N_i$ has a face in $L$ it must be $qbd$.
+Similarly the only such face for a mixed $N_j$ is $zce$.
+Whenever the table applies to a mixed near opponent against a
+local at the other end, the incompatible opposite ends in
+Section~6 give the same contradiction.
+
+\heading{Choice}
+Assign to an end with no remaining opponent if possible.
+If a far opponent $F_j$ remains, only $N_i$ can oppose at $i$.
+It is unexposed by priority. It cannot be mixed, since $qbd$
+is disjoint from both $cpe,zce$, so the table would apply.
+Assign to $i$. Use the symmetric rule for $F_i$.
+If both opponents are near, one is unexposed and not mixed.
+Indeed two exposures were dealt with by prescription, while
+for one mixed and one exposed, or for both mixed, the table
+applies since $qbd$ and $zce$ are disjoint.
+
+This is precisely the assignment property used for two more
+faces per square in Section~7. For $f=h-b-g$ rows with two
+changes, the total is at most
+\[
+             6s+3r+4b+2g+2f+f=3\nu+b-g.
+\]
+This proves Theorem~2.\done
+
+\newsec{19}{A connected example using both types}
+Use fifteen distinct points $a_i,b_i,z_i$ with indices modulo five.
+Put $D_i=a_i b_i$. At each $i$ take three singles by adjoining to
+$D_i$ the respective pairs
+\[
+  (z_{i-1},z_i),\qquad (a_{i-1},a_{i+1}),\qquad
+  (b_{i-1},b_{i+1}).
+\]
+Call the first single $U_i$. For each of the three pairs of
+singles at $i$ add both moves with base $D_i$. Between $U_i$ and
+another single use first entries together and second entries
+together. Between the other two singles use first with second
+and second with first. Each of the fifteen singles has two marked
+changes. For $j\ne i$, each row at $i$ meets $U_j$
+in at most one point of $D_j$ and at most one $z$.
+If $i,j$ are neighbours, the other two singles at $j$ each use
+one point of $D_i$ and one from a base two steps from $i$, absent
+at $i$. For non-neighbours they miss $D_i$. This checks avoidance
+of all singles across indices.
+
+Each of the five nine-member families packs at most three rows,
+since the pairs off the base must be disjoint on six points.
+At equality no row can be paired with another option. The two
+retained pairs outside its position leave exactly two points.
+The lists at consecutive $U_i$ are incompatible by the four
+contacts at $z_i$. Thus the graph of Section~16 has an odd cycle.
+
+Take two disjoint copies of Section~8, on fresh points except
+for the following identifications. Identify $a,c,d$ in the first
+copy with $a_0,z_4,z_0$ respectively and in the second with
+$a_2,z_1,z_2$. In each copy only $qacd$ contains the interface
+triple, and it touches a paired end. This joins the contact graph
+and preserves all offered groups and changes.
+
+For these $129$ members we have $(m,r)=(37,6)$ at optimum. The
+displayed product attains the sum of the three packing numbers,
+so every maximum packing attains each number. No pair can cross
+between parts, since changing its end would change those counts.
+The paired-position optima therefore also add.
+
+Theorem~2 gives $111$. In Theorem~1 there are $31$ singles,
+so at least one must remain ungrouped. On these same data the
+sixteen singles from Section~8 still have just one partner each
+in~\cite[Theorem~1]{partners}, since $qacd$ is excluded there.
+Even fifteen savings of one at the other rows in that formula
+leave a bound of at least $112$.
+
+\newsec{20}{Checks and provenance}\par\setlength{\parskip}{4pt}\linespread{1.06}\selectfont
+\heading{Verification}
+The general proof is independent of computation. For Section~8
+the program optimizes products by branching on one member. Either
+omit it, use it alone, or pair it with each distinct touching member
+in turn. Delete all contacts with a selected position. Maximize first
+the number of positions, then the number of pairs.
+
+The program checks each outcome of the constructive alternative.
+It examines the $2\,048$ families on six points containing one
+fixed square, and $16\,384$ families with a fixed double between
+two squares and nine paired positions. Additional examples test
+priority and a change giving more pairs. The helper table is checked
+on the displayed points and two additional points, since each
+helper member introduces at most one new point.
+
+For two exposed labels on one end the program tests $49\,626$
+patterns of identification of symbols. The $5\,618$ patterns with
+independent groups all allow the improvement. The final assignment
+check tests $5\,241$ profiles at a square and verifies the two-face
+bound on all $121$ profiles without a forbidden triple of slots.
+The README specifies the tests and negative controls.
+
+For Theorem~2 the check of the compatibility lemma enumerates all
+$1\,441\,729$ partial injections between the two ordered lists
+of eight points. Among the legal cases, $384\,777$ admit compatible
+changes. All $160$ others have the form in Section~15. A second
+test checks the assignment in Section~18 on $784$ profiles.
+The combined example is verified by incidence tests and the
+packing argument in Section~19. Separate covers of its three
+parts use $92$ faces in total.
+
+\heading{Lean 4}
+The file \texttt{Slots.lean} proves the exclusion of opposite
+priorities from the two role constraints, the logical exclusion
+of two opposing neighbours and the resulting cost bound for four
+slots. It uses Lean 4.34.1 with the default prelude. The interpretation
+of the hypotheses and the rest of the covering proof are written
+arguments.
+
+\heading{Materials}
+The sources are in \supp. The repository is \repo. The regular check
+\texttt{bash verify.sh} uses Python without external packages.
+
+\heading{Authorship}
+Javi Lopez directed this research and used OpenAI Codex (GPT-6)
+extensively in developing and checking the mathematical arguments,
+preparing the manuscript and writing the verification code.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{sq} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/f36b631d433a1bae0d7265d34756a7a2cb063ee9/supplements/private-squares/paper.pdf}{Private squares in packing and covering}.
+19 December 2026.
+\bibitem{prod} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf}{Products of maximum packings of four-sets}.
+18 December 2026.
+\bibitem{match} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-matching-domains/blob/72b103b0295c77f5f6db0e1fc8a272d706b299f7/paper.pdf}{Matching domains for packing and covering four-sets}.
+18 December 2026.
+\bibitem{cycle} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-cycle-savings/blob/eb7a2f644fa45eabe186758b8d8af6de4bb7f09c/paper.pdf}{Simultaneous savings on cycles of four-sets}.
+18 December 2026.
+\bibitem{partners} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/f9669435a6fc198806d3420b3a933464583536e9/supplements/square-products/paper.pdf}{Square exchanges in products of packings}.
+19 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
