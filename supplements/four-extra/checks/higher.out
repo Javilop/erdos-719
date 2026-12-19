@@ -1,0 +1,6 @@
+Covers by four different edges on orders 6 to 10 [330, 315, 105, 0, 0]
+Linear systems on seven rows by number of lines [(5, 420), (6, 210), (7, 30)]
+Admissible single-point patterns in the intersecting case 178320
+Assignments to opposite sides with all three tests and with two 0 2
+Sharpness in ranks 5 through 32 and five missing-block controls passed
+Arithmetic checked in ranks 5 through 10000

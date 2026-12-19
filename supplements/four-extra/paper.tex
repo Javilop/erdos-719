@@ -1,0 +1,346 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Packing excess over a block system},pdfauthor={Javi Lopez}}
+\definecolor{ink}{HTML}{14314D}
+\definecolor{sea}{HTML}{006355}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}Packing excess over a block system}
+\fancyhead[R]{\small\color{ink}Erd\H{o}s Problem 719}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\xx}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lab}[1]{\par\smallskip{\bfseries\color{sea}#1}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}\raggedbottom
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}Packing excess over a block system\par}
+\medskip
+{\large Javi Lopez}\hfill 19 December 2026\par
+\smallskip
+\href{https://github.com/Javilop/erdos-719/tree/main/supplements/four-extra}{\small Article and checks at \texttt{github.com/Javilop/erdos-719}}
+
+\lab{Abstract}
+In rank $k\ge4$, one may pack one row from each of $b$ complete blocks whose supports share no face. If a largest packing gains at most four rows over this guarantee, we prove the factor-$(k-1)$ covering bound and classify equality. The sharp upper bound on the number of exterior rows in a packing is eight in rank four, six in rank five, five in ranks six to nine, and four thereafter. The rank-four argument uses a finite computation.
+
+\xx{1\quad Statements}
+Let $\F$ be a finite family of distinct $k$-sets called rows, $k\ge4$. Their $(k-1)$-sets are faces, also called labels. Rows touch if they have a common label, including when equal. A packing consists of mutually avoiding rows. A cover consists of labels, at least one in each row. Let $\nu$ and $\tau$ denote the maximum packing size and minimum cover size.
+
+A block on a $(k+1)$-set $Q$ consists of all its $k$-sets. A block system is a union of blocks whose supports pairwise intersect in at most $k-2$ points. Fix any such system $\mathcal B\subseteq\F$ of $b$ blocks, possibly empty. Write
+\[
+  \mathcal D=\F\setminus\mathcal B,\qquad
+  m=\nu(\F),\qquad d=m-b,\qquad w=\nu(\mathcal D).
+\]
+Call $\mathcal D$ the exterior family and $d$ the packing excess.
+
+\lab{Theorem 1}
+If $d\le4$ then $\tau(\F)\le(k-1)m$. For nonempty $\F$ equality holds exactly when $k=4$ and $\F$ itself is a block system.
+
+\lab{Theorem 2}
+For $d\le4$ the sharp upper bounds on $w$ are
+\[
+\begin{array}{c|cccc}
+      k &4&5&6\text{ to }9&\ge10\\ \hline
+      w &8&6&5&4 .
+\end{array}
+\]
+In rank four an exterior packing uses at most sixteen points, sharply, and there are exactly five forms at size eight up to point relabelling.
+
+\newpage
+\xx{2\quad What a packing prevents}
+In a block on $Q$ a label corresponds to its complementary edge in $Q$. It covers the two rows obtained by omitting the endpoints of the edge. Thus each block costs $\lceil(k+1)/2\rceil$ labels by pairing points and covering a possible last point. Any one label can be prescribed in this cover. The packing and cover numbers add over the blocks of $\mathcal B$.
+
+An exterior row has at most one label on any given support $Q$. This is a contact. Its complementary edge is the contact edge. For a packing $P$ of exterior rows let $s(P)$ count the supports $Q$ such that the contact edges from $P$ cover all points of $Q$. Say $P$ blocks such a support. This means precisely that no row of the block can be added to $P$. The choices in distinct blocks are independent. Separating a packing into its exterior and block rows therefore gives
+\[
+                     d=\max_P\bigl(|P|-s(P)\bigr).                  \tag{1}
+\]
+In particular (1) gives $w\ge d$, and two exterior rows block no support.
+
+\lab{The rank-four calculation}
+We work with $k=4$ through Section~8. A packing whose rows all contain a point $x$ blocks nothing. At a support containing $x$ all contact labels contain $x$. At any other support all contact triples have $x$ as their exterior point, so they pairwise intersect in at most one point. Their complementary edges are disjoint, hence there are at most two. By (1) each point has degree at most $d$ in any exterior packing.
+
+\lab{Relation to earlier bounds}
+In rank four Theorem~1 gives the factor conjectured by Aharoni and Zerbib~\cite{az}. In higher ranks we use the factor sufficient for the decomposition problem. We use the rank-four theorem of Lopez~\cite{tight} that for $\nu\le23$ one has $\tau\le3\nu$ with equality only for block systems. The packing excess here measures a gain over prescribed blocks, whereas the covering gap in~\cite{gap} compares the clique cover number of the contact graph with the packing number. There is no bound on $b$ or the number of ground points here. In particular the exterior packing need not avoid contact with the blocks, and it can be larger than the excess.
+\newpage
+\xx{3\quad Enumerating the exterior packings}
+We describe the finite proof of Theorem~2. Here and in Section~4 we also use $w$ for the size being tested. For a packing $W$ of $w$ four-sets let $U$ be its union. Retain $W$ exactly when some choice of block supports makes the rows exterior and gives
+\[
+        s(P)\ge |P|-4 \qquad(P\subseteq W).\tag{2}
+\]
+This is a hereditary condition. Checking it involves no other exterior rows. Indeed one can take just the blocks and $W$ in (1). For $w\le4$ the empty collection of supports suffices.
+
+\lab{Support choices}
+Only supports blocked by $W$ can contribute to (2). Any two contact labels at such a support have union of order four or five. In the first case add a fifth point, either in $U$ or fresh. Thus one may generate all supports by taking two distinct labels of $W$, keeping unions of size five and completing unions of size four in all possible ways. Discard a support containing a row of $W$ or not blocked by $W$.
+
+A fresh fifth point has one placeholder in the list. Distinct support choices may give this placeholder distinct actual points. This preserves (2), and cannot create extra intersections between supports. One cannot use a second copy of the same four points, since even three common points are forbidden. Consequently compatibility requires only that the intersection within $U$ have size at most two.
+
+\lab{The finite search}
+For each subset $P$ of size at least five, list the candidates blocked by $P$, with demand $|P|-4$. A search state marks candidates as selected, available or unavailable. Marking one selected rules out the incompatible candidates. If a demand exceeds the selected plus available count on its list, reject. If every demand is met by the selected candidates, accept. Otherwise take a deficient list of least slack and branch on its first available candidate to be selected, in list order. In each branch mark all earlier available candidates of that list unavailable. Every extension meets this list, so the search is exhaustive.
+
+The routine \texttt{score} in \texttt{enumerate.cpp} implements this check. All subsets are indexed by bit masks.
+\newpage
+\xx{4\quad Growing the list}
+Start with the empty packing. Add one row using any subset of at most four old points, completing it with distinct new points. No point of degree four may be used, by Section~2. Require intersections of size at most two with old rows. Apply the test of Section~3 after removing isomorphic duplicates.
+
+For the duplicate test use the invariant of a row $f\in W$
+\[
+                   \sum_{x\in f}16^{d_x}
+           + \#\{g\in W: |f\cap g|=2\},
+\]
+where $d_x$ is the degree in $W$. Group rows by the invariant in increasing order. For all permutations within the groups, form the sorted list of column masks of the row-point incidence matrix. The least resulting list determines the isomorphism class, since the columns reconstruct the rows up to a permutation of points.
+
+We need only add a row of least invariant in the new packing. Every retained class has such a deletion in the preceding list. Also the sorted sequence of invariants recomputed after any single deletion must occur at the preceding size. This last test rejects some candidates early without requiring its converse.
+
+\lab{Enumeration}
+The table counts the retained classes by the number $w$ of sets packed.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$w$&1&2&3&4&5&6&7&8&9\\
+\midrule
+Classes&1&3&15&126&1354&14746&13145&5&0\\
+Most points&4&8&12&16&16&16&14&12&--\\
+\bottomrule
+\end{tabular}
+\end{center}
+No initial bound of sixteen is used. At every step the program asserts that the old union fits in twenty-four points before adding up to four more. The table excludes every larger packing, since each would have a nine-row subpacking. The witnesses of Section~8 complete the rank-four part of Theorem~2.
+
+\lab{Use of the lists}
+The next sections exclude each of the retained classes of sizes three through eight as a largest exterior packing in a minimal obstruction to Theorem~1.
+\newpage
+\xx{5\quad Minimality at the blocks}
+Suppose Theorem~1 fails in rank four. Choose a failure with $b$ smallest. The classification of~\cite{tight} gives $m\ge24$, hence $b\ge20$. We have
+\[
+                         w=\nu(\mathcal D)>d .
+\]
+Otherwise apply~\cite{tight} to $\mathcal D$ and add three labels per block. Equality would require $\mathcal D$ itself to be a block system with no label in common with $\mathcal B$, since a shared label can be prescribed in the covers of both blocks. This would give the claimed classification. By (1), $w\ge3$.
+
+\lab{Deleting one block}
+There cannot be a deletion of all rows in a block and any number of exterior rows, coverable together by three labels, leaving packing number at most $m-1$. Indeed the remaining $b-1$ blocks are intact, so minimality applies to the residue. Adding three labels gives the bound. Equality would give a system of $m-1$ blocks in the residue. With those blocks prescribed in $\F$, any two mutually avoiding exterior rows would extend to size $m+1$. Thus the preceding case of exterior packing number at most the excess applies with excess one.
+
+\lab{Missing contacts}
+At each support $Q$ the edges of labels having no exterior contact form a matching. Otherwise let two of these edges meet at $v$. Select the row omitting $v$ and delete it with all its neighbours. Buy its two labels other than the two missing contacts. This covers the row, its exterior neighbours and two more block rows. The remaining two block rows have a common label. The deletion is forbidden by the previous paragraph, since any remaining packing extends by the selected row.
+
+\lab{Each support must be blocked}
+Deleting just the rows of $Q$ must preserve $m$. A packing of size $m$ in the residue has exterior rows blocking $Q$, or else it could be enlarged. Choose three of its exterior rows making contact with $Q$. For any maximum packing $W$ of $\mathcal D$, at least three members of $W$ touch one or more of these three rows. Otherwise replacing all the members they touch by the three rows would enlarge $W$. Each of these members meets $Q$ in at least two points.
+\newpage
+\xx{6\quad Simultaneous exclusion of classes}
+For fixed $w\in\{3,\ldots,8\}$ start with the entire list of Section~4 for this size. We give a rule for discarding classes in rounds. The invariant is that the class of \emph{every} largest packing of $\mathcal D$ survives. By Section~3 this is true initially.
+
+Let $W$ represent a surviving class and $U$ its union. Every exterior row touches $W$ by maximality, and so has at most one point outside $U$. Represent all such points by a single new symbol $X$. To construct a list $A$ of possible exterior rows take every four-set $r\subseteq U\cup\{X\}$ containing a label of $W$. Write
+\[
+           V(r)=\{f\in W: |r\cap f|\le2\}.
+\]
+If $|V(r)|+1=w$, require that the packing $V(r)\cup\{r\}$ have a class still on the list at the start of this round. Indeed, if $r$ really occurs, this is another largest exterior packing. Renaming its possible new point has no effect on the class. In all other cases keep $r$ without this test. In particular $W\subseteq A$.
+
+\lab{Testing the supports}
+A true block support has at most one point outside $U$. Otherwise the three triples through two such points would all lack an exterior contact. Their three complementary edges cannot form a matching. Thus represent the supports too by five-subsets $Q$ of $U\cup\{X\}$. This representation is injective on the true supports, since two with the same four old points would share a triple.
+
+Form the set $C$ of candidate supports by keeping every such $Q$ that passes all three tests.
+\begin{enumerate}
+\item No member of $W$ is contained in $Q$.
+\item At least three members of $W$ meet $Q$ in at least two points each.
+\item Mark the edge $Q\setminus t$ for every triple $t\subseteq Q$ for which no $r\in A$ has $r\cap Q=t$. The marked edges must form a matching.
+\end{enumerate}
+
+\newpage
+\xx{7\quad Counting the remaining labels}
+The first two tests follow from exteriority and Section~5. For the third, we must check that merging outside points cannot erase a genuine contact on a support $Q$. For a contact using an outside point, that point is the only one outside $U$ in either row or support. A contact wholly in $U$ is immediate if its exterior row is contained in $U$. Otherwise it is the only triple of the row in $U$, hence a label of $W$. The member of $W$ containing the label gives the same contact because it cannot lie in $Q$. This proves that the matching test retains all true supports.
+
+Let $L$ be the set of triples of $U$ in the candidates, and let $a$ count the candidates through $X$. We have
+\[
+             |C|\ge20,\qquad |L|\ge80,\qquad |L|+6a\ge200.           \tag{3}
+\]
+Indeed $b\ge20$, the true supports share no triple, and each uses ten triples of $U$ except the outside supports, which use four. Discard the class of $W$ if any inequality in (3) fails. This proves the invariant for the next round.
+
+\lab{Elimination}
+The middle column gives the initial count. The last column gives the numbers of classes left after each round. All classes in one round are tested against the same preceding list.
+\begin{center}
+\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$w$ & Initial & Counts after successive rounds\\
+\midrule
+3 & 15 & 0\\
+4 & 126 & 41, 9, 0\\
+5 & 1354 & 1217, 1090, 965, 858, 722, 546, 315, 113, 11, 0\\
+6 & 14746 & 10000, 4937, 1324, 149, 29, 8, 1, 0\\
+7 & 13145 & 405, 1, 0\\
+8 & 5 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{prune.cpp} gives these results. The lists become empty, contradicting the existence of a largest exterior packing in the assumed failure. This completes Theorem~1 for $k=4$.\done
+\newpage
+\xx{8\quad Rank-four examples and checks}
+\lab{Eight rows}
+The five classes of size eight, with block supports on the following line in each case, are given below. Letters are additional points. Take the family to consist of the displayed exterior rows and the blocks.
+
+\begin{center}
+\small\ttfamily
+0246 0356 1478 1579 2367 2458 3459 6789\\
+\textcolor{sea}{24678 02345 35679 14589}\\[4pt]
+0346 1257 0149 0268 1378 2359 4589 6789\\
+\textcolor{sea}{12459 35789 04689 12678 01347 02356}\\[4pt]
+0247 0356 1468 1579 2367 2458 3459 6789\\
+\textcolor{sea}{02345 35679 24678 14589}\\[4pt]
+0168 0179 2368 2379 4567 4589 67AB 89AB\\
+\textcolor{sea}{01467 01589 2367A 2389B 24568 34579 068AB 179AB}\\[4pt]
+0169 0178 2368 2379 4567 4589 67AB 89AB\\
+\textcolor{sea}{24568 34579 069AB 178AB 01467 01589 2367A 2389B}
+\end{center}
+
+The script \texttt{examples.py} tests all $256$ subsets in each case against the actual block rows. The maximum in (1) is four. The script also checks that the five packings are pairwise nonisomorphic. Sixteen points are attained by the rows $0125,0136,2347,89AB,\mathrm{CDEF}$ with the block on $01234$.
+
+\lab{Checks on the exclusion}
+The command \texttt{bash verify.sh} builds the two programs in a temporary directory, reconstructs the classes and their eliminations, and compares the output with the tables and the supplied records. As a sensitivity test, \texttt{prune -{}-relaxed} drops condition 2 of Section~6 at size five. Then $913$ classes survive all rounds. Survival only means that these weaker tests do not discard the class.
+\newpage
+\xx{9\quad Exterior packings in higher ranks}
+We now prove the remaining exterior bounds in Theorem~2. Throughout Sections 9--12, $d\le4$, $k\ge5$ and $W$ is any packing of exterior rows. Use the same contacts and blocking test as in Section~2. For each block support $Q$ write $R_Q\subseteq W$ for the rows making contact with $Q$. Call the unique point of a contacting row outside $Q$ its tip at $Q$.
+
+\lab{Common contacts}
+A row in $R_Q\cap R_{Q'}$, for distinct supports, uses two distinct labels. Their intersection has size $k-2$. Thus
+\[
+             |Q\cap Q'|=k-2 ,
+\]
+and every row of $R_Q\cap R_{Q'}$ contains $Q\cap Q'$ in both contact labels. Consequently the common rows, even together with one further row of $W$, cannot block $Q'$. At most two of those $k-2\ge3$ points would be lost from the common intersection of the labels on $Q'$.
+
+Two rows can belong together to at most two of the sets $R_Q$. Indeed if they occur together twice, their intersection is exactly the common $(k-2)$-set just found, by the packing condition. At either row there are only two labels containing that set. Also, the contact edges of the two rows at each of those supports must meet, since both edges lie on the three points outside the common set.
+
+\lab{At most four contacts}
+Assume $|W|\ge6$. Applying (1) to $R_Q$ gives $|R_Q|\le5$ since it can block only $Q$. If it has size five, take any four of its members and a row outside $R_Q$. The five must block some support. By the common contact observation this can only be $Q$. Thus any four of the five contact edges cover $Q$, requiring degree at least two at every point. Five edges have only ten ends, whereas $|Q|\ge6$. This proves $|R_Q|\le4$.
+
+\lab{Ranks at least ten}
+Every five exterior rows in a packing must block a support. Five edges cannot cover eleven points, so $|W|\le4$ if $k\ge10$.
+
+\newpage
+\xx{10\quad Blocking by four rows}
+For $6\le k\le9$ suppose six rows are packed and take these as $W$. Every five of them block some support. Three contact edges cannot cover $k+1\ge7$ points. Thus each blocking uses four rows by Section~9. For its support $Q$ these are all of $R_Q$. Among the four contact edges there is at most one adjacent pair since their union has at least seven points.
+
+Two such groups of four must overlap in at least two rows. An overlap pair needs adjacent contact edges in both groups. Hence each group meets any other in its unique such pair, and this pair occurs in at most two groups. There can therefore be at most two groups. Yet each accounts for just two of the six five-subsets. This proves $|W|\le5$.
+
+\lab{Five-sets}
+For the rest of the exterior proof let $k=5$ and suppose we have a packing $W$ of seven exterior rows. Call a triple of these rows a \emph{line} if it blocks a support. Its three contact edges must form a perfect matching of the six points. Conversely such a matching gives a line. Each support gives at most one line, because two distinct perfect matchings on six points use at least five edges in total. Two lines share at most one row, since disjoint contact edges at one support rule out another shared support.
+
+We claim that every five rows contain a line. Otherwise the five block a support $Q$ with four contact rows $A=R_Q$ and no blocking triple among them. On $Q$ the four contact edges have at most three adjacent pairs. Indeed the degrees are positive and sum to eight, leaving only two units above one per point.
+
+Fix any two rows $p,q$ outside $A$. Every three members of $A$ together with $p,q$ must block some other support. Both $p$ and $q$ must contribute to that blocking, by common contacts. There are at most two such other supports for the pair. One alone cannot suffice for all four choices of the three members of $A$. Indeed, if its contact edges include a perfect matching, every blocking must include the same three rows, by uniqueness and the limit of four contacts. Otherwise it requires all four contact rows. In either case omitting a required member of $A$ prevents that blocking.
+
+\newpage
+\xx{11\quad Lines on seven rows}
+It follows that there are two other supports for $p,q$. The contact edges of $p,q$ meet at both, so blocking with both requires the full four rows. Each support therefore uses two rows of $A$ whose contact edges meet at $Q$. The three choices of $\{p,q\}$ among the three rows outside $A$ would therefore require six distinct adjacent pairs at $Q$. Indeed, each pair of $A$ can occur on only one other support and the four rows identify the outside pair. This contradicts the upper bound of three and proves the claim of Section~10.
+
+Hence no two rows of $W$ meet all lines, where meeting a line means belonging to it. There must be a row on three lines. Otherwise there are at most four lines, by counting incidences. Up to three lines can be met by two rows, since three disjoint triples need nine rows. If there are four lines and two disjoint pairs of intersecting lines, their two intersection rows suffice. In the remaining case the intersection graph of the four lines has matching number at most one. All its edges have a common endpoint or lie on a triangle. The former would leave three disjoint lines, the latter an isolated line and three other lines needing at least six further rows by linearity.
+
+Write the three lines through the indicated row $f$ as
+\[
+                        f a_i b_i,\qquad i=1,2,3.
+\]
+Every other line is a transversal taking one row of each pair $a_i,b_i$. These transversals have empty total intersection, since together with $f$ any common row would meet all lines. In particular there are at least two transversals.
+
+\lab{If every two lines intersect}
+In this case there are at least three transversals, hence at least six lines. For a ground point $x$, take the lines whose supports contain $x$. Each has exactly two rows containing $x$, by its perfect matching of contact edges. Whenever two such lines intersect, the shared row contains $x$ by Section~9. There are at most three such lines. In fact on any four of them, a line meets the other three in only two possible rows, so three lines concur. The fourth cannot also go through the same row, and meets the three in three distinct rows, an impossibility.
+\newpage
+\xx{12\quad The two transversal lines}
+Continuing the intersecting case, the at most three lines counted at $x$ use distinct pairs of rows containing $x$. For up to three distinct pairs the number of pairs is at most the number of rows used. Thus the number of line supports containing $x$ is at most the number of rows of $W$ containing $x$. Summing gives at least $6\cdot6=36$ support incidences against $7\cdot5=35$ row incidences, a contradiction.
+
+\lab{Disjoint transversals}
+The only other possibility is that two transversals are disjoint, say
+\[
+                       a_1 a_2 a_3,\qquad b_1 b_2 b_3.
+\]
+Indeed a transversal meets all three lines through $f$. No further transversal can meet both of the displayed ones in at most one row each.
+
+Let $Q_i$ be the support of $f a_i b_i$ and $Q_A,Q_B$ those of the displayed lines. The tips of $f$ at $Q_i$ are distinct, so write
+\[
+           f=\{r_1,r_2,r_3,t,u\},\qquad f\setminus Q_i=\{r_i\}.
+\]
+Each of $t,u$ occurs in exactly one of $a_i,b_i$ for each $i$. Neither can belong to $Q_A$. If $t\in Q_A$, for instance, then $t\in Q_i\cap Q_A$ for every $i$. The common contact rule would put $t$ in every $a_i$, whereas each point of $Q_A$ occurs in exactly two of those rows. The same argument applies to $Q_B$.
+
+In each pair $a_i,b_i$ the two points $t,u$ must therefore be split between the rows, since each row has only one tip at the support of its transversal. This accounts for all six transversal tips.
+
+Each $r_i$ occurs on at least one of the two sides, since for $j\ne i$ it lies in $f\cap Q_j$ and thus in exactly one of $a_j,b_j$. Any side using it contains it in the support of its transversal, since the tips there are already fixed. It cannot occur on both sides, since for $j\ne i$ the common contact rule would then put it in both $a_j,b_j$ instead of exactly one. Assign $r_i$ to its side.
+
+At $Q_i$ the rows $f$ and $a_i$ share precisely two points in the support, as their contact edges are disjoint. One is the member of $\{t,u\}$ in $a_i$, and the other must be exactly one of the two $r_j$ with $j\ne i$. Thus these two $r_j$ must be assigned opposite sides for every $i$. This is impossible for three indices and proves $|W|\le6$.\done
+\newpage
+\xx{13\quad Sharpness and strict inequality}
+\lab{Sharpness for $k\ge5$}
+For $k=5$ take a block on six points and three exterior rows whose contact edges form a perfect matching. Use distinct new tips. The three exterior rows form a packing. The excess is two by (1). Two copies on disjoint points give excess four and exterior packing size six.
+
+For $6\le k\le9$ use one block. Choose five distinct edges covering its $k+1$ points. For example, start with a minimum edge cover in the complete graph and add edges up to five. Take the five complementary labels with distinct new tips. This gives five exterior rows in a packing and excess four. For $k\ge10$ take four disjoint rows with the empty block system. These examples complete Theorem~2.\done
+
+\lab{A strict bound for small packing number}
+In any rank $k\ge5$, a nonempty family with $m\le23$ satisfies $\tau<(k-1)m$. We give the argument using the link reduction of Davis and contributors~\cite{dav}.
+
+For any active point $v$ let $L$ be the family of $(k-1)$-sets obtained by dropping $v$ from the rows containing it. Take a maximum packing $P$ of $L$, of size $p\le m$. Cover all rows through $v$ by adding $v$ to the labels of a minimum cover of $L$. Also pay the $p$ members of $P$ as labels. Any packing of uncovered rows can be enlarged by the $p$ rows lifted from $P$.
+
+Apply induction on rank and within a rank on family size. The rank-four bound and its equality statement are from~\cite{tight}. The preceding payments give
+\[
+             \tau(\F)\le \tau(L)+p+(k-1)(m-p)\le(k-1)m .
+\]
+Equality requires $\tau(L)=(k-2)p$ at every active $v$. As $L$ is nonempty, induction rules this out for $k>5$. At $k=5$ every such link would have to be a block system.
+
+\newpage
+\xx{14\quad From the links to the full family}
+Suppose $k=5$ and every active link is a block system. Fix a row $A$. For each $v\in A$ there is a point $z_v\notin A$ completing $A\setminus\{v\}$ to the support of its block in the link at $v$. For any $y\in A\setminus\{v\}$ there is exactly one other row containing $A\setminus\{y\}$, namely
+\[
+                   (A\setminus\{y\})\cup\{z_v\}.
+\]
+This follows because a label of a block in that link occurs in exactly two rows and in no other block. Comparing two choices of $v$ using a third point $y$ shows that all $z_v$ are the same. Hence $A$ belongs to a complete block on six points, with no row outside that block touching any of its rows. Removing it and repeating partitions the family into blocks, which cost just $3m<4m$. This proves the strict bound of Section~13.
+
+\lab{Completing Theorem 1}
+Assume $k\ge5$, $m\ge24$ and $0\le d\le4$. We have $b\ge24-d$ and $w\le6$. Using the small packing bound on the exterior family and counting each block separately gives
+\[
+     \tau(\F)\le (k-1)w+c_k b,\qquad c_k=\left\lceil(k+1)/2\right\rceil .
+\]
+For $k\ge5$ one has $5(k-1-c_k)\ge k-1$, by the two parities. If $w=d$ we have strict inequality since $c_k<k-1$ and $b>0$. Otherwise $w>d$ by (1), and $d\ge2$ because two rows block nothing. Thus
+\[
+    b\ge24-d>5(6-d)\ge5(w-d),
+\]
+and $(k-1-c_k)b>(k-1)(w-d)$. This proves the strict inequality in the remaining cases.\done
+
+\lab{A rank-four consequence}
+Consider a family of fewest rows among non-block systems that are tight ($\tau=3\nu$) and satisfy $\tau\le3\nu$ on every subfamily. If deleting all rows covered by a collection of labels lowers $\nu$ by $j\in\{1,2,3,4\}$, the collection has at least $3j+1$ labels. Otherwise the rest is tight by counting costs, hence a block system by minimality. The original family would then contradict Theorem~1 with $d=j$.
+\newpage
+\xx{15\quad Application to Erd\H{o}s problem 719}
+For $r\ge3$ let $H$ be a finite family of $r$-sets on $n$ points. Let $\F$ consist of \emph{all} $(r+1)$-sets whose $r$-subsets are in $H$. Write $T_r(n)$ for the largest size of an $r$-graph with no such simplex. Theorem~1 applies whenever $\F$ contains a system of $b$ blocks and $\nu(\F)\le b+4$.
+
+Removing from $H$ a minimum cover by faces leaves no simplex. With $m=\nu(\F)$, this gives
+\[
+  |H|-rm\le |H|-\tau(\F)\le T_r(n).
+\]
+Using $m$ simplices as parts and all remaining edges as individual parts gives exactly $|H|-rm$ parts, as in the problem of Erd\H{o}s and Sauer~\cite{er}. The condition concerns the full simplex family, even when there are additional simplices besides the prescribed blocks. The proof of the covering statements works for arbitrary set families, without the requirement that they arise from some $H$.
+
+\lab{Verification}
+The accompanying \texttt{verify.sh} reproduces the finite argument for rank four, checks the tables and examples, and runs negative controls. The higher-rank argument is analytic. The scripts also test its finite incidence patterns. The optional Lean file checks the two incidence obstructions in Sections 11 and 12 under their geometric hypotheses and two arithmetic implications. It uses native verification for the bit-vector proofs.
+
+\lab{Credit}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6) extensively for mathematical research, proof development, coding, verification and writing.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497v7, 2019.
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H{o}s--Sauer}, 12 December 2026.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{tight} J. Lopez. \href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\bibitem{gap} J. Lopez. \href{https://github.com/Javilop/erdos-719-clique-gap/blob/72cb7cf00a78b7f89879d1e5be9eb4014b78b440/paper.pdf}{Four-set covers at small clique covering gap}, 18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

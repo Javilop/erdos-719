@@ -1,0 +1,9 @@
+1 rows: 1 systems, by order 4=1
+2 rows: 3 systems, by order 6=1 7=1 8=1
+3 rows: 15 systems, by order 6=1 7=2 8=4 9=3 10=3 11=1 12=1
+4 rows: 126 systems, by order 7=3 8=15 9=23 10=32 11=23 12=16 13=8 14=4 15=1 16=1
+5 rows: 1354 systems, by order 7=1 8=27 9=150 10=338 11=392 12=286 13=118 14=35 15=6 16=1
+6 rows: 14746 systems, by order 8=32 9=655 10=3343 11=5775 12=3750 13=1021 14=156 15=13 16=1
+7 rows: 13145 systems, by order 9=37 10=4039 11=6697 12=2258 13=112 14=2
+8 rows: 5 systems, by order 10=3 12=2
+9 rows: 0 systems, by order
