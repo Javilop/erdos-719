@@ -1,0 +1,16 @@
+0 1 1 0
+1 11 32 0
+2 49 429 0
+3 130 3420 4
+4 207 16443 33
+5 189 45360 74
+6 77 56133 299
+total 664 121818 410
+rejected 3
+rejected 4 no_completion
+width 3 fails, 11 rows, original packing 3, reduced packing 2 versus 1
+two layers, 85 rows, 11 packed, private counts 43 then 13, nine remaining counts 2
+eight depths, internal and external bounds, exceptional rounding control
+owners 2 profiles 31 pair and triple tests 1946 exceptions 0
+owners 3 profiles 472 pair and triple tests 47363 exceptions 0
+owners 4 profiles 9447 pair and triple tests 1406502 exceptions 288

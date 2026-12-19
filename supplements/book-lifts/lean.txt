@@ -1,0 +1,8 @@
+'Books.internal' depends on axioms: [propext, Quot.sound]
+'Books.external' depends on axioms: [propext, Quot.sound]
+'Books.exception' depends on axioms: [propext, Quot.sound]
+'Books.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Books.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Books.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Books.propagate' depends on axioms: [propext, Quot.sound]
+'Books.finalPrice' depends on axioms: [propext, Quot.sound]

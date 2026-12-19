@@ -1,0 +1,375 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Lifting local exchanges through books of four-sets},pdfauthor={Javi Lopez}}
+\definecolor{ink}{HTML}{14314D}
+\definecolor{sea}{HTML}{006355}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}Local exchanges and triple covers}
+\fancyhead[R]{\small\color{ink}Erd\H os Problem 719}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\secx}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{sea}#1}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}Lifting local exchanges through\\books of four-sets\par}
+\medskip
+{\large Javi Lopez}\hfill 19 December 2026\par
+{\small\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}\hfill
+\href{https://github.com/Javilop/erdos-719/tree/main/supplements/book-lifts}{Article and checks}}\par
+
+\head{Abstract}
+We prove an iterative reduction for covering four-sets by triples. Paying for the base of each of several books can create new private replacements at rows left in a packing. A lifting argument allows these new replacements to be used in a covering bound. For one round, thirteen private replacements per removed book suffice. For the local assertion that no remaining row admits two compatible replacements, four suffice and three can fail. The latter threshold uses a finite check.
+
+\secx{1\quad The covering bound}
+Let $\F$ be any finite family of distinct four-sets. A face is a triple. Two members touch if they have a common face, including when equal. Members that do not touch avoid one another. A packing consists of pairwise avoiding members. Let $\tau$ be the minimum number of faces covering the family by inclusion. Fix a maximum packing $M$ of size $m=\nu(\F)$.
+
+We work with pairs $(\G,P)$ starting at $(\F,M)$, where $P\subseteq\G$ is a packing. The rows are the members of $P$. The owners of $X\in\G$ are the rows touching $X$. A private replacement of $U\in P$ is a member of $\G\setminus P$ with $U$ its only owner. A book of width at least $a$ is a row $B+d$ with at least $a$ private replacements containing its base $B$. Here $+$ and $-$ add and remove points.
+
+\head{Theorem 1}
+Choose a number $s\ge 0$ of rounds. In round $j=1,\ldots,s$, choose any rows that are books of width at least $15\cdot3^{s-j}-2$ in the current pair. Buy their bases, deleting from $\G$ all members containing any of these bases and from $P$ the chosen rows. Recompute the private replacements after each round. Write $b=m-|P|$ at the end. In the final pair let $p$ count rows with fewer than two private replacements and $\ell$ count books of width at least three. Then
+\[
+                        \tau(\F)\le 3m+p-2(b+\ell).
+\]
+Thus $p\le 2(b+\ell)$ suffices for the four-set case of the Aharoni--Zerbib conjecture~\cite{az}. The zero-round bound is from~\cite[Section 8]{two}. Appendices A and B give the complete choice and payment arguments needed here. We check that the necessary local properties survive the deletions.
+
+\newpage
+\secx{2\quad Keeping track of free faces}
+
+In a pair $(\G,P)$, let $\Sx$ be a packing in $\G\setminus P$. Call it an \emph{improvement} if it has more members than distinct owners in $P$. It can then replace its owners. A face of a member of $\Sx$ is \emph{free} if no row of $P$ contains it. Write $W=\bigcup_{X\in\Sx}X$, $w=|W|$.
+
+For $A\subseteq W$, $|A|\le3$, let $f_A$ count the free faces meeting $A$ and $b_A$ count the distinct owners of $\Sx$ containing at least two points of $A$.
+
+\head{Bounds at scale $H$}
+Here $H$ is a positive multiple of twelve. We require that $w$ and the total number of free faces are at most $H$, that all owners of $\Sx$ lie in $W$, and that
+\[
+           f_A-b_A\le H/2-1+2|A|+2(H-w)
+                  \quad(A\subseteq W,\ |A|\le3).               \tag{1}
+\]
+For a singleton we require the stronger $f_A\le H/2+2(H-w)$. For any pair $A$ contained in a member of $\Sx$ we also require
+\[
+             f_A-2b_A\le H/2+1+2(H-w),                       \tag{2}
+\]
+with one exception allowed at $H=12$. This is $w=11$, $b_A=0$, $f_A=10$ and exactly one member of $\Sx$ containing $A$.
+
+Counting the owners in (1) will allow us to discount tips that already violate privacy. The term $H-w$ allows new members to reuse points.
+
+\head{Local criterion}
+If there is no improvement satisfying these bounds at $H=12$, then, for the counts $p,\ell$ of Theorem~1 in the current pair,
+\[
+                     \tau(\G)\le 3|P|+p-2\ell .
+\]
+
+\head{Proof}
+An unowned member or two mutually avoiding private replacements of the same row would give an improvement. The latter two have union of size six containing their owner, since they omit different points and add different points. In either case the bounds hold immediately, including (1). Thus every member has an owner, and private replacements at any one row touch pairwise.
+
+Use Appendix B. Rows with at most one private replacement cost four faces, books of width at least three cost one, and all other rows cost at most three. The purchases cover the rows and all their private replacements.
+
+\newpage
+\secx{2.1\quad The initial improvement}
+
+If a member $T$ escapes payment, then at each of its $k$ owners there are either two private replacements avoiding $T$, or one such replacement which cannot touch any private replacement at another owner. Take the latter choices first and apply Appendix A to the rest. We obtain an improvement consisting of $T$ and one replacement $X_i$ at each owner. Here $2\le k\le4$.
+
+Index the owners by distinct $i\in T$ and write
+\[
+ U_i=T-i+x_i,\qquad
+ X_i=(T\setminus\{i,d_i\})\cup\{x_i,y_i\},
+\]
+where $d_i\in T-i$ and $x_i,y_i$ are distinct points outside $T$. Indeed $X_i$ touches $U_i$ and avoids $T$. The $x_i$ are distinct by packing and the owners are contained in $W$. There are $4-k$ free faces at $T$ and three at each $X_i$, all three containing $y_i$. Thus $w\le4+2k$ and there are $4+2k\le12$ free faces.
+
+\head{Checking (1)}
+The empty $A$ is immediate. If $k\le3$ or $w\le9$ the bounds for nonempty $A$ follow from the total number of free faces. Otherwise $k=4$ and $\Delta=12-w\le2$. Each point outside $T$ occurs in at most $1+\Delta$ of the $X_i$, by counting repeated names in the eight positions for $x_i,y_i$.
+
+For a single point in $T$, at most three rows $X_i$ contain it and each contributes at most two free faces. An outside point contributes at most $3(1+\Delta)\le6+2\Delta$.
+
+For a pair in $T$, at least two owners contain the pair and $f_A\le10$, as each of its two points is omitted at its own index. For a pair with one outside point at most $1+\Delta$ rows contribute three faces and each other row contributes at most two. This gives $f_A\le9+\Delta$. Two outside points occur in at most $2+\Delta$ rows together or separately, giving $f_A\le6+3\Delta$.
+
+For a triple we need only consider $\Delta=0$. Two points of $T$ already ensure $b_A\ge2$. With one such point and two outside points the total is at most $3+3+2+2$. Three outside points meet at most nine free faces. This proves (1) and the singleton bound.
+
+\newpage
+\secx{2.2\quad Checking the pairs}
+
+For (2) we only have to consider a pair that occurs together in some member of the improvement. The crude bounds suffice if $k\le3$ or $w\le9$. A pair in $T$ has $f_A-2b_A\le6$ when $k=4$.
+
+\head{Twelve points}
+There are no repeats among the eight outside names. A pair of outside points meets at most six free faces. For a point $v$ of $T$ and an outside point, their common row must be the unique row with the outside point. It gives at most three faces. Of the other rows, $X_v$ omits $v$, leaving at most two contributions of two faces. This gives seven in total.
+
+\head{Ten or eleven points}
+To violate (2) with $w=10$ would take all twelve free faces and $b_A=0$. Each $X_i$ has a face contained in $U_i$, with all its other faces through $y_i$. Since $U_i$ cannot contain both points of $A$, meeting all three free faces requires $y_i\in A$. All four tips would thus use two names at most. As all six outside points are needed, these must be two distinct names outside the four $x_i$, so they never occur together.
+
+For $w=11$ two outside points give at most nine. A point $v\in T$ and an outside point meet at most ten faces. Equality requires the outside point to occur twice and both remaining rows to contribute two faces each. One of the two occurrences must therefore be at $X_v$. Only the other occurrence can be together with $v$. This is precisely the allowed exception if $b_A=0$, and otherwise (2) holds.
+
+Thus the improvement satisfies all the bounds at scale twelve, which proves the local criterion.\done
+
+\head{Why the pair bound is useful}
+When a book introduces a new point, only a pair of its base is already in $W$. Every other book that constrains its choice of tip uses a free face meeting that pair. The number of old owners through the pair gives an additional saving.
+
+\newpage
+\secx{3\quad Lifting one improvement}
+Take one round, with $(\G,P)$ before it and $(\G',P')$ after it. Suppose $\Sx$ improves $P'$ in $\G'$ and satisfies the bounds at scale $H$. We will lift it to an improvement of $P$ in $\G$ satisfying the bounds at $3H$. Suppose each removed book has width at least
+\[
+                            L=5H/4-2.
+\]
+Use $W,w,f_A,b_A$ for the data after the round, before lifting.
+
+\head{Affected books}
+A removed row $V_i=B_i+d_i$ is affected if it touches some $X\in\Sx$. Let $h$ be their number. Each affected row contains a free face $K_i$ of such a member. Fix one per row. They are distinct since the rows form a packing. Thus $h\le H$. Write $V_i=K_i+z_i$. As $X$ contains no removed base, $d_i\in K_i$, and $B_i$ has at most one point outside $W$.
+
+We seek a private replacement $B_i+t_i$ per affected row with $t_i\notin W$. These replacements avoid every member of $\Sx$, as their bases were deleted. Let $q_i$ be the number of available tips outside $W$ at book $i$.
+
+\head{Possible conflicts}
+If $|B_i\cap B_j|=2$, privacy precludes $t_i\in B_j$ or $t_j\in B_i$. Thus contact can occur only for equal tips. Join all these pairs in the first graph. Equal bases are impossible.
+
+If $|B_i\cap B_j|=1$, contact requires $t_i\in B_j$ and $t_j\in B_i$. Both bases must extend outside $W$, with different outside points, and the common point must be in $W$. Join all such pairs in the second graph. Each direction of such an edge specifies one tip, the outside point of the other base. Disjoint bases cannot yield contact.
+
+\head{A saving from privacy}
+Any other row of $P$ containing a pair of $B_i$ meets $V_i$ in precisely that pair. Its two other points are outside $V_i$ and both are forbidden as private tips at $B_i$. For a fixed pair these two-point sets are disjoint by packing.
+
+\newpage
+\secx{4\quad Allocating the tips}
+
+\head{Internal bases first}
+For $A=B_i\subseteq W$, let $u$ count the neighbours of $i$ in the first graph with internal base. The face $K_i$ and each of the $u$ corresponding faces $K_j$ meet $A$, since each is obtained from its row by omitting one point. Thus $u+1\le f_A$. These $u$ rows and the $b_A$ owners in $P'$ are distinct, all inside $W$. Each forbids two tips in $W\setminus V_i$, each point counted at most three times, once per pair of $A$. Consequently
+\[
+ q_i\ge L-w+4+\lceil 2(u+b_A)/3\rceil>u .
+\]
+Indeed $u-b_A\le H/2+4+2(H-w)$ by (1), which gives the strict inequality on substitution. Choose at internal bases greedily in any order. No edge of the second graph is incident to such a base.
+
+\head{External bases}
+Write $B_i=A+z_i$, with $z_i\notin W$ and $|A|=2$. Let $u,r$ be the degrees of $i$ in the first and second graphs respectively, now including all neighbours. Again $K_i$ gets counted in $f_A$. Any first neighbour sharing $A$ has $K_j$ meeting $A$. A first neighbour sharing $z_i$ has its shared inside point in $K_j$, as the only point of its row outside $W$ is $z_i$. A second neighbour likewise has its shared inside point in $K_j$. Hence $u+r+1\le f_A$.
+
+A first neighbour sharing $A$ forbids at least one tip in $W\setminus V_i$. Each of the $b_A$ owners forbids two. Count these with weight one. For each of the other two shared pairs, a first neighbour already uses $z_i$ and forbids two tips inside $W$. Count each with weight $1/2$. By Section~3 the weight per point is at most two. Since $|V_i\cap W|=3$,
+\[
+ q_i\ge L-w+3+b_A+\lceil u/2\rceil .
+\]
+Unless we are in the initial exception, (2) gives $u+r-2b_A\le H/2+2(H-w)$, since $A\subseteq K_i$. Hence
+\[
+  \lfloor u/2\rfloor+\lceil r/2\rceil\le H/4+H-w+b_A,
+  \qquad q_i>u+\lceil r/2\rceil.
+\]
+
+\newpage
+\secx{4.1\quad The exceptional pair and the selection}
+
+Suppose now that $H=12$, $w=11$, $f_A=10$, $b_A=0$ and exactly one member of $\Sx$ contains $A$. We have
+\[
+            u+r\le9,\qquad q_i\ge5+\lceil u/2\rceil .
+\]
+This gives $q_i>u+\lceil r/2\rceil$ unless $u+r=9$ with $u$ even. In that case all ten free faces meeting $A$ have been assigned to $i$ and its neighbours. There are exactly two free faces containing $A$, since $b_A=0$. One is $K_i$. Write $K_j$ for the other.
+
+\head{Obtaining one more point}
+We show that at least $u/2+1$ points of $W\setminus V_i$ are forbidden at $B_i$. If any first neighbour is internal, it must share $A$ and forbids two points in that class. This increases the weight sum to at least $u+1$. The same holds if $j$ is a second neighbour. Indeed $V_j$ contains $A$, so it also forbids at least one point of weight one in the class of $A$, in addition to the contributions from all first neighbours.
+
+In the remaining case $j$ is an external first neighbour sharing $A$. It is the only one, since any such neighbour uses a face containing $A$. Thus $u\ge2$ and the other $u-1$ first neighbours each share $z_i$ and one point of $A$. They each forbid two distinct points in $W$, with multiplicity at most two across these two classes. This gives at least $\max(2,u-1)>u/2$ points. Hence in all cases $q_i>u+\lceil r/2\rceil$.
+
+\head{Choosing the external tips}
+Orient the second graph with outdegree at most $\lceil r/2\rceil$ at each vertex of degree $r$. Join the odd-degree vertices to a new vertex, orient each component along an Euler tour and discard the added edges. At the tail of each arc forbid the unique outside point of the other base. This rules out all conflicts of the second kind. More than $u$ tips remain at each external base. Choose greedily, avoiding tips already used by neighbours in the first graph.
+
+\newpage
+\secx{4.2\quad Propagating the bounds}
+
+\head{Preservation of the improvement}
+Adjoin the $h$ chosen replacements to $\Sx$, giving $\Sx^+$ outside $P$. The old members cannot be removed rows, as they avoid all deleted bases. By privacy precisely the $h$ affected rows are added to the owner set. Thus the improvement size is preserved. These owners lie in the new union $W^+$, since $K_i$ and $B_i$ together give $V_i$. At least $h$ free faces cease to be free and each new member supplies at most three. The new total is at most $H+2h\le3H$. Write $w^+=|W^+|=w+2h-D$. Here $D\ge0$ counts occurrences of $z_i,t_i$ in $W$ or repeating an earlier new name, since $W^+=W\cup\bigcup_i\{z_i,t_i\}$.
+
+\head{The local counts}
+Fix $A^+\subseteq W^+$ with $|A^+|\le3$ and put $A=A^+\cap W$. At most $D+|A^+|-|A|$ occurrences among the $z_i,t_i$ lie in $A^+$. Each new member contributes to $f^+_{A^+}$ at most
+\[
+   1+[K_i\cap A\ne\varnothing]+[|V_i\cap A^+|\ge2]
+     +2\big([z_i\in A^+]+[t_i\in A^+]\big),
+\]
+where brackets denote indicators. If either named point is in $A^+$, the bound is at least three. Otherwise the only points counted come from $K_i$. Just one such point in $B_i$ meets two of the three faces through $t_i$. For two or more, both of the first two indicators are one.
+
+The first indicator is cancelled by loss of the free face $K_i$, the second by the new owner. Old owners lie in $W$, so their contributions to $b_A$ persist. Hence
+\[
+ f^+_{A^+}-b^+_{A^+}\le f_A-b_A+h+2(D+|A^+|-|A|).
+\]
+Since $h\le H$ and $3H-w^+=H-w+D+2(H-h)$, this gives (1) at $3H$, with a saving of at least $5(H-h)$. Any further saving in (1) at $A$ carries over. In particular, the stronger singleton bound follows by carrying over a saving of one for $|A|\le1$, using $f_\varnothing=b_\varnothing=0$.
+
+
+\newpage
+\secx{4.3\quad The pair estimate after a lift}
+Let $A^+$ be a pair in a member of $\Sx^+$. To prove (2) we need to save two in (1), counting the extra subtraction of $b^+_{A^+}$. We may assume $b^+_{A^+}\le1$ and $h=H$, by Section~4.2.
+
+\head{Two old points}
+No old member $X\in\Sx$ contains the pair. Otherwise its two faces containing that pair would lie in two distinct owners after the lift. Indeed all old free faces get assigned when $h=H$, and no owner can contain two faces of $X$. This would contradict $b^+_{A^+}\le1$.
+
+Thus a new member contains both points. Its tip $t_i$ is outside $W$, so both points are in $B_i$. As $K_i$ does not contain both, one is $z_i$ and the other is in $K_i$. The local bound of Section~4.2 is five for this member and the actual contribution at most three. This saves two.
+
+\head{One old point}
+The singleton bound at $A$ saves one. If $b^+_{A^+}=1$, we are done. Otherwise the new member containing the pair has to use $t_i$ for the new point, since $B_i$ is contained in an owner. The old point is either in $K_i$ or equal to $z_i$. In either case the local bound for this member is at least four, saving at least one more.
+
+\head{Two new points}
+Here $A$ is empty, leaving a saving of at least $H/2-1\ge5$ in (1). Thus (2) holds after every lift, without the initial exception. This proves the lifting assertion.\done
+
+\head{Combining the choices}
+At each step the selections require only the current packing, its improvements and the available private tips at the affected rows. Choosing the replacements in reverse order ensures that each selection respects the packing that preceded its own deletion.
+
+\newpage
+\secx{5\quad The successive rounds}
+\head{Proof of Theorem 1}
+Suppose the final pair has an improvement satisfying the bounds of Section~2 at $H=12$. Lift the improvement through the rounds in reverse order. At round $j$ the current scale and required width are
+\[
+           H=12\cdot 3^{s-j},\qquad 5H/4-2=15\cdot 3^{s-j}-2 .
+\]
+
+Sections~3--4 allow the lift at that width, multiplying the scale by three. We would obtain an improvement of the initial maximum packing. By the local criterion, the remaining members therefore cost at most $3(m-b)+p-2\ell$. Adding the $b$ bases proves the theorem.\done
+
+\head{An example for a specified packing}
+Take $U=abcd$, $V=adxy$ and nine rows $W_j=xyu_jv_j$, where all named points are distinct except for the indicated repetitions. Include these eleven rows and the following other members, using fresh and distinct points for the two sets of fresh tips.
+\begin{itemize}
+\item Add 43 extensions of $abc$ by fresh tips.
+\item Add 11 extensions of $adx$ by fresh tips and the extensions by $b$ and $c$.
+\item For every $j$ add the two extensions of $xyu_j$ by $a$ and $d$.
+\end{itemize}
+The rows form a maximum packing, since the eleven underlying bases cover the family. For this packing the initial numbers of private replacements are 43 at $U$, 11 at $V$ and zero at each $W_j$. Removing the book at $U$ makes the extensions by $b,c$ private at $V$, so its count rises to 13. Removing that book makes the two extensions at each $W_j$ private. Thus the two rounds allow $p=\ell=0$ and $b=2$ in Theorem~1, whereas the zero-round test has $p=9$ and $\ell=2$. This illustrates the change in the numerical criterion. The simple cover of this example is already smaller.
+
+\head{Application to Erd\H os--Sauer}
+For a family of $h$ triples on $n$ points, take $\F$ to be the four-sets having all four triples present. Deleting a triple cover leaves a tetrahedron-free family, so $h-\tau(\F)\le T_3(n)$, the corresponding extremal number. A maximum packing and the unused triples give exactly $h-3m$ parts. Whenever Theorem~1 yields $\tau(\F)\le3m$, we have $h-3m\le T_3(n)$ as required in Erd\H os Problem 719~\cite{erdos}.
+
+\newpage
+\secx{6\quad A smaller threshold for a local property}
+Here we use one round and any collection of $b$ books of width at least four. Let $\G$ and $P$ be the remaining family and packing. The next assertion uses the finite check in Section~7. The mixed-list argument of~\cite[Sections 2 and 6]{double} allows one book per component. Here all additional owners can be books, even in one component.
+
+\head{Theorem 2}
+Each member of $\G$ touches $P$. The private replacements at any row of $P$ in $\G$ touch pairwise. The second assertion can fail if the width requirement is reduced from four to three.
+
+\head{Proof of the first assertion}
+Any member of $\G$ not touching $P$ has only removed books as owners in $M$. It avoids their bases. At each owner at most one private replacement through the base can touch it. Thus we can give every owner two private options avoiding it. By the choice lemma of Appendix A these options allow a simultaneous exchange increasing $M$, a contradiction.
+
+\head{Two centres}
+Suppose two new private replacements $X,Y$ of $U\in P$ avoid each other. Relabel so that
+\[
+                   U=0123,\qquad X=0124,\qquad Y=0135 .
+\]
+Here each digit denotes a point. Every other original owner of either centre is a removed book. They form a list $V_1,\ldots,V_k$ with $k\le6$, since each centre has three faces other than its contact with $U$. A common book is listed once. Write $V_i=B_i+d_i$. The spike $d_i$ belongs to every centre touched by $V_i$, because neither centre contains $B_i$.
+
+Choose one replacement per listed book avoiding both centres and all other choices. This would give $k+2$ members replacing $U$ and the $k$ listed books. The other rows of $M$ are avoided because of the owner list and privacy. Section~7 proves this selection is always possible.
+
+\head{The threshold three example}
+Use the same $U,X,Y$ and take $V_1=1245$, $V_2=1356$. Include these five members, all extensions of $245$ by $0,3,6$, and all extensions of $356$ by $0,2,4$. The packing $U,V_1,V_2$ is maximum. Without both centres one can take at most three members, since $U$ meets both centres and each book is one class of touching members. With both, the remaining choices from the two books have tip sets $\{3,6\}$ and $\{2,4\}$ and every choice from one touches every choice from the other. Deleting both bases leaves $U,X,Y$, and $X,Y$ avoid each other.\done
+
+\newpage
+\secx{7\quad Finite selection for two centres}
+Each of the six remaining faces of $X,Y$ has at most one owner in the packing. For each face allow no owner or extend it by a point to obtain one. Reject repetitions except when a single book uses one face at each centre. Reject a set equal to a centre or touching $U$ or another distinct book. Each new book brings at most one new point, so the labels $0,\ldots,11$ suffice for these rows. Number the new points by their first appearance. For each resulting list, try every spike $d_i$ consistent with Section~6.
+
+\head{Local lists}
+Let $D$ consist of the points seen, including $0,\ldots,5$. For each book, test points $t\in D\setminus V_i$ such that $B_i+t$ avoids $U$ and the other listed books. Among those, let $l_i$ count points giving contact with $X$ or $Y$, and let $A_i$ be the others. All actual private options touching a centre appear among the $l_i$, since a tip outside $D$ cannot give contact. At least $4-l_i$ actual private tips survive. Those inside $D$ belong to $A_i$. These tests require no assumption that all formally possible tips are present.
+
+\head{Conflicts}
+A pair with base intersection two gives an edge imposing different tips, by privacy. For intersection one, the forbidden pairs belong to
+\[
+                  (A_i\cap B_j)\ \times\ (A_j\cap B_i).
+\]
+Ignore empty products. A product can be disabled by removing the indicated subset from one list. Disjoint bases require no test.
+
+\head{Certificate}
+Remove a book provisionally if $4-l_i$ exceeds its current number of different-tip neighbours plus the size of the union of all its current forbidden subsets. Such a book can be selected last. Iterate. In any nonempty remainder, try both sides of each still active product, tracking the union of removed tips at each book. After disabling all products, test a greedy order for the different-tip edges by successively taking a book last if its remaining lower bound exceeds its degree. A successful order supplies compatible tips even for unknown actual lists. Each local case passes.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & Row lists & Choices of bases & Needing product decisions\\
+\midrule
+0&1&1&0\\1&11&32&0\\2&49&429&0\\3&130&3\,420&4\\
+4&207&16\,443&33\\5&189&45\,360&74\\6&77&56\,133&299\\
+\midrule
+Total&664&121\,818&410\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\secx{8\quad Verification and credits}
+\head{Checking the finite step}
+The two implementations enumerate the row lists separately. The C++ program fills the six faces in order and introduces fresh points in order of appearance. The Python program builds one list for each centre, checks the common owners and removes duplicates by relabelling new points. Both test the choice of bases and the selection certificate in Section~7. The Python program searches on the remaining books after provisional removals. When the preliminary step is insufficient, the C++ program searches over the products on the original list.
+
+Run \texttt{bash verify.sh} with a C++20 compiler and Python 3.10 or later. The script compares the independent tables, checks the examples in Sections~5 and 6, tests the initial improvements and the tip inequalities and compares the output with \texttt{counts.txt}. It must reject two changes. Permitting width three leaves an uncertified case. Requiring the preliminary greedy step to suffice in every case also fails. Section~6 gives a separate mathematical obstruction at width three.
+
+\head{Arithmetic in Lean}
+The command \texttt{lean checks/Counts.lean} checks eight numerical deductions using Lean 4.34.1 without Mathlib. The recorded axioms appear in \texttt{lean.txt}. The set-theoretic arguments and the finite selection test are separate from these numerical deductions.
+
+\head{Attribution}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6) extensively in the mathematical research, proof development, testing, programming and drafting. Appendices A and B give the four-set case of the choice lemma and payments of Lopez~\cite{two,double}, building on exchanges by Davis and contributors~\cite{davis}. An earlier one-target exchange with books is in~\cite[Sections 5--6]{long}. The contributions here are the successive lifts and the selection for two centres with several books.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H os--Sauer problem}, December 2026.
+\bibitem{erdos} P. Erd\H os.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}. Combinatorica 1 (1981), 25--42, Section IV.3.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/blob/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa/paper.pdf}{Two private replacements in every rank}, 18 December 2026.
+\bibitem{double} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-double-insertions/blob/89e4542b140fca96346bfa374503385f85418517/paper.pdf}{Two simultaneous insertions around a packing row}, 18 December 2026.
+\bibitem{long} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-twenty-three/blob/1cdd2979f1fab9fd198f8cba680d5607010e5f8e/paper.pdf}{Conflicts of private replacements and twenty-three four-sets}, December 2026.
+\end{thebibliography}
+\endgroup
+\newpage
+\secx{Appendix A\quad Two options at each owner}
+We give the four-set case of Lopez's choice lemma~\cite[Lemma 2]{two}. The bound of four owners shortens the orientation step.
+
+\head{Choice lemma}
+Fix $T\in\G\setminus P$ and any subset of its owners. Suppose each chosen owner has two distinct private replacements which touch one another and avoid $T$. Then one can select one per chosen owner so that the selected replacements are pairwise avoiding.
+
+\head{Coding the replacements}
+Write the chosen owners $U_i=T-a_i+x_i$, with $a_i\in T$ and $x_i\notin T$. The $a_i$ are distinct, as are the $x_i$, by packing. In particular there are at most four chosen owners. An option at $i$ has the form
+\[
+           (T\setminus\{a_i,d\})\cup\{x_i,y\},
+           \qquad d\in T-a_i,\quad y\notin T+x_i.
+\]
+Indeed avoiding $T$ requires keeping $x_i$ and adding a second outside point.
+
+Give $a_j,x_j$ the same symbol $j$ for each chosen owner. Give every remaining point a distinct new symbol. With $[z]$ denoting a symbol, code the displayed option by $(i,[y],[d])$. These three symbols are distinct. In particular $y=x_j$ and $d=a_j$ together would give contact with $U_j$, contrary to privacy. The two codes at $i$ agree in exactly one of their last two places since the options are distinct and touch.
+
+\head{Contacts change parity}
+Two options at different owners can touch only if their codes differ by swapping the first place with one other place. To see this, compare their outside pairs, using $d_i,y_i$ and $d_j,y_j$ for their choices. At least one outside point must agree. If exactly one agrees, both inside points must agree. This forces $d_i=a_j$ and $d_j=a_i$, so by privacy the outside agreement is $y_i=y_j$. If both outside points agree, then $y_i=x_j$ and $y_j=x_i$. Thus privacy excludes $d_i=a_j$ and $d_j=a_i$. The omitted pairs must intersect, which now requires $d_i=d_j$.
+
+\head{Orienting at most four edges}
+Take the unordered code triples as vertices. Join the two triples at owner $i$ by an edge labelled $i$. They are distinct and share just two symbols. Thus the degree is at most three and the multiplicity at most two, since each label occurs once and belongs to both ends. Point an edge towards the selected triple. Multiple arrivals are safe if their codes have the same parity in a fixed ordering of the symbols.
+
+In a tree orient away from a root. With one cycle orient it cyclically and its branches outwards. These rules allow a two-edge cycle. A component with more edges than vertices must have three vertices and four edges, hence degrees $3,3,2$. It consists of three paths between the degree-three vertices. At one of these vertices choose two incident codes of the same parity. Direct their paths towards it and the third path away. This proves the lemma.\done
+
+\newpage
+\secx{Appendix B\quad Paying for the rows}
+We give the four-set payment argument of Lopez~\cite[Sections 5--8]{two} with the optional savings of~\cite[Sections 3--5]{double}. Assume private replacements at any row touch pairwise. The following purchases cover each row $U$ and its private replacements. At each owner of any uncovered $T$ they leave either two private options avoiding $T$ or a single such option avoiding all private replacements of the other owners.
+
+\head{At most one private replacement}
+Buy all four faces of $U$. This covers every member touching $U$.
+
+\head{Replacements through different faces}
+If two replacements omit different points of $U$, they add the same point $y$ because they touch. Every other replacement adds $y$ by comparison with one of those two. Call the five four-sets in $U+y$ the top. Write $a$ for the number of different omissions.
+
+When $a\ge3$, cover the members of $\G$ in the top by pairing them and buying each pair's common face, using any face for a final singleton. This costs at most three. When $a=2$, buy the two faces at the omissions. This covers $U$ and both private replacements. Buy the face common to the remaining two four-sets of the top if either is present.
+
+An uncovered $T$ touching $U$ is outside this top. It can touch $U-c+y$ only if it contains $U-c$. This rules out contact with more than one private option, and when $a=2$ both such faces have been bought. At least two options remain.
+
+\head{Replacements through a single face}
+Write $U=H+d$ with all its private replacements of the form $H+z$. Buy $H$. An uncovered $T$ touching $U$ has the form $U-b+w$ with $b\in H$ and $w\notin U$. It touches $H+z$ exactly when $z=w$. At width at least three, this already leaves two options.
+
+If there are just two tips $e,f$, forbid a pair $\{b,c\}\subset H$ if
+\[
+                  (U\setminus\{b,c\})\cup\{e,f\}\in P.
+\]
+There is at most one forbidden pair, since all the candidate rows contain $d,e,f$. For that pair, if present, buy $U-b$ and $U-c$ as well. This brings the cost to at most three. The omission of an uncovered $T$ is in no forbidden pair.
+
+\head{The single remaining option}
+Suppose $T=U-b+e$ and the remaining option is $H+f$. Any other owner $V$ of $T$ must retain $e$ to avoid $U$ and retain $d$ to avoid $H+e$. Thus for some naming $H=\{b,c,g\}$ it has the form $V=\{d,g,e,h\}$ with $h\notin U+e$. We have $h\ne f$, since otherwise $\{b,c\}$ would be forbidden. So $V$ meets $H+f$ only at $g$. Any replacement of $V$ changes one point and still avoids $H+f$. Interchanging $e,f$ handles the other case.\done
+\end{document}
