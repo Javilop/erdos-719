@@ -1,0 +1,545 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Removing complete five-point blocks in tetrahedron packings},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.3pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/induced-blocks}{\texttt{supplements/induced-blocks}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Tetrahedron packings}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\qedmark}{\hfill$\square$}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Removing complete five-point blocks\\in tetrahedron packings\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+
+\heading{Abstract}
+We prove a sufficient condition for covering tetrahedra by at most
+three triples per member of a maximum packing. A collection of complete
+five-point blocks may be removed before counting private replacements
+at the remaining packing members. The remaining packing can fall
+short of a maximum in the reduced family. The proof uses closure under
+the formation of tetrahedra, a payment rule for books, and a finite
+selection lemma verified independently in Python and Lean~4.
+
+\sect{1}{The block criterion}
+
+Let $\F$ consist of \emph{all} four-sets whose triples belong to a finite
+three-uniform hypergraph $\HH$. Equivalently, every four-set whose
+triples occur among members of $\F$ belongs to $\F$. We call members
+\emph{rows} and triples \emph{faces}. Two rows \emph{touch} if they
+share a face and \emph{avoid} each other otherwise. A packing consists
+of pairwise avoiding rows. Let $\nu$ denote the maximum packing size
+and $\tau$ the fewest faces needed to meet every row by inclusion.
+
+Let $\B$ be a collection of five-sets, called supports, with
+$\binom S4\subseteq\F$ for every $S\in\B$ and $|S\cap S'|\le2$ for
+distinct supports. The rows on one support form a block. Write
+\[
+  \G=\F\ol\bigcup_{S\in\B}\binom S4 .
+\]
+Let $N$ be a packing in $\G$ such that $|U\cap S|\le2$ for
+$U\in N$, $S\in\B$. One choice from each block extends $N$ to
+a packing of size $m=|N|+|\B|$. In $\G\ol N$, a row is
+\emph{private} to $U\in N$ when $U$ is the only member of $N$ it touches.
+
+\heading{Theorem 1}
+Assume $m=\nu$. If each $U\in N$ has at least two private rows, then
+$\tau\le3\nu$. In general, if $w$ members of $N$ have fewer than two,
+then $\tau\le3\nu+w$. Section~3 gives savings against this excess.
+
+\heading{Application}
+In the first case, deleting a cover shows
+$|\HH|-3\nu\le \ex_3(n,K_4^{(3)})$, where $n$ is the number of vertices.
+The $\nu$ packed tetrahedra and the remaining single triples give
+exactly $|\HH|-3\nu$ pieces. This yields the Erd\H{o}s--Sauer
+decomposition bound~\cite{erdos,epd} for this class.
+
+\newsec{2}{Payments at the remaining rows}
+
+With $\B$ empty, the bound is the four-set case of the two-private
+criterion~\cite{two}. Our argument builds on its book and top payments,
+the private exchanges of Davis and contributors~\cite{davis}, and
+independent packing choices in~\cite{products}, and the test for
+restoring blocks in~\cite[Section 3]{tight}. Here the members of
+$N$ need not share a point. Every enlargement we use must allow
+a choice from each removed block. Section~8 gives an example.
+
+\heading{Two elementary consequences}
+For any $S\in\B$ a row $R\in\G$ forbids at most two of its five
+choices. Indeed $R$ can touch a block row only when $|R\cap S|=3$,
+and then the forbidden choices are indexed by the two points of
+$S\ol R$ omitted from $S$. Thus any one or two new, mutually
+avoiding rows in $\G$ can be accommodated by all the blocks
+simultaneously. It follows that $N$ is maximal in $\G$, and any two
+rows private to the same $U\in N$ touch. Otherwise we could add
+one row to $N$, or replace one by two, and restore the blocks.
+Thus the rows avoiding all of $N$ are precisely the removed blocks.
+
+Buy three faces per block. Pair four of its rows, taking a common face
+per pair and a face of the last row. Buy all four faces of each of
+the $w$ weak rows in the theorem. A face of $U\in N$ is
+\emph{marked} if it belongs to a private row at $U$. In the remaining
+discussion $U$ has at least two private rows. We use $U-a+y$ for
+deleting $a$ and adjoining $y$.
+
+\heading{Tops}
+If $U$ has at least two marks, all its private rows $U-a+y$ have
+the same tip $y$. Indeed two different omissions require equal tips
+for contact, and each omission can be compared with another. The
+five four-sets on $U+y$ form its top. For at least three marks cover
+the whole top by three faces as for a block. With exactly two marks
+buy the two marked faces. The two remaining four-sets share a face.
+Buy it if either is present in $\F$.
+
+Consequently any unpaid row $T$ touching $U$ lies outside that top.
+A row outside the top touching both $U$ and $U-a+y$ must contain
+$U-a$, by counting within the five points. Thus $T$ avoids all but
+at most one private row, and avoids both when there are exactly two.
+
+\heading{Books}
+With a single mark $H$, write $U=H+d$ and let $Y$ consist of all
+$y$ with $H+y$ private to $U$. This is a book. It is double when
+$|Y|=2$ and long when $|Y|\ge3$. Always buy $H$.
+
+\newsec{3}{Extra payments for books}
+
+Call $b\in H$ dangerous if some support contains $(H-b)\cup Y$.
+There is at most one such $b$. Two different points would give
+supports sharing $Y$ and one point of $H$, so the supports would
+coincide. A single such support would contain $H$, contrary to
+$|U\cap S|\le2$. Buy $U-b$ for the dangerous point whenever it exists.
+
+At a double book $Y=\{e,f\}$, call a pair $P\subset H$ forbidden if
+\[
+                     V=(U\ol P)\cup\{e,f\}\in N .
+\]
+There is at most one such pair since all candidates contain $d,e,f$.
+Buy $U-j$ for both $j\in P$. All the payments so far cost at most
+three per book, except when $H=P+b$ with $P$ forbidden and $b$
+dangerous. We adjust the payments in this exceptional case.
+
+\heading{The companion}
+Here $V=\{b,d,e,f\}$ and some support contains $P\cup\{e,f\}$.
+For each $j\in P$, the row $X_j=\{j,b,e,f\}$ belongs to $\F$.
+Indeed its four faces come respectively from $V$, that support,
+$H+e$ and $H+f$. It belongs to $\G$ because it contains a face
+of $V$. It is private to $V$. No other member of $N$ can use
+$b e f$ or $j e f$. Only $U$ could use $j b e$ or $j b f$ by
+privacy, and $U$ contains neither of these faces.
+
+The two rows $X_j$ imply that $V$ is a book on $\{b,e,f\}$.
+If $V$ is double, its tips are precisely $P$, and it is exceptional
+in return with companion $U$. Hence the exceptional doubles occur in
+reciprocal pairs or have long companions.
+
+\heading{Payment and savings}
+Choose one donor in each reciprocal pair. Also designate as donors
+all long companions, once each. Buy all four faces at each donor.
+At each exceptional double whose companion is a donor buy only $H$
+and $U-b$. Such a discounted row cannot have an unpaid neighbor
+$U-j+y$ with $j\in P$, $y\in\{e,f\}$, since that neighbor contains
+$\{b,d,y\}$ from the donor.
+
+Each donor has at least one distinct discounted row. If their
+respective numbers are $h$ and $s$, and each remaining nonweak
+row $U$ has cost $c_U\le3$, the total cost is at most
+\[
+       3m+w-\sigma,\qquad
+       \sigma=s-h+\sum_U(3-c_U)\ \ge0 .
+\]
+The sum excludes donors and discounted rows. Counting a repeated
+purchase twice can only increase the stated bound.
+
+\newsec{4}{The lists at an unpaid row}
+
+Suppose a row $T$ is unpaid. It belongs to $\G\ol N$ and is not
+private, since the payments cover $N$ and all private rows. Let its
+owners, the members of $N$ touching $T$, be
+\[
+      U_i=T-i+x_i,\qquad i\in I\subseteq T,\qquad 2\le |I|\le4 .
+\]
+Each index and each $x_i\notin T$ occurs only once, by the packing
+condition. Every private row at $U_i$ avoiding $T$ is of the form
+\[
+     P_i=(T\ol\{i,p\})\cup\{x_i,y\},\qquad
+     p\in T-i,\qquad y\notin T+x_i .                     \tag{1}
+\]
+If $y=x_j$, then $p\ne j$ by privacy. We give each owner a list
+of such rows.
+
+\heading{At a top}
+Use any two private rows avoiding $T$, available by Section~2.
+They have the same tip $y$ and distinct drops $p$.
+
+\heading{At a book}
+Write $b=x_i$. Since $H$ is paid, $b\in H$ and $p=d$.
+The rows $H+y$ avoid $T$ precisely when $y\ne i$. If $i\in Y$,
+then $d\notin I$, since $U_d$ would touch $H+i$.
+
+If just one option remains, this is a double with $Y=\{i,y\}$.
+It cannot be discounted, by the last observation on donor faces
+in Section~3. Its surviving tip $y$ differs from every $x_j$.
+For if $y=x_j$, then $j\ne i,d$ and
+$U_j=(U_i\ol\{b,j\})\cup\{i,y\}$ would make $\{b,j\}$ forbidden.
+The face $U_i-b$ would have been bought. We call this a short list.
+
+Otherwise take two distinct remaining tips, subject to the following
+rule, which also holds for a short list. Write $K=H-b=T\ol\{i,p\}$.
+
+\heading{Book rule}
+For every $S\in\B$ with $K\subset S$ and either $p\in I$ or
+$i\in S$, at least one listed tip lies outside $S$.
+
+Indeed no such support contains all the available tips. If $i$ was
+lost, then $p\notin I$ and the support contains $i$, so all of $Y$
+would be present. With no loss the same conclusion is immediate.
+This would make $b$ dangerous, impossible since the face $U_i-b$ is
+unpaid. Distinct relevant supports share $K$, so their sets of
+available tips are disjoint. Pick any available tip. If it lies in
+one such support, choose a second outside that support. This proves
+the rule, including the case of one available tip.
+
+\heading{An extra option}
+For an original top list with tip $x_j$, its drops are precisely
+the two points of $T\ol\{i,j\}$. Adjoin the option
+\[
+             W_{ij}=(T\ol\{i,j\})\cup\{x_i,x_j\}.
+\]
+Its faces come from $U_i,U_j$ and the two private rows, so it
+belongs to $\F$ and avoids $N$ outside the owners. It belongs to
+$\G$ since it contains a face of $U_i$. It has form (1) with
+$p=j$ and $y=x_j$, and need not be private.
+
+\newsec{5}{What can prevent restoring a block?}
+
+Consider $T$ and one row from each list. A support $S$ prevents
+restoration exactly when the triples cut out on it by these rows
+have empty common intersection. A row meeting $S$ in at most two
+points imposes no condition. A triple contact permits precisely the
+three block rows indexed by omitted points of that triple.
+
+Put $A=S\cap T$. We have $|A|\le3$ since $T\in\G$. If $|A|\le1$,
+every possible contact must use a point of $A$ by (1), and hence
+there is always an available choice.
+
+\heading{Three points}
+Let $T=A+t$ with $|A|=3$. Then $t\notin I$, since $U_t$ would
+contain $A$. Each $x_i$ lies outside $S$ since $U_i$ already
+contains two points of $A$. Thus a contact from list $i$ requires
+$p=t$ and $y\in S$, and misses only $i$ from $A$. As $T$ itself
+gives the contact $A$, an obstruction requires $I=A$ and all
+three selected drops equal to $t$. The other two points of $S$
+are outside $T\cup\{x_i:i\in I\}$, and will be called fresh.
+
+\heading{Two points}
+Write $A=\{a,b\}$. A contact missing $a$ must come from list $a$.
+Indeed list $b$ would retain no point of $A$, while any other
+list $i$ has $x_i\notin S$, since $A\subset U_i$. Thus an
+obstruction requires both $a,b\in I$, both selected rows making
+contact, and
+\[
+               S=\{a,b,x_a,x_b,z\}\quad\text{with $z$ fresh}.
+\]
+It requires at least three owners, since two triples on five
+points intersect. Both tips at $a,b$ chosen for the contacts
+must belong to $S$.
+
+\heading{Two closure rules for $|A|=2$}
+Fix $h\in T\ol A$ and write $r$ for the other point of $T\ol A$.
+The rules below refer to the original lists, before adjoining any
+$W_{ij}$. A tip is fresh when it lies outside $T\cup\{x_i:i\in I\}$.
+
+\emph{Fresh tip.} If the lists at $a,b$ both contain the drop $h$
+with tip $z$, then $h\in I$ is a top owner with fixed tip $z$.
+Indeed $Q=T-h+z$ has all four faces present, using $T$, $S$ and
+the two private rows. It belongs to $\G$ since it contains a triple
+of $S$ but $r\notin S$. The two stipulated private rows give
+faces of $Q$ containing $z$, which their owners do not use. No
+member of $N$ uses $\{a,b,z\}$. Thus $T-h$ is its only possible
+contact with $N$. Maximality forces $U_h$ and $Q$ is private to
+it. This marks $T-h$ at $U_h$, a face a book owner would have
+paid, proving the rule.
+
+\emph{Cross tip.} If $h\notin I$ and the list at $a$ contains drop
+$h$ with tip $x_b$, then $b$ is a book owner with drop $h$.
+Indeed $T-h+x_b$ now has faces from $T$, $S$, the specified row
+and $U_b$, respectively. It is in $\G$ and private to $U_b$ since
+there is no $U_h$. Its tip at $U_b$ is $b\in T$, whereas any top
+list has tip outside $T$. This proves the rule, also with $a,b$
+interchanged.
+
+\newsec{6}{A finite selection lemma}
+
+\heading{Lemma 2}
+Take original lists as in Section~4 and a collection of supports
+of the forms in Section~5 meeting pairwise in at most two points.
+Assume the book and closure rules. Either one can select pairwise
+avoiding rows, one from each enlarged list, so that $T$ and these
+rows allow restoration on every support, or the configuration of
+Section~7 occurs.
+
+\heading{Finite proof}
+The program \texttt{checks/verify.py} verifies the lemma as follows.
+Take $T=\{0,1,2,3\}$, $I=\{0,\dots,n-1\}$, $x_i=4+i$, with
+$n=2,3,4$. Order the indices by short lists, other books, then
+tops. This uses only relabelling. Generate each possible original
+list. A short list has one drop outside $I$ and a fresh tip.
+Other books have one drop and two distinct tips. Tops have two
+distinct drops and one tip.
+
+Forbid $i$ as a drop, $x_i$ as a tip, and $x_j$ as a tip with
+drop $j$. Assign successive labels to new fresh points as they
+occur. Order the two tips of a book increasingly, giving consecutive
+labels to two new tips introduced together. Every list system has
+a representative in this enumeration.
+
+Try the Cartesian product of the lists and discard any choice with
+a shared triple. For each remaining choice record the supports
+which prevent restoration, intersecting permitted omitted points
+as in Section~5. Test the original lists first, then enlarge them
+and apply the book and closure rules. Use all named fresh points
+plus one new symbol. Two unnamed points in a support would confine
+all its contacts to a single triple.
+
+Finally test whether the obstructions to \emph{all} choices can
+coexist. For the first choice still unblocked, branch over each
+recorded obstruction meeting previously chosen supports in at
+most two points. Continue until all choices are blocked or the
+branch fails. Use a distinct new symbol for each four-point trace
+with an unnamed fifth point. Two supports cannot have the same
+four-point trace. Splitting a repeated unnamed symbol only relaxes
+the intersection conditions.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Systems & Original & Enlarged & After rules & Complete branches\\
+\midrule
+2 & 185 & 0 & 0 & 0 & 0\\
+3 & 7,463 & 35 & 26 & 6 & 0\\
+4 & 579,069 & 1,319 & 917 & 87 & 2\\
+\midrule
+Total & 586,717 & 1,354 & 943 & 93 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three middle counts require an obstruction for each choice
+separately. Each completed branch consists of one support and
+has the form in Section~7. This proves the lemma.\qedmark
+
+\newsec{7}{The exceptional configuration}
+
+Write $T=abcd$, abbreviating sets by concatenation. There are four
+owners and we denote $x_a,x_b,x_c,x_d$ by $A,B,C,D$. A support is
+$S=abABz$, and the original lists for some distinct fresh $x,z$ are
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+\text{Owner}&\multicolumn{2}{c}{\text{Private rows}}\\
+\midrule
+bcdA & bcAB & bdAB\\
+acdB & acAB & adAB\\
+abdC & abCx & abCz\\
+abcD & abDx & abDz\\
+\bottomrule
+\end{array}
+\]
+The support in a completed branch is an actual support when
+following the branch supplied by the given family. In particular
+$z$ is already named on the lists in this configuration.
+
+Replace the four owners and the choice on $S$ by the six rows
+\[
+               abCx,\quad abDz,\quad aABz,\quad
+               acdA,\quad abcB,\quad bdAB .                \tag{2}
+\]
+They avoid one another. The fourth row has faces from the first
+two owners and the two private rows of the second. The fifth
+has faces from $T$, $S$, the second owner and $bcAB$. Thus all
+six are present, and every face comes from a row avoiding the
+members of $N$ other than the four owners.
+
+\heading{Other supports}
+A further support can use no triple of $S$ or of an owner.
+In the order of (2) its possible triple contacts are therefore
+\[
+\begin{array}{ll}
+1 & abx,\ aCx,\ bCx\\
+2 & aDz,\ bDz\\
+3 & \text{none}\\
+4 & acA,\ adA\\
+5 & bcB\\
+6 & bdB,\ dAB
+\end{array}
+\]
+Each of the 74 ways to take one entry from each of three distinct
+lines has union of size at least six. This small count is included
+in both verifications. No line lists all four faces. Thus a further
+support contains none of (2) and makes at most two contacts, leaving
+at least one choice. Restoring those blocks gives $m+1$ rows.
+
+\heading{Conclusion of Theorem 1}
+In the first outcome of Lemma~2 replace the owners by the selected
+options and insert $T$. Privacy and the verification for $W_{ij}$
+protect the rest of $N$. Restore one row per block, possible
+simultaneously by the support intersections. Both outcomes would
+contradict $m=\nu$. Hence the payments in Sections~2--3 cover
+$\F$ at cost at most $3m+w-\sigma$.\qedmark
+
+\newsec{8}{A family with many weak rows before removal}
+
+Let $A$ have three points and $S=A\cup\{e,f\}$. Take $q\ge3$
+layers with all symbols $z_t,x_{ti}$ distinct and outside $S$,
+for $1\le t\le q$ and $i\in A$. Include all five rows of $S$,
+the rows $T_t=A+z_t$, and, for $K_{ti}=A-i+x_{ti}$, the rows
+\[
+     U_{ti}=K_{ti}+z_t,\qquad K_{ti}+e,\qquad K_{ti}+f .
+\]
+These rows are closed under formation of tetrahedra. A new row
+containing $x_{ti}$ could otherwise use only points of
+$(A-i)\cup\{z_t,e,f\}$ together with it. Its triples at $x_{ti}$
+allow at most one point of $\{z_t,e,f\}$, giving a listed row.
+A row without any $x_{ti}$ and using $z_t$ can only be $T_t$.
+
+Take the block on $S$ and $N=\{U_{ti}\}$. This is a packing
+meeting $S$ in at most two points per row. After removing the
+block, the other two rows on each $K_{ti}$ are private at $U_{ti}$.
+Indeed, $\nu(\G)=3q+1>|N|$. Take $T_1$, the three choices
+$K_{1i}+e$, and all $U_{ti}$ with $t>1$. The upper bound follows
+from at most one choice per $K_{ti}$ and at most one $T_t$.
+
+\heading{The original maximum}
+To reach $3q+2$ one needs $T_t$, a row of $S$ and one choice per
+$K_{si}$. The row in $S$ must avoid $T_t$, hence it is
+$(A-i)\cup\{e,f\}$ for some $i$. No choice on $K_{ti}$ can then
+be made. Consequently $\nu=3q+1$.
+
+\heading{Weak rows in every original maximum}
+If the block choice is $(A-i)\cup\{e,f\}$, it precludes every
+$K_{si}+e$ and $K_{si}+f$. At least $q-1$ of the $U_{si}$ must
+be used, as at most one class $K_{si}$ can be missed. Each of these
+$U_{si}$ has at most $T_s$ private to it.
+
+If the choice is $A+e$, it precludes all $T_t$ and all $K_{ti}+e$.
+At most three $K_{ti}+f$ are used, one per $i$. Each of the at
+least $3q-3$ selected $U_{ti}$ has at most one private row. The
+argument is symmetric for $A+f$.
+
+With no choice on $S$, the maximum contains $T_t$ for some $t$
+and a row on every $K_{si}$. At most six choices involve $e$ or
+$f$. For each $i$ one is forced in layer $t$, precluding the
+same tip in the other layers. All selected $U_{si}$ have at most
+one private row since $T_s$ touches $T_t$. There are at least
+$3q-6\ge q-1$ such rows. Thus every original maximum has at least
+$q-1$ weak rows. The multiplicity of $A$ is $q+2$.
+
+\newsec{9}{Checks and scope}
+
+\heading{A control for closure}
+In digit notation take $T=0123$, $S=01458$, and the following
+owners and private lists after removing the block.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+1234 &1345&1245\\
+0235 &0358&0258\\
+0136 &0368&0168\\
+0127 &0278&0178\\
+\bottomrule
+\end{array}
+\]
+Include just these twelve rows, $T$, and the block on $S$. The
+packing number is five, both before and after removing the block.
+Hence a choice from each list together with $T$ cannot extend to
+the block. Closure adds $0125,0135,1235,2345$, and the rows
+\[
+             0123,\quad2345,\quad0358,\quad0168,\quad
+             0278,\quad0145
+\]
+form a packing of six. This tests the exchange step alone.
+
+\heading{Reproduction}
+The article and its verification files are available at
+\begin{center}
+\repo\quad / \quad\supp
+\end{center}
+Run \texttt{bash verify.sh} there with Python 3.11 or later.
+The script checks the table, every completed branch, the six-row
+packing, and the 74 unions. Omitting both closure rules gives 16
+completed branches, and omitting the book rule gives 137. The
+example program independently checks the preceding control and
+small instances of Section~8.
+
+\heading{Lean 4}
+The separate file \texttt{lean/Selection.lean} proves the finite
+selection statement with symbolic labels. Theorems
+\texttt{select2}, \texttt{select3}, \texttt{select4} test the intersections
+of chosen rows and the five possible omitted points per relevant
+support. A support of the two-point form is unique for each pair,
+and the three-point form is unique when possible. At most eight
+fresh list points and six additional support points are needed.
+Five-bit labels suffice, reserving $0,\ldots,3$ for the owner tips.
+The proofs use \texttt{bv\_decide} with native certificate checking.
+The exceptional packing and its 74 unions are checked by kernel
+reduction in \texttt{lean/Exceptional.lean}. The reduction from
+tetrahedra to lists and the cost argument are written proofs.
+
+\heading{Authorship}
+Javi Lopez directed the investigation and used OpenAI Codex (GPT-6)
+extensively for the mathematical arguments, literature review,
+implementation, tests, and preparation and revision of the text.
+
+\newpage
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{10pt}
+\bibitem{epd} Erd\H{o}s Problem a Day.
+\href{https://erdosproblemaday.com/problem/719}{Problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H{o}s--Sauer problem},
+12 December 2026.
+\bibitem{erdos} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{products} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf}{Products of maximum packings of four-sets}.
+\bibitem{tight} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine},
+19 December 2026, Sections 2--3.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/blob/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa/paper.pdf}{Two private replacements in every rank},
+18 December 2026, Sections 5--8.
+\end{thebibliography}
+\endgroup
+
+\bigskip
+\heading{License}
+Text and data are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The accompanying original code is available under the MIT license.
+\end{document}

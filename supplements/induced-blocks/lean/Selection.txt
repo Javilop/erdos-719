@@ -1,0 +1,3 @@
+'InducedBlocks.select2' depends on axioms: [propext, Classical.choice, Quot.sound, select2._native.bv_decide.ax_1_13]
+'InducedBlocks.select3' depends on axioms: [propext, Classical.choice, Quot.sound, select3._native.bv_decide.ax_1_27]
+'InducedBlocks.select4' depends on axioms: [propext, Classical.choice, Quot.sound, select4._native.bv_decide.ax_1_28]

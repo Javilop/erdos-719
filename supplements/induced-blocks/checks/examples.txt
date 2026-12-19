@@ -1,0 +1,7 @@
+layers 1 maximum 4 number 63 minimum weak 1
+layers 2 maximum 7 number 425 minimum weak 2
+layers 3 closure and residual packing checked
+layers 7 closure and residual packing checked
+nonclosed example verified, packing numbers 5, 5, 6
+companion cover verified reciprocal
+companion cover verified long
