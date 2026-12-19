@@ -1,0 +1,12 @@
+'MultiplicityBalance.alternatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ alternatives._native.bv_decide.ax_1_5]
+'MultiplicityBalance.lowFace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ lowFace._native.bv_decide.ax_1_5]
+'MultiplicityBalance.highFace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ highFace._native.bv_decide.ax_1_5]

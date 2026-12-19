@@ -1,0 +1,7 @@
+regular family, active faces, packing and cover: 192 192 48 48
+suppression purchases, additional disappearances: 48 144
+chain r,t and rows, faces, maximum, q: 2 2 42 125 26 276
+chain r,t and rows, faces, maximum, q: 3 7 198 592 129 1374
+three and four owners checked
+complete five-point support rejects removal of the support term
+four-row book and long-book correction checked

@@ -1,0 +1,5 @@
+positions, systems, failures to choose: 1 7 0
+positions, systems, failures to choose: 2 58 3
+positions, systems, failures to choose: 3 886 75
+positions, systems, failures to choose: 4 36013 3557
+coefficient six rejected, two directed vetoes, zero excess with no empty list

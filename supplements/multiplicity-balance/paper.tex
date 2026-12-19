@@ -1,0 +1,782 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A multiplicity balance for covers of four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.3pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/multiplicity-balance}{\texttt{supplements/multiplicity-balance}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Multiplicity and covers}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\qedmark}{\hfill$\square$}
+\newcommand{\M}{\mathcal M}
+\newcommand{\suppF}{\partial\F}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+A multiplicity balance\\for covers of four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+
+\heading{Abstract}
+Suppose every five points support at most three members of a
+four-uniform family. If active triples have degree at most four
+and average degree at least $3376/851$, the family has a triple cover
+of size at most three times its packing number. For degree four
+throughout, we obtain the factor $3-105/9389$. We combine a
+private replacement count with the linear hypergraph theorem of
+Henning and Yeo. A second argument buys triples of degree four
+so as to eliminate additional active triples.
+
+\sect{1}{The degree condition}
+For a finite family $\F$ of distinct four-sets, call its members
+\emph{rows} and their triples \emph{faces}. A face is active if it
+occurs in some row. Write $d(f)$ for its number of occurrences,
+$N=|\F|$, and $p=|\suppF|$ for the number of active faces.
+A packing has no repeated face. A cover consists of faces such
+that every row contains at least one of them. Let $m=\nu(\F)$
+be the maximum packing size and $\tau=\tau(\F)$ the minimum
+cover size.
+
+\heading{Theorem 1}
+Suppose every five points support at most three rows, and all
+face degrees are at most four. Then
+\[
+ 851N\ge844p\quad\Longrightarrow\quad \tau\le 3m.
+\]
+If all active faces have degree four, then
+\[
+                 \tau\le\left(3-\frac{105}{9389}\right)m .
+\]
+For $p>0$ the first numerical condition says $4N/p\ge3376/851$.
+The empty family satisfies both conclusions. The next theorem
+allows arbitrary degrees and imposes no restriction on five points.
+
+\newsec{2}{A bound for a fixed maximum packing}
+
+Fix any maximum packing $\M$ and write $C$ for its $4m$ faces.
+Two rows \emph{touch} if they share a face, and otherwise
+\emph{avoid} one another. The owners of a row outside $\M$ are
+the packed rows it touches. Write $x_j$ for the number of
+outside rows with exactly $j$ owners. Every
+outside row has between one and four owners.
+
+A row with one owner $U$ is \emph{private} to $U$. Let $a_U$
+count these private rows. Mark the face each shares with $U$.
+Whenever $U$ has at least two distinct marks, all its private
+rows are on one five-set $S$ containing $U$, as shown in
+Section~3. Call the family of all four-subsets of $S$ its top.
+
+\heading{Two parameters}
+Put $q=\sum_{f\in C}(4-d(f))$, which can be negative.
+Define $b=\sum_{U\in\M}b_U$ by the following rule.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Case at $U$ & $b_U$\\
+\midrule
+Two marks, with another row of $\F$ on the top\\[-2pt]
+\quad besides $U$ and its private rows & 1\\
+Three marks & 1\\
+Four marks & 3\\
+All other cases & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Theorem 2}
+For every such family and maximum packing,
+\[
+              6\tau \le 18m + p-N-q+b-x_4 .               \tag{1}
+\]
+In particular $p-N+b\le q+x_4+5$ suffices for $\tau\le3m$,
+by integrality. With at most three rows per five points, $b=0$.
+Under the additional degree bound four, $q$ is the part of
+the total degree deficit $4(p-N)$ contributed by the packed
+faces. Thus capturing at least one quarter of that deficit in
+$C$ already suffices.
+
+\newsec{3}{The packed rows and their prices}
+
+Two private rows of $U$ must touch, since otherwise replacing
+$U$ by both enlarges the packing. Writing $+,-$ for adjoining
+and removing points, consider two different private rows
+$U-i+y,U-j+z$. They touch precisely if $i=j$ or $y=z$.
+If there are at least two marks, comparing with a pair of different
+deletions shows that the added point is the same at every private
+row. Thus there is exactly one private row per mark whenever
+there are at least two marks.
+
+A row with just one mark has form $U=H+d$ with private rows
+$H+e$ indexed by their different tips $e$. Call it a book
+with base $H$. Put
+\[
+ L=\sum_{U\ \mathrm{a\ book}}\max(0,a_U-3).
+\]
+We prove the first of two bounds,
+\[
+             \tau\le4m-x_1+L+b+x_3+x_4 .                  \tag{2}
+\]
+Buy a face of every row with at least three owners and set these
+rows aside. In the remaining family $\F_0$, the packing $\M$ is
+still maximum and the private lists and marks are unchanged.
+
+\heading{Options}
+An option at an owner of a row $T$ is a private row of that
+owner avoiding $T$. At a two-owner row, if one owner has at
+least two options and the other has one or more, then we can
+choose one on each side so that they avoid each other,
+by Appendix~A.1. These options and $T$ would replace
+two packed rows by three.
+
+\heading{First payments}
+A packed row without a private row buys all four faces. A packed
+row with one private row buys its mark and reserves two payments
+on average for Section~5. A book with at least three tips buys
+the base alone. Any contact escaping the base introduces a new
+point and can touch only the private row with that tip. At least
+two options remain.
+
+\newsec{4}{Books with two tips}
+
+Take a book $U=H+d$ with tips $e,f$. Buy $H$. An unpaid
+contact has form $T=U-i+x$ with $i\in H$ and $x\notin U$.
+Unless $x$ is one of the two tips, both options are available.
+By symmetry take $x=e$. The sole option is $H+f$.
+
+Call $i$ unsafe if some such $T$ in $\F_0$, in either order of
+the tips, has a second owner $V$ with an option $Q$ touching
+$H+f$. We will buy enough faces to meet all these contacts.
+
+\heading{Form of an obstruction}
+Write $H=\{i,j,g\}$. To touch $T$ while avoiding $U,H+e$,
+the row $V$ must contain $d,e$ and one point of $H-i$,
+say $g$, and its fourth point is outside $U+e$. It must meet
+$H+f$ in at least two points since $Q$ changes only one point.
+Consequently
+\[
+                      V=\{d,e,f,g\},\qquad Q=V-d+i .
+\]
+Indeed $Q$ must retain $f,g$ and add $i$ or $j$. Deleting $e$
+would give contact with $U$, and adding $j$ after deleting $d$
+would give contact with $T$.
+
+The companion $V$ is unique since every candidate contains
+$d,e,f$. If there is at most one unsafe $i$, buying $U-i$
+when needed gives cost at most two.
+
+\heading{Two unsafe deletions}
+If both $i,j$ are unsafe, the companion has private rows
+$V-d+i,V-d+j$. It is a book on $\{e,f,g\}$. Any third tip
+would give $V$ at least two options at either obstruction,
+impossible by Section~3. Thus the companion has exactly two tips
+and its only possible companion in return is $U$.
+These pairs are disjoint by uniqueness.
+
+Buy both bases and $dgi,dgj$, using strings for sets. These
+four purchases cover the pair and all private rows. They also
+meet every unsafe contact for either book, since each has form
+$\{d,g,u,v\}$ with $u\in\{i,j\}$ and $v\in\{e,f\}$.
+
+\newsec{5}{Tops and the assignment at single rows}
+
+With two marks buy both, and if needed buy the common face of
+the two other four-sets on the top. With three marks there is
+no fifth row on the top. Every face of this fifth row lies in
+$U$ or one of its private rows, so no other owner could touch
+it. Its presence would give a fourth mark. Pair the four present
+rows and buy the face of each pair. With four marks, cover the
+five rows in two pairs and a singleton.
+
+An escaping contact at a top is outside it. Such a contact
+touches a private row exactly when both delete the same point
+of $U$. Thus at least two options remain in all three cases.
+
+\heading{The single rows}
+A packed row $U=H+d$ with just one private row $P=H+e$ is
+single. Its internal members are the rows $U-i+e$ for $i\in H$
+that belong to $\F_0$. There are at most two. If all three were
+present, each would have one additional owner. Such an owner
+has $d,e$, one point of $H$ and a point outside $H+d+e$,
+so would touch exactly two of the three. Three incidences
+cannot be obtained in pairs.
+
+Set the internal members aside for the final purchases. Every
+other unpaid row $T$ has two owners. Each owner has an option.
+At a single row this follows by avoidance of its mark and the
+internal members. At other owners either there are two options,
+impossible by Section~3, or a two-tip book has a sole option
+avoiding all options at the other owner by Section~4. This too
+would enlarge the packing. Hence $T$ has two single owners and
+avoids their private rows.
+
+Apply the assignment in the appendix to these
+two-owner rows and the internal members. Its hypotheses are
+exactly the properties just checked, with $\M$ maximum in
+$\F_0$. It buys at most two further faces per single row on
+average. The cost at $U$ is now at most $4-a_U+b_U$ plus its
+term of $L$, averaged over single rows and paired books. Since
+$\sum a_U=x_1$, this proves (2).
+
+\newsec{6}{The independent linear hypergraph bound}
+
+We use the theorem of Henning and Yeo~\cite[Theorem~7]{hy}.
+A linear four-uniform hypergraph with $v$ vertices and $e$ edges
+has a transversal of size at most $(v+e)/5$. See also~\cite{book}.
+Take active faces as vertices and the four faces of each row as
+an edge. Two distinct edges share at most one vertex, so the
+theorem applies to this family and every subfamily.
+
+\heading{Before using the theorem}
+Buy the base of every book with at least four tips. Each base
+accounts for its own packed row and at least four private rows.
+These groups are disjoint. If $k$ bases are bought, at most
+$p-k$ active faces and $N-4k-L$ rows remain. Consequently
+\[
+ 5\tau\le 5k+(p-k)+(N-4k-L)=p+N-L.                       \tag{3}
+\]
+This cover and the one in (2) both bound the same minimum $\tau$.
+
+\heading{Proof of Theorem 2}
+Counting rows and then incidences with $C$ gives
+\[
+ \begin{aligned}
+ N&=m+x_1+x_2+x_3+x_4,\\
+ 16m-q&=4m+x_1+2x_2+3x_3+4x_4 .
+ \end{aligned}
+\]
+In particular
+\[
+                    x_1-x_3-2x_4=2N-14m+q .
+\]
+Thus (2) takes the form
+\[
+            \tau\le18m-2N-q+L+b-x_4 .                    \tag{4}
+\]
+Adding (3) and (4) proves (1).\qedmark
+
+\heading{A further saving}
+Assume now the two structural hypotheses of Theorem~1.
+Then $b=L=0$. We will improve (3) by buying active faces of
+degree four while ensuring additional faces cease to be active.
+
+\newsec{7}{Eliminating a face without buying it}
+
+At any stage delete each row covered by a purchase and recompute
+all degrees. A purchase of current degree four deletes exactly
+four rows. For an active face $g$, list its incident rows as
+$g+x_i$. At position $i$ there are three alternatives to $g$,
+namely
+\[
+                   (g-a)+x_i,\qquad a\in g .
+\]
+An alternative is available when it has current degree four.
+Regard $a$ as its color.
+
+\heading{Lemma 3}
+If at most two alternatives are unavailable in total, the
+incident rows can be covered by at most four successive purchases
+of current degree four without buying $g$.
+
+\heading{Proof}
+Alternatives at distinct positions are distinct faces. If
+their colors differ they meet in only one point and cannot be
+together in a row. Equal colors $a$ at positions $i,j$ are
+forbidden together only when $(g-a)+x_i+x_j$ is present.
+At most one color is forbidden on this pair. Indeed each
+such row is on $g+x_i+x_j$ along with $g+x_i,g+x_j$.
+
+Pad to four positions with full lists and no new restrictions.
+If a list is a singleton, take its color there. On the other
+three full lists use just the other two colors. Repeat an
+allowed one on two positions and use the other on the third.
+
+Otherwise put two full lists last. If the first two positions
+can repeat a color, do so and use the other two colors
+separately on the full lists. If they cannot, their common part
+is a single forbidden color. The two lists have size two and
+together contain all three colors. They can take any two distinct
+colors between them. Reserve one color allowed to repeat on the
+last pair and use the other two on the first pair.
+
+Discard the padding. No two chosen faces occur together in a
+row. Buying one leaves the other degrees unchanged. The choices cover every
+row containing $g$.\qedmark
+
+\newsec{8}{The lists remaining at the end}
+
+Use the operation of Section~7 whenever a legal choice exists,
+even if more than two alternatives are missing. Let $h$ count
+the purchased faces and $s$ all other faces that ceased to be
+active. Every step eliminates its center without buying it,
+using at most four purchases. Thus
+\[
+           h\le4s,\qquad p'=p-h-s,\qquad N'=N-4h
+\]
+where $p',N'$ count active faces and rows at termination.
+
+Call final active faces of degree four high and the others low.
+Use $H,D$ for their respective counts. Let $n_j$ count remaining
+rows with $j$ low faces. An effective veto between two positions
+is a prohibited color that belongs to both lists.
+
+\heading{Low faces}
+At most $4n_4$ low faces occur in rows with four low faces. For
+each other low face $g$, the lists for its at most three positions
+are nonempty. If they all have size at least two, a legal choice
+exists. Indeed for three lists one can choose distinct colors
+unless their union has size two, when one can repeat an allowed
+color on two positions and use the other on the third.
+
+Count effective vetoes directed from singleton lists to other
+positions, counting a veto between two singletons twice.
+Each $g$ under consideration needs at least two such vetoes.
+If there is just one singleton, fixing its color must remove
+an option at each of two other positions. Otherwise they can
+choose in order of increasing remaining list size. Two singletons
+either clash or must together exhaust a third list of size at
+least two. With three singletons some two must clash.
+
+In a row $R$ with unique high face $f$, a veto from $R$ at a
+low face $g$ to a position $g+x$ requires the row $f+x$.
+For fixed $x$ at most one $g$ can contribute, since otherwise
+$R+x$ supports four rows. The face $f$ has only three other
+occurrences. Summing gives
+\[
+                          2D\le3n_3+8n_4.                 \tag{5}
+\]
+
+\newsec{9}{A parity constraint at high faces}
+For a high face $g$, write $a,b_1,c$ for the numbers of positions
+with lists of sizes two, one and zero. Put
+\[
+                     E=a+3b_1+4c-4 .
+\]
+Then $E\ge0$. Otherwise Lemma~3 applies except possibly with
+three two-element lists and a full list. If two lists coincide,
+repeat an allowed color on those and use distinct colors on
+the rest. Otherwise the three lists are the three pairs of
+colors. They have two choices of distinct representatives that
+disagree everywhere. At most one of these choices can block
+all three colors at the last position.
+
+Let $k$ count the two-element lists having fewer than three
+effective vetoes with the other positions.
+
+\heading{Zero excess}
+If $E=0$, then $k=0$. There is nothing to show if $a=0$.
+With four two-element lists, suppose two are not joined by
+an effective veto. There are at least three legal joint choices
+on the other two lists. Each pending list can be exhausted by
+at most one of those choices, since both vetoes into that list
+must be triggered. We can complete the choice, a contradiction.
+
+The remaining case is $a=b_1=1$. Fix the singleton. It must
+veto the two-element list, or we are left with three lists of
+size at least two. If the two-element list has no effective
+veto with a full list, color the other full list next. There
+are at least two possibilities, at most one of which exhausts
+the two-element list. Choose on that list and then on the
+last full list, where at most two colors are blocked.
+
+\heading{Positive excess}
+In all cases
+\[
+                          7E\ge4k+b_1-a .                 \tag{6}
+\]
+For $E=0$ use $b_1\le a$ and $k=0$. For $E=1$ the triples
+$(a,b_1,c)$ are $(1,0,1)$ and $(2,1,0)$, so $4k+b_1-a\le
+3a+b_1\le7$. For $E\ge2$ the same upper bound $3a+b_1$
+is at most twelve.
+
+\newsec{10}{The terminal count and the degree condition}
+
+In a row $R$ with one low face, consider two high faces $f,g$.
+The number of effective vetoes at $g$ from $R$ using $f$
+counts the points $x$ outside $R$ such that $g+x,f+x$ are
+present and $(f\cap g)+x$ is high. This is symmetric in
+$f,g$. The sum of the veto counts at all three high faces
+from $R$ is therefore even. It cannot be nine, so $R$ contributes
+to at least one $k$.
+
+Summing (6) over the high faces and using $\sum k\ge n_1$
+gives
+\[
+          7(3n_1+6n_2+4n_3-4H)\ge n_1+2n_2.
+\]
+There are at most $3D$ low incidences. Thus by (5)
+\[
+ \begin{aligned}
+           28H&\le20(n_1+2n_2)+28n_3\\
+              &\le60D-32n_3-80n_4\le40D .
+ \end{aligned}
+\]
+The total degree deficit is $4(p'-N')\ge D$, so that
+\[
+        7p'=7(H+D)\le17D\le68(p'-N').
+\]
+Substitution and $h\le4s$ yield
+\[
+     7p\le68(p-N)+211h-61s\le68(p-N)+783s .             \tag{7}
+\]
+The theorem of Henning and Yeo on the remaining rows gives
+\[
+             5\tau\le5h+p'+N'=p+N-s .                  \tag{8}
+\]
+
+\heading{Proof of Theorem 1}
+If $851N\ge844p$, then $7p\ge851(p-N)$, so (7) gives
+$s\ge p-N$. Add (4) and (8) with $q\ge0$ and $b=L=0$.
+
+For degree four throughout, $p=N$ and $q=0$. From (4), (7)
+and (8) we have
+\[
+         \tau\le18m-2N,\qquad
+         3915\tau\le1559N .
+\]
+Multiplying by $1559$ and $2$, respectively, and adding gives
+$9389\tau\le28062m$.\qedmark
+
+
+\newsec{11}{Examples and comparison}
+
+The multiplicity-three theorem of Davis and contributors~\cite{dc}
+and the mixed theorem~\cite{mixed} give other sufficient conditions.
+The mixed test allows degree four on packed faces at rows with
+at most one mark. At rows with at least two marks, every packed
+face must have degree at most three.
+
+\heading{A connected family}
+Start with the three rows $01ij$ for pairs $ij$ of $234$.
+For each $i\in234$ add $t\ge2$ groups of three rows
+\[
+                      01ix,\qquad 0ixy,\qquad 1ixz,
+\]
+with fresh points $x,y,z$ for each group. The last two rows
+have no neighbors except the first. They both belong to every
+maximum packing, which therefore also takes exactly one of
+the original three rows. Its two marks have degree $t+2$.
+Thus every maximum packing fails the mixed test.
+
+One can chain $r$ such examples. Keep $0,1$ fixed and use
+disjoint triples in place of $234$. Identify the last $x$ of
+each example with the first $x$ of the next. The new contacts
+are only between the corresponding first rows of the groups.
+The packing argument is unchanged. The graph of contacts between distinct rows is
+connected, and
+\[
+ \begin{aligned}
+ N &= 3r+9rt, & p&=9r+27rt-(r-1),\\
+ m &= r+6rt, & q&=r(10-2t)+66rt .
+ \end{aligned}
+\]
+No five points support four rows. Indeed each row of degree one
+in the contact graph is excluded from such a collection. All
+other rows contain $01$, and a five-set contains at most three
+four-sets with this pair. Theorem~2 applies since $p-N\le q$.
+
+\heading{A book}
+The four rows through one fixed face with four different tips
+have $N=4$, $p=13$, $m=1$ and $q=9$. Here $p-N=q$.
+The bound $(p+N)/5$ alone exceeds three, while the base covers
+the family.
+
+\newsec{12}{Tetrahedra and verification}
+
+\heading{An example of degree four}
+Take two disjoint classes $A,B$ of size four and three further
+disjoint classes of size two. Use one point from each of $A,B$
+and one point from each of two of the smaller classes.
+Every active face has degree four. The $192$ rows form all
+tetrahedra of their triple shadow. Indeed no face repeats a
+class or uses only small classes. No five-set supports more
+than three rows. With one point from each large class there
+are at most three choices of the other pair, and with an extra
+point in the large classes there are at most two rows.
+
+\heading{Erd\H{o}s--Sauer}
+Let $G$ be a triple system on $n$ points, $\F$ its entire family
+of tetrahedra, and $T_3(n)$ the largest size of a tetrahedron-free
+triple system. If $G$ has no complete five-point support, then
+any five points support at most three rows. Indeed four of the
+five tetrahedra contain all ten triples. When Theorem~1 or
+the test of Theorem~2 gives $\tau\le3m$, deletion of a cover
+leaves a tetrahedron-free family. Hence
+\[
+                         |G|-3m\le T_3(n).
+\]
+Using the $m$ tetrahedra of a packing and the remaining triples
+individually gives the corresponding decomposition for
+Erd\H{o}s Problem~719~\cite{erdos}.
+
+\heading{Checks}
+The repository includes the verification files.
+\begin{center}\small
+\repo\\
+\supp .
+\end{center}
+The checks cover all $32\,768$
+families on six labelled points with all their maximum packings,
+the double book calculation, all $323\,584$ normalized list
+systems of Lemma~3, the terminal list bounds and the examples. The verification command is
+\texttt{bash verify.sh}. Lean~4.34.1 checks the lists in Sections~7--9
+by \texttt{bv\_decide} with native certificate checking and
+the integer bounds by \texttt{omega}. The passage from
+rows to the lists, the cover arguments and the use of earlier
+theorems are written proofs.
+
+\begingroup
+\linespread{1.08}\selectfont
+\setlength{\parskip}{4pt}
+\newsec{A.1}{Options and a graph of single owners}
+We give the two-owner argument from~\cite[Lemma~3 and Sections~6--13]{single}
+in the form used here. All rows in the appendix belong to $\F_0$.
+
+\heading{Two owners}
+Write the owners of $T$ as $U_i=T-a_i+x_i$ for $i=1,2$.
+The $a_i$ are distinct, as are the $x_i$, by packing. An option
+has the form
+\[
+  (T\ol\{a_i,c_i\})\cup\{x_i,y_i\},\quad
+  c_i\in T-a_i,\quad y_i\notin T+x_i.
+\]
+If $y_i=x_j$, then $c_i\ne a_j$ by privacy. For contact
+between two options there are exactly two possibilities.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item[A.] The exterior pairs coincide. Then $y_i=x_j$ in both
+directions, so the two interior pairs meet only if $c_1=c_2$.
+\item[B.] The exterior pairs meet in one point. The interior
+pairs must coincide, hence $c_i=a_j$ in both directions.
+Privacy now gives $y_1=y_2$.
+\end{itemize}
+Both patterns give contact. A fixed option permits at most one
+contacting option at the other owner, since its deletion $c_i$
+decides which pattern could occur. In particular two options at
+one end and one at the other give an increase of the packing.
+
+\heading{The assignment to prove}
+For every single owner write $U_i=H_i+d_i$ and $P_i=H_i+e_i$
+for its private row. Consider any collection in which each row $T$
+has precisely two owners $U_i,U_j$, both single, and $T$ avoids
+both $P_i,P_j$. We will cover this collection and all internal
+rows using at most two faces per single owner on average.
+Only two features of the reduced family will be used. The packing
+remains maximum, and each single owner has at most two internal
+rows, as proved in Section~5.
+
+The options $P_i,P_j$ must touch, or they and $T$ replace two
+packed rows. Thus $T$ gives an edge $ij$ of type A or B. Using strings
+for sets, the two patterns just proved take the forms
+\[
+\begin{array}{c|cc|cc|c}
+ &U_i&P_i&U_j&P_j&T\\\hline
+ \mathrm A&dfgu&efgu&degv&efgv&dguv\\
+ \mathrm B&Rbd&Rbe&Rzw&Rze&Rdw
+\end{array}
+\]
+Letters in each line denote distinct points, outside the pair
+$R$ in type B. In A, $u,v$ are determined by the two
+private rows. In B, $R=U_i\cap U_j$. The type is determined by
+whether $e_i=e_j$, so each pair gives at most one edge.
+
+\newsec{A.2}{Local comparisons and the B edges}
+Write $T_{ij}$ for the row of edge $ij$. At endpoint $i$ record
+$(b,w,a,y)$ by $T_{ij}=U_i-b+w$ and $P_j=P_i-a+y$.
+Here $a,b\in H_i$ and $w,y$ are outside $U_i\cup P_i$.
+The table gives $(f,v,u,v)$ in A and $(b,w,b,z)$ in B.
+Two edges at $i$ are compatible if their rows touch, equivalently
+if they agree in $b$ or $w$.
+
+\heading{Comparison}
+Incompatible edges agree in $a$ or $y$.
+Indeed a private row of a third owner touching $P_i$ must
+avoid $T_{ij}$. To touch $T_{ij}$ while avoiding $U_i,U_j$
+it needs $d,w$ in B, both absent from $P_i$. In A it needs
+$u,v$, and then $g$ and one of $e,f$ to touch both $P_i$
+and $T_{ij}$, giving contact with an owner.
+For incompatible $ij,i\ell$ the rows $P_j,P_\ell$ must therefore
+touch, or these two and the two edge rows replace three packed
+rows. Comparing at $P_i$ gives the assertion.
+
+\heading{Assigning B edges}
+An endpoint assigned an edge must pay for its row.
+Whenever all remaining B edges at a vertex use one deletion
+$b$, assign them there and remove them. They cost $U_i-b$.
+For the remaining B edges group by $(e_i,H_i\cup H_j)$.
+At $i$ this amounts to grouping by $y$, since $H_i\cup H_j=H_i+y$.
+Split each group into connected components.
+
+Within a group put $S=H_i\cup H_j$. The triples $H_i$ in
+$S$ are distinct by packing, so there are at most four vertices.
+Their $d_i$ are distinct and outside $S+e_i$, since otherwise
+two packed rows touch or $d_i=e_i$. A cycle is impossible.
+Its rows $(H_i\cap H_j)+d_i+d_j$ avoid each other, since
+incident edges share just one $d$ and one point of $S$, and nonincident edges share no $d$.
+A private row on that cycle lies inside $S+e_i$ and avoids
+them all. These rows increase the packing.
+
+At a vertex still incident to B edges there are at least two
+deletions. Edges with the same $b$ have disjoint pairs $\{w,y\}$
+by packing, since the other owner is $(H_i-b)+w+y$. Across different deletions their
+ordered pairs agree in $w$ or $y$ by the comparison. If a
+deletion is used twice, every other deletion must use a crossed
+pair, taking $w$ from one and $y$ from the other. In particular
+no deletion can occur three times. Thus only two $y$ values occur. Otherwise at most three
+occur, with three possible only at a leaf of all three trees.
+
+\newsec{A.3}{Rooting the trees and the A edges}
+Match each vertex belonging to three trees to one of them,
+using distinct trees. Indeed, each subset of $h$ such vertices
+touches at least $h$ trees by counting its $3h$ incidences at
+leaves, at most three per tree. If a largest matching misses one
+vertex, start there and reach all incident trees, from each tree
+reaching its matched vertex. No reached tree is free since that
+would give an augmenting path. The reached vertices then outnumber
+their incident trees, a contradiction. Root the matched trees at
+their matched vertices, the others anywhere. Assign edges away from
+the root. In this step each vertex receives at most two, from different trees
+and hence with different $y$. They are compatible by the
+comparison, since in B one has $a=b$.
+
+Assign any A edge at an endpoint where it is compatible with
+all assignments and all remaining A edges there. Repeat until
+stuck. The assignments at any vertex have a common face if
+nonempty. Indeed pairwise compatibility gives a common $b$
+or a common $w$. The first case costs $U_i-b$. In the second,
+any two rows have a common face. Three with common $w$
+would need an A edge. At $i$ distinct A edges have distinct
+$w$ and distinct unordered pairs $\{a,b\}$, since their other
+owners are $d_i e_i h w$ with $h\in H_i\ol\{a,b\}$.
+For the A edge in the table a B edge with $w=v$ cannot
+delete $f$, as this repeats $T_{ij}$, or $u$, as then its
+other owner contains $fgv$ and touches $P_j$. Only $g$ remains.
+
+\heading{An obstruction at both ends}
+Take a remaining A edge $ij$ as in the table, and write $C=efg$.
+At each end some assigned B edge or remaining A edge is
+incompatible with $ij$, since an earlier A assignment was
+compatible with it. We claim that for every such $i\ell$
+one has $C\subset P_\ell$, and symmetrically at $j$.
+
+The comparison gives $a=u$ or $y=v$ at $i$. Only $a\ne u$,
+$y=v$ needs checking. Then $i\ell$ is B with $a=b=g$,
+so $U_\ell=fuvx$, $P_\ell=efuv$ and $T_{i\ell}=dfux$.
+In particular $U_\ell$ meets $U_j$ only at $v$.
+Choose an incompatible $js$ at $j$. The symmetric exception
+would give $P_s=P_\ell$, impossible. Thus $P_s=C+t$
+with $t$ outside $C+d+u+v$, so $P_s$ avoids $P_\ell$.
+Also $T_{js}$ is $degy$ for some point $y$ in case B, or
+$devt$ in A. Both avoid $dfux$.
+
+Now the three edge rows and $P_\ell,P_s$ replace four owners.
+Indeed both private rows touch both $P_i,P_j$, so avoid
+nonincident edge rows by the comparison proof. This contradiction
+proves the claim.
+
+\newsec{A.4}{Paying for the last components}
+At most two A edges meet any vertex. Three would orient the
+three pairs of $H_i$ by $(b,a)$, any two agreeing in first
+or second coordinate by the comparison and distinct $w$'s.
+An oriented triangle cannot have only sources and sinks.
+
+Two remaining A edges cannot agree in $b$. They would have
+different $a$ and $w$. Each would need an incompatible assigned
+B edge there. By the claim this B edge deletes the $a$ of
+the A edge it blocks, so cannot block the other. It must use
+the other edge's $w$. This gives two incompatible assignments.
+
+Thus adjacent remaining edges are incompatible. By the claim
+each nontrivial component has a common triple $C$ of private
+rows and, by the table, a common $d$. Write
+\[
+         P_i=C+z_i,\qquad U_i=(C-e_i)+d+z_i .
+\]
+The $z_i$ are distinct outside $C+d$. The $e_i\in C$ are
+distinct by packing. A triangle would have three mutually
+avoiding edge rows $(C\ol\{e_i,e_j\})+d+z_i+z_j$
+avoiding any one of the private rows, an increase.
+Only paths on two or three vertices remain.
+
+Buy $L_x=(C-x)+d$ for each $x\in C$. These cover the internal
+rows, which contain $L_x$ if they omit $x$, or are $C+d$.
+They cover all assignments deleting $z_i$ via $L_{e_i}$.
+Every other assignment is compatible with each remaining edge
+there by the claim. Call it an extra. At the middle of a path
+it must combine the deletion $e_j$ of one edge with the new
+point of the other. The two possibilities are incompatible.
+At a leaf $i$ there is an assigned B edge blocking $ij$.
+It deletes $z_i$ and adds a point different from $z_j$.
+An extra must use that point and delete $e_j$. Hence in either
+case there is at most one extra per vertex.
+
+For each extra take $U_i-e_j$, covering $ij$ as well.
+Pay once for each edge still unpaid. A three-vertex path costs
+at most six, since only one edge can cost twice. A two-vertex
+path costs at most four unless both ends have extras.
+Then write $C=efg$ with $e=e_i$, $f=e_j$.
+Take $L_f,L_g,U_j-e$ and the common face of all assignments
+at $i$. Here $L_f$ pays for assignments deleting $z_j$ at $j$,
+and $U_j-e$ pays for $ij$ and the extra at $j$. Only the internal
+row at $j$ omitting $e$ could need $L_e$, and $U_j-e$ covers it. Off the paths pay once for
+assignments and once for at most two internal rows, which
+touch. This proves the assignment.\qedmark
+\endgroup
+
+\newpage
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{dc} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erd\H{o}s--Sauer bound at multiplicity three and up to order $r\log r$},
+12 December 2026.
+\bibitem{erdos} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{hy} M. A. Henning and A. Yeo.
+\href{https://arxiv.org/abs/1802.01825v1}{Transversals in uniform linear
+hypergraphs}. arXiv:1802.01825v1 (2018), Theorem 7.
+\bibitem{book} M. A. Henning and A. Yeo.
+\href{https://doi.org/10.1007/978-3-030-46559-9}{Transversals in Linear Uniform Hypergraphs}.
+Springer, 2020.
+\bibitem{mixed} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-four-incidences/blob/ba9a70e014eb90aaa7f49e9e3a9a66c57e241608/paper.pdf}{Four incidences on lightly marked rows},
+Theorem~1.
+\bibitem{single} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-single-replacements/blob/b705824bd5c0db395b4b46728a6eb608235197f3/paper.pdf}{Single private replacements for four-sets},
+Lemma~3 and Sections~5--13.
+\end{thebibliography}
+\endgroup
+
+\bigskip
+\heading{Authorship}
+Javi Lopez directed the investigation and used OpenAI Codex (GPT-6)
+extensively for the mathematical arguments, literature review,
+implementation, tests, and preparation and revision of the text.
+
+\heading{License}
+Text and data are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The accompanying original code is available under the MIT license.
+\end{document}

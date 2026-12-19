@@ -1,0 +1,4 @@
+six-point families: 32768
+pairs of a family and a maximum packing: 100216
+positive support term: 8970
+three-owner members present: 0
