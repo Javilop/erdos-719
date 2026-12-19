@@ -1,0 +1,15 @@
+Copyright (c) 2026 Javi Lopez
+
+The article, its LaTeX source, the README and the original data distributed
+with this supplement are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution
+Javi Lopez, Inserting missing faces in the Erdős–Sauer decomposition problem, 2026.
+https://github.com/Javilop/erdos-719/tree/main/supplements/hole-exchanges
+
+The original code in checks/, lean/ and verify.sh is available under the MIT
+licence given in LICENSE. Works cited retain their own attribution and terms.

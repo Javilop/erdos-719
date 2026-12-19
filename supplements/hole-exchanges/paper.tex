@@ -1,0 +1,880 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,tikz}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Inserting missing faces in the Erdos--Sauer decomposition problem},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.17}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/hole-exchanges}{\texttt{supplements/hole-exchanges}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Inserting missing faces}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\F}{\mathcal F}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\qedmark}{\hfill$\square$}
+\newcommand{\obs}{\mathbf{1}}
+\newcommand{\gnum}{\nu_{\rm g}}
+\newcommand{\smallitem}{\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Inserting missing faces in the\\Erd\H{o}s--Sauer decomposition problem\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+
+\heading{Abstract}
+We give a local reduction in every rank for the decomposition
+problem of Erd\H{o}s and Sauer. We insert missing faces and pack
+simplices at the same star. A graph matching gives the exact
+number that can be packed for fixed star deletions under a
+condition on surviving simplices. We derive an expansion test
+with a polynomial algorithm for a bounded number of missing
+positions, and a weighted bound for bipartite components.
+In a family of triple systems of limiting density $204/343$,
+every active pair passes the expansion test with all missing
+positions. A sequence of exchanges still proves the decomposition
+bound. Its first prescribed deletion needs unbounded numbers of
+both insertions and packed tetrahedra.
+
+\sect{1}{The problem}
+
+Let $H$ be a simple $r$-uniform hypergraph on a set $V$ of
+$n$ points, $r\ge2$. Call an $r$-set a \emph{face}. Write
+$\F(H)$ for all $(r+1)$-sets whose faces belong to $H$,
+called \emph{simplices}. A packing consists of simplices with
+no repeated face. Put $h=|H|$, let $m$ be the maximum packing
+size and put $D(H)=h-rm$. This is the least number of parts
+in a partition into simplices and single faces. The question
+of Erd\H{o}s and Sauer~\cite{er} is whether
+\[
+  D(H)\le T_r(n),\qquad
+  T_r(n)=\max\{|K|:\ K\subseteq\tbinom{V}{r},\ \F(K)=\varnothing\}.
+\]
+Our sufficient condition gives both an actual packing and
+a comparison hypergraph on the same $V$. Its construction uses
+the freedom to change $H$ while controlling the full family
+$\F(H)$.
+
+The basic move stores $j$ simplices of $H$ and changes $H$
+to a hypergraph with at least $h-rj$ faces. We require that
+every simplex left after the change was present before it and
+shares no face with the stored simplices. Sections 2--3
+give an exact rule for one kind of move. Sections 4--9D
+derive tests and distinguish their strengths. Sections 10--12
+give a sequence of exchanges in rank three.
+
+\newsec{2}{A graph on present and missing positions}
+
+Fix an $(r-1)$-set $A\subseteq V$, called the \emph{core}.
+Use $+$ and $-$ for adjoining or deleting a point. Set
+\[
+ X=V\ol A,\qquad C=\{x\in X:A+x\in H\},\qquad Z=X\ol C.
+\]
+We call $C$ the present positions and $Z$ the holes. The
+\emph{star} consists of the faces containing $A$. Define a
+simple graph $B$ on all of $X$ by the rule
+\[
+ xy\in B\quad\Longleftrightarrow\quad
+          (A-i)+x+y\in H\ \text{ for every }i\in A.
+\]
+In particular $x$ and $y$ need not be present. The old
+simplices through $A$ correspond to the edges of $\Gamma=B[C]$.
+Let $P$ be its nonisolated vertices, called \emph{active}, and
+let $I=C\ol P$.
+
+Choose $Y\subseteq C$, $W\subseteq Z$ and a matching $J$ in
+$\Gamma$. Write $j=|J|$. Store the $j$ simplices $A+x+y$
+for $xy\in J$, called the lifts. Make the following changes.
+\begin{itemize}\smallitem
+ \item Delete $A+y$ for each $y\in Y$ and insert $A+w$
+ for each $w\in W$.
+ \item Delete the $r-1$ opposite faces $(A-i)+x+y$,
+ $i\in A$, for each $xy\in J$.
+\end{itemize}
+Write $H'$ for the result. Call this exchange \emph{admissible}
+if every simplex of $H'$ was in $\F(H)$ and shares no face
+with a stored lift. Put
+\[
+  Z_Y=\{z\in Z:N_B(z)\cap C\subseteq Y\}.
+\]
+In the graph $\Gamma[C\ol Y]$ let $I_0(Y)$ be its isolated
+vertices and let $e_2(Y)$ count its components consisting of
+a single edge. Write $\gnum$ for ordinary matching number.
+
+\heading{Theorem 1}
+For fixed $Y$, the possible insertions are exactly the independent
+subsets $W$ of $B[Z_Y]$. For every such $W$, the largest
+admissible matching has size
+\begin{equation}
+ j(Y)=e_2(Y)+\gnum\bigl(\Gamma[Y\cup I_0(Y)]\bigr).
+ \label{eq:j}
+\end{equation}
+
+\heading{A small instance}
+In rank two take $A=\{a\}$. Here $B$ is simply the graph
+away from $a$. Suppose its five present positions form a
+clique and its three holes are independent. Delete all five
+star edges and insert all three missing ones. Formula~\eqref{eq:j}
+allows us to store two triangles through $a$ by deleting two
+further edges forming a matching in the clique.
+
+\newsec{3}{Proof and the decomposition certificate}
+
+Each opposite face determines its two points outside $A$ and
+the omitted point of $A$. Its deletion removes exactly the
+corresponding edge from $B$. Thus the simplices through $A$
+after the exchange are given by
+\[
+    B[(C\ol Y)\cup W]\ol J .
+\]
+Other simplices can only disappear. Since $J$ has both ends
+in $C$, the absence of new simplices is precisely the condition
+on $W$ in Theorem~1.
+
+The lifts share no face, by the matching property and the
+description of opposite faces. A surviving simplex can meet
+a lift only at a star face, since all its opposite faces were
+deleted. Thus in $\Gamma[C\ol Y]$ no edge outside $J$ may
+be incident with any endpoint of $J$.
+
+For an edge of $J$ with just one endpoint outside $Y$, this point
+must be isolated in $\Gamma[C\ol Y]$. For an edge with both
+ends outside $Y$, the edge itself must be a whole component.
+Conversely all such single-edge components may be used, together
+with any matching on $Y\cup I_0(Y)$. This proves~\eqref{eq:j}.
+\qedmark
+
+\heading{Cost}
+For any admissible exchange put $g=j+|W|-|Y|$. Counting all
+changes and appending the lifts to a maximum packing of $H'$
+gives
+\begin{equation}
+ |H'|=h-rj+g,\qquad m(H')+j\le m,\qquad
+ D(H')\ge D(H)+g.
+ \label{eq:cost}
+\end{equation}
+Call the exchange \emph{progressive} if $g\ge0$ and at least
+one of $g>0$, $j>0$, $Y\cap P\ne\varnothing$ holds. Every
+step increases $D$ or decreases the simplex count, and neither
+quantity changes in the opposite direction. There are at most
+$\binom nr+\binom n{r+1}$ such steps, since $0\le D\le\binom nr$.
+
+All stored lifts form a packing of the original $H$. Indeed
+later simplices were present at every earlier step and avoid
+the lifts already stored. If the last graph $H_*$ has no
+simplex, the stored packing and original single faces cost
+\[
+     h-r\sum j=|H_*|-\sum g\le T_r(n)-\sum g .
+\]
+No maximum packing is needed to certify this conclusion.
+
+\newsec{4}{Expansion into the present positions}
+
+Fix $n,r$. Among hypergraphs maximizing $D(H)$ choose one
+minimizing $h$, then minimizing $|\F(H)|$. If the proposed
+bound fails at this order, such an $H$ is a counterexample.
+It admits no progressive exchange. Indeed a positive gain
+increases $D$. At zero gain a positive $j$ decreases $h$,
+and otherwise deleting an active position decreases the
+simplex count. In particular with $\alpha$ denoting independence
+number, Theorem~1 gives
+\[
+ j(Y)+\alpha(B[Z_Y])\le
+ |Y|-\obs_{\{j(Y)>0\text{ or }Y\cap P\ne\varnothing\}} .
+\]
+
+\heading{Theorem 2}
+If a core admits no progressive exchange, then for every
+independent set $S\subseteq P\cup Z$ in $B$, with
+$Y=N_B(S)\cap C$, one has
+\begin{equation}
+      |Y|\ge |S|+\obs_{\{Y\cap P\ne\varnothing\}} .
+      \label{eq:exp}
+\end{equation}
+Every violation yields a progressive exchange by bipartite
+matching. Here $N_B(S)$ denotes the union of the neighborhoods.
+
+\heading{Proof}
+Take a maximum matching from $S\cap P$ into $Y$. If it
+saturates the left side, use it for $J$ and put $W=S\cap Z$.
+All the present neighbors of $W$ are deleted, and the matched
+vertices of $S$ outside $Y$ are isolated after the deletions.
+The exchange is admissible and $g=|S|-|Y|$. A violation
+therefore gives progress.
+
+Otherwise start from all unmatched left vertices. Follow
+alternating paths, going to the right by unmatched edges and
+to the left by matched edges. Let $L$ be the reached left
+vertices and $Q$ the reached right vertices. Every right
+neighbor of $L$ is in $Q$ and each vertex of $Q$ is matched
+into $L$ by maximality of the matching size. Also $Q$ is
+nonempty because the left vertices are active. Use just those
+$|Q|$ matching edges for $J$, delete the positions in $Q$ and
+insert nothing. All left ends are then isolated. This is
+admissible with $g=0$ and $j>0$.\qedmark
+
+For $S\subseteq P$ this recovers the strict expansion of the
+ordinary link~\cite{exch,tight}. A hole can now belong to
+$S$, and only neighbors in $C$ count.
+
+\newsec{5}{Permutations on every restricted domain}
+
+Add loops to $B$ exactly at $I$, obtaining $B^*$. Given
+$Z'\subseteq Z$, call a permutation $\pi$ of $C\cup Z'$
+\emph{allowed} if $x\pi(x)$ belongs to $B^*$ for every $x$.
+
+\heading{Theorem 3}
+Fix $k\ge0$. Inequality~\eqref{eq:exp} for every independent
+$S\subseteq P\cup Z$ using at most $k$ holes is equivalent
+to the following two conditions.
+\begin{enumerate}\smallitem
+ \item $\Gamma[P]$ has no bipartite component.
+ \item For every $Z'\subseteq Z$ of size at most $k$ there
+ is an allowed permutation. For each specified edge $xy$ of
+ $B$ in this domain with $x,y\notin I$, there is one with
+ $\pi(x)=y$.
+\end{enumerate}
+
+\heading{Proof}
+Assume the inequality. A larger side of a bipartite component,
+either side for a tie, would contradict strict expansion.
+On a prescribed domain take a left and a right copy of the
+positions with adjacencies from $B^*$. Use $N$ for neighborhoods
+within this domain. Given a left subset $R$ put
+$S=R\ol N(R)$. By symmetry $S$ is independent, contains no
+looped vertex and satisfies $N(S)\subseteq N(R)\ol R$.
+Therefore
+\[
+ |N(R)\ol R|\ge |N(S)\cap C|\ge |S|=|R\ol N(R)|.
+\]
+This gives Hall's condition. If $|N(R)|=|R|$, equality holds
+throughout, and~\eqref{eq:exp} gives $N(R)\ol R\subseteq I$.
+
+Prescribing $\pi(x)=y$ removes $x$ on the left and $y$ on the
+right. Failure of Hall's condition would give $R$ with
+$x\notin R$, $y\in N(R)$ and $|N(R)|=|R|$ before removal.
+Since $y\notin I$, we get $y\in R$, hence
+$x\in N(R)\ol R\subseteq I$, a contradiction.
+
+Conversely, test a violating $S$ on $Z'=S\cap Z$. Its full
+neighborhood there is $Y=N_B(S)\cap C$. A deficit contradicts
+Hall. In a tie, $Y$ meets $P$ and all outputs of $Y$ are taken
+by $S$. No $y\in Y\cap P$ can have an old neighbor outside
+$S$, as that arc into $y$ could not be prescribed. Hence
+$Y\cap P$ and $S\cap P$ contain a bipartite component of the
+active graph.\qedmark
+
+\heading{Why the domains matter}
+Let $B$ be the disjoint union of a clique on five present
+positions and an edge on two holes. On the full domain,
+transpose the holes and use any cyclic ordering of the
+clique. Every specified edge in either direction occurs in
+some such permutation. Yet on adding just one hole to the
+clique, no permutation is possible.
+
+\newsec{6}{Testing expansion with at most $k$ holes}
+
+Hall's condition used above follows by the alternating paths
+of Section~4. A matching missing a left vertex, with no
+augmenting path, gives reached sets with $|Q|<|L|$. Also
+the number of missing left vertices is exactly $|L|-|Q|$,
+the largest possible deficiency $|R|-|N(R)|$.
+
+One can test~\eqref{eq:exp} without prescribing arcs. For a
+graph $G$ define
+\[
+ d(G)=\max_{U\text{ independent}}\bigl(|U|-|N_G(U)|\bigr).
+\]
+The empty set is included. This is the number of unmatched
+left vertices in a maximum matching in the two-copy adjacency
+graph. Indeed $U=R\ol N_G(R)$ is independent and
+$N_G(U)\subseteq N_G(R)\ol R$, so restricting to independent
+sets does not lower the maximum deficiency.
+
+Fix an independent set $W\subseteq Z$, set $Y_0=N_B(W)\cap C$
+and $L=P\ol Y_0$. An independent $S$ with hole set $W$
+has the form $W\cup U$ for independent $U\subseteq L$.
+Its largest possible deficit is
+\begin{equation}
+       |W|-|Y_0|+d(\Gamma[L]).
+       \label{eq:def}
+\end{equation}
+Indeed the additional neighbors are exactly $N_{\Gamma[L]}(U)$.
+First test strict expansion on $P$ by forcing each $x\in P$
+into the independent set. The largest deficit with $x$ included
+is $1-|N_\Gamma(x)|+d(\Gamma[P\ol(\{x\}\cup N_\Gamma(x))])$.
+If these tests pass,~\eqref{eq:def} detects a violation when
+it is positive, or zero with $Y_0\cap P\ne\varnothing$.
+If $Y_0$ misses $P$, a nonempty $U$ always costs at least one
+additional neighbor beyond its size.
+
+To recover a maximizing independent set from a maximum
+two-copy matching, take the reached left set $R$ and return
+$R\ol N_G(R)$. When the matching is perfect, use the empty
+set. In the forced test adjoin $x$ to this answer.
+
+Thus for fixed $k$
+we can test all independent $W$ with $|W|\le k$ and apply
+Section~4 whenever a test fails. Repeating over all cores
+terminates with~\eqref{eq:exp} for that range. The running time
+is polynomial in $n$ and $\binom nr$, by Section~3 and
+$\binom n{r-1}\le n\binom nr$ for $n\ge r$. The case $n<r$
+has no simplices.
+
+\newsec{7}{The cost of allowing arbitrary sets of holes}
+
+For any supplied $Y,W$, checking the insertion condition
+and computing~\eqref{eq:j} is polynomial by ordinary graph
+matching~\cite{edm}. The unrestricted searches have a
+different complexity.
+
+\heading{Theorem 4}
+At a specified core, deciding whether~\eqref{eq:exp} fails
+and deciding whether a progressive exchange exists are both
+$\mathrm{NP}$-complete. This holds already in rank three with
+all tetrahedra containing that core.
+
+\heading{Proof}
+Both problems have short witnesses, respectively $S$ and
+$(Y,W,J)$, checked by Sections~2--4. Use the independent set
+problem, equivalently \textsc{Clique} on the complement~\cite{karp}.
+Given a graph $G$ with target $5\le t\le |V(G)|$, take a
+clique $C$ of size $s\ge5$, put $G$ on $Z$ and add all edges
+between $C$ and $Z$. This defines $B$. We realize it with
+$A=\{a,b\}$ using exactly
+\[
+       A+x\quad(x\in C), \qquad
+       a+x+y,\ b+x+y\quad(xy\in B).
+\]
+All triples meet $A$, so every tetrahedron contains both
+$a$ and $b$. The graph on present positions is the clique.
+
+An independent set violating~\eqref{eq:exp} must be in $Z$
+and have size at least $s$. Take $s=t$ for the first problem.
+For the second, no progressive exchange can insert nothing.
+Indeed this would need $j>0$ and $|Y|\le j$. An unpaid
+matched vertex would have $s-2>\lfloor s/2\rfloor\ge j$
+other neighbors to delete. Any nonempty insertion forces
+$Y=C$ and then $j(Y)=\lfloor s/2\rfloor$. Progress is possible
+exactly when $\alpha(G)\ge\lceil s/2\rceil$. Use $s=2t$.
+The restriction $t\ge5$ is harmless since smaller targets
+are decided by enumerating sets of bounded size.\qedmark
+
+These decisions concern the two local tests. In these
+instances the decomposition bound itself is easy. A maximum
+matching of the clique gives $\lfloor s/2\rfloor$ tetrahedra,
+while the $s$ star faces cover all tetrahedra.
+
+\newsec{8}{A bound using bipartite components}
+
+For a graph $T$ let $b_2(T)$ be the largest size of a subset
+of its edges with all degrees at most two. We count each edge
+at most once. Write $|T|$ for the number of vertices.
+
+\heading{Theorem 5}
+Suppose the core admits no progressive exchange. Fix
+$Y\subseteq C$ and an independent $W\subseteq Z_Y$. Then
+\begin{equation}
+ |W|+\sum_T (|T|-b_2(T))+
+ \obs_{\{Y\cap P\ne\varnothing\}}\ \le\ |Y|,
+ \label{eq:bip}
+\end{equation}
+where $T$ runs through the bipartite components of
+$\Gamma[P\ol Y]$, including isolated vertices. Each tree
+contributes at least one, since it has $|T|-1$ edges.
+
+\heading{Proof}
+Take in each $T$ a minimum vertex cover $K_T$, of size
+$q_T=\gnum(T)$ by K\H{o}nig's theorem. For completeness, from
+a maximum bipartite matching the alternating paths of
+Section~4 give a cover of this size consisting of the unreached
+left vertices and the reached right vertices. Every edge is
+covered and each matching edge contributes one vertex.
+
+The sets $U_T=V(T)\ol K_T$ together form an independent set
+of active vertices. A maximum matching in each $T$ saturates
+$K_T$, with one end there on each edge. Starting with these
+matchings, augment from the union of the $U_T$ into its
+neighbors so as to saturate that union. This is possible by
+Theorem~2 and Hall's condition. The vertices in each $K_T$
+remain matched, and their partners must belong to $U_T$.
+The resulting matching $J$ therefore has
+$j=\sum_T(|T|-q_T)$ edges. Its internal part $J_T$ in each
+$T$ has $q_T$ edges. All other edges go to $Y$.
+
+In addition to $Y$ delete a minimum vertex cover of each
+$T\ol J_T$. Its size is at most $b_2(T)-q_T$ since a maximum
+matching of $T\ol J_T$ together with $J_T$ has degrees at
+most two. This covers all edges outside $J$ at its ends.
+The insertions $W$ remain admissible. Hence
+$g\ge |W|+\sum_T(|T|-b_2(T))-|Y|$.
+A violation of~\eqref{eq:bip} gives progress.\qedmark
+
+For a specified $T$ the value $b_2(T)$ can be computed
+by a bipartite flow. Give each source-to-left and each
+right-to-sink arc capacity two, and each left-to-right edge
+capacity one. Augment by integral amounts until the sink
+is unreachable in the residual network. The cut of reachable
+vertices certifies optimality, and the used middle arcs give
+the required edge set.
+
+\newsec{9}{A tree with four branches}
+
+Here is a local example realized by the construction of
+Section~7 with a different graph on $C$. Join an independent
+set $Y$ of five positions to all eight vertices of the tree
+$T$ with edges
+\[
+           cd,\quad ca_i,\quad a_i b_i\qquad (1\le i\le3).
+\]
+Take these thirteen positions as $C$. The two holes form an
+independent set $W$ and each has neighborhood $Y$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1.05cm,
+ dot/.style={draw=ink,fill=white,circle,inner sep=0pt,minimum size=4pt},
+ chosen/.style={draw=sea,line width=1.4pt}]
+\node[dot,label=left:$d$] (d) at (-1,0) {};
+\node[dot,fill=ink,label=above:$c$] (c) at (0,0) {};
+\foreach \i/\j in {1/1,2/0,3/-1}{
+ \node[dot,label=above:$a_{\i}$] (a\i) at (1,\j) {};
+ \node[dot,label=right:$b_{\i}$] (b\i) at (2,\j) {};
+ \draw[ink,thin] (c) -- (a\i);
+ \draw[chosen] (a\i) -- (b\i);
+}
+\draw[chosen] (c) -- (d);
+\end{tikzpicture}\par
+{\small The tree $T$. Thick edges form the matching used below.}
+\end{center}
+
+\heading{No exchange without insertions}
+Any such progressive exchange would have a nonempty matching
+of size $j\le6$ and at most $j$ deletions from the star.
+A matched vertex in $Y$ left undeleted would have seven
+other neighbors to delete. So every matched vertex in $Y$
+is deleted. At least one matched vertex of $T$ must remain.
+It forces deletion of all of $Y$, including its partner if
+that partner belongs to $Y$.
+
+Formula~\eqref{eq:j} gives $j(Y)=0$. With one further
+deletion at $c$, three isolated edges and one isolated
+vertex remain, so the formula gives $3+2=5$. Any other
+single deletion from $T$ leaves at most one isolated vertex
+and no single-edge component. Since $Y$ is independent,
+the formula then gives at most two. Thus six deletions
+cannot be paid for either.
+
+\heading{Strict expansion}
+The proof of Theorem~2 with $S\subseteq P$ uses no insertions,
+so all nonempty independent sets of active vertices expand
+strictly. An independent set using a hole has its other
+present vertices in $T$. The perfect matching of $T$ supplies
+a neighbor there per such vertex, and $Y$ supplies five more.
+
+\heading{A mixed exchange}
+We have $b_2(T)=5$ since at least two of the seven edges
+must be dropped at $c$, and two suffice. Thus
+$|W|+|T|-b_2(T)=2+8-5=|Y|$, which violates~\eqref{eq:bip}.
+Explicitly, insert the two holes, take the matching
+$cd,a_1b_1,a_2b_2,a_3b_3$ and delete the positions
+$Y\cup\{c\}$, together with the prescribed opposite faces.
+The gain is zero and four tetrahedra are stored.
+
+\newsec{9A}{Prescribing part of a matching}
+
+For a graph $G$ let $\tau_{\rm g}(G)$ be its minimum vertex
+cover size. Subtracting a matching from a graph removes just
+its edges.
+
+\heading{Theorem 6}
+Under the hypotheses of Theorem~5, use any collection of
+components $T$ of $\Gamma[P\ol Y]$, now allowing nonbipartite
+ones. In each choose an independent set $D$, put $K=N_T(D)$,
+and require a matching from $K$ into $D$ saturating $K$.
+Choose a matching $M$ on the remaining vertices
+$V(T)\ol(D\cup K)$. The choices may differ between components.
+Then
+\[
+ |W|+\sum_T\left(|D|+|M|-\max_N
+ \tau_{\rm g}\bigl(T\ol(M\cup N)\bigr)\right)
+ +\obs_{\{Y\cap P\ne\varnothing\}}\ \le\ |Y|,
+\]
+where $N$ ranges over matchings from $K$ into $D$ saturating
+$K$. Empty sets and matchings are allowed.
+
+\heading{Proof}
+Take the union of the $D$ as the left side in Section~8.
+Its neighbors lie in the sets $K$ and in $Y$. Begin with
+the given saturations of the sets $K$ and augment until
+the left side is saturated, using strict expansion on $P$.
+Every vertex of every $K$ stays matched. The internal edges
+in a component therefore give one of its possible $N$.
+The prescribed matchings $M$ are disjoint from the whole
+construction and can all be added.
+
+Delete $Y$ and a minimum cover of each $T\ol(M\cup N)$.
+Every other old edge incident with an endpoint of the
+matching is covered, and the same $W$ can be inserted.
+The number of stored simplices is the sum of $|D|+|M|$.
+A violation would give progress.\qedmark
+
+The proof needs only strict expansion on the old active graph
+to construct the exchange. In particular with $W$ empty, the
+inequality is necessary even if only progressive moves without
+insertions are excluded. The same applies to Theorem~5.
+
+\heading{Graph consequence}
+Take any finite simple graph on its active vertices in which
+every nonempty matching needs more than its size in vertices
+to cover the other edges incident to it. Realize it as the graph
+on present positions in Section~7 with no holes. An exchange
+with progress would give a forbidden matching. Thus for every
+nonempty $Y$ the sum of the weights above is strictly less
+than $|Y|$. Counting only tree components with weight one
+by Theorem~5 recovers the lemma of~\cite[Section 28]{tight}.
+
+\newsec{9B}{Two weights from special maximum matchings}
+
+Write $\ell(T)$ and $L(T)$ for the minimum and maximum of
+$\gnum(T\ol J)$ over maximum matchings $J$ of $T$, respectively.
+See Mkrtchyan~\cite{special}, pp.~2--3, for these parameters.
+For bipartite components Theorem~6 permits the weights
+\[
+ |T|-q_T-L(T),\qquad
+ |T|-q_T-\ell(T)\quad\text{if $T$ has a perfect matching}.
+\]
+For the first use $D=U_T$ as in Section~8. Every vertex
+of the minimum cover $K_T$ has a neighbor outside it.
+Thus $K=K_T$, $M$ is empty and every possible $N$ is
+a maximum matching. Apply K\H{o}nig's theorem to $T\ol N$.
+For the second take $D=K=\varnothing$ and prescribe a
+perfect $M$ attaining $\ell(T)$. In both cases the weight
+is at least $|T|-b_2(T)$, since $q_T+L(T)\le b_2(T)$.
+No efficient optimization of these parameters is assumed.
+
+\heading{An unbounded difference}
+Use the tree $T$ in Figure~1 of~\cite{special}, the two paths
+\[
+  0\,1\,2\,3\,4,\qquad 5\,6\,7\,8\,9
+\]
+with the additional edge $27$. Each leaf forces its matching
+edge in a perfect matching. The two remaining centers must
+then be paired. Deleting this perfect matching leaves two
+stars with two edges each, plus isolated vertices. Thus
+$q_T=5$ and $\ell(T)=L(T)=2$. Deleting only $27$ gives
+$b_2(T)=8$, since degree three precludes using all nine edges.
+
+For an integer $t\ge1$, take $t$ disjoint copies of $T$ and
+an independent set $Q$ of $6t$ positions joined to all copies.
+These are the present positions. Take $4t-1$ independent holes,
+each with neighborhood $Q$. Realize this graph at a specified
+core in rank three as in Section~7. For $Y=Q$ and all holes,
+the new weight gives gain at least $(4t-1)+3t-6t=t-1$.
+One can simply store the perfect matchings and delete $Q$
+and both centers in each copy.
+
+\newsec{9C}{The exact cost at the specified core}
+
+We check that the example of Section~9B passes
+\eqref{eq:bip} for \emph{every} choice of $Y,W$ at this core.
+In fact no progressive exchange there can insert fewer than
+$t$ holes, and every such exchange needs at least $2t+1$ lifts.
+
+\heading{Necessary deletions}
+With any insertion one must delete $Q$.
+Without insertions, progress would require $j>0$ and
+$|Y|\le j\le8t$. Every matched vertex of $Q$ must then be
+deleted, since otherwise its $10t-1$ other neighbors require
+deletion. Some matched vertex outside $Q$ must remain.
+It forces deletion of all of $Q$ since even its possible
+partner in $Q$ is deleted.
+
+Write $d=|Y\ol Q|$ when $Y$ contains $Q$. By~\eqref{eq:j},
+\[
+    j\le d+|I_0(Y)|+e_2(Y)\le d+5t .
+\]
+Indeed $Q$ is independent, so each matching edge in the
+second term of~\eqref{eq:j} uses a position outside $Q$.
+The isolates and one end of each isolated edge give an
+independent set in the copies, of total size at most $5t$
+by their perfect matchings. Thus $g\le |W|-t$. This excludes
+progress without insertions. Also $j\ge6t-|W|\ge2t+1$
+for any progressive exchange.
+
+\heading{All tests of Theorem 5}
+For empty $W$ apply the last paragraph of Section~9A.
+Otherwise the residual forest has $10t-d$ vertices.
+The $2t$ paths of Section~9B retain at least $8t-2d$
+edges, giving total weight at most $2t+d$.
+Even with all the holes, $(4t-1)+2t+d+1=|Y|$.
+
+\heading{Attainment}
+In addition to $Q$ delete positions $1,3,7$ in each copy.
+Match its $0,1,2,3,4,7$ to distinct positions in $Q$,
+using each position in $Q$ once overall. Use also $56,89$
+in every copy. The latter are isolated edges after deletion,
+and $0,2,4$ are isolated. This gives $j=8t$ and
+$g=|W|-t$ for any subset of the holes, attaining the bound.
+These conclusions are local to the specified core.
+
+\newsec{9D}{Why the perfect matching hypothesis matters}
+
+In general the weight $|T|-q_T-\ell(T)$ is invalid even
+for a bipartite component $T$. To see this take a path
+$0\,1\,2\,3\,4$, an independent set $Q$ of size two and a
+clique on eight further vertices. Join both members of $Q$
+to both ends of the path and to all clique vertices.
+There are no other edges. All positions are present.
+Use the realization in Section~7.
+
+After deleting $Y=Q$ the path is a component $T$.
+Here $q_T=2$, $\ell(T)=1$ by deleting $01,34$, and $L(T)=2$
+by deleting $01,23$. Thus the proposed weight would be
+$5-2-1=2$, contradicting the strict inequality required
+when $|Y|=2$ and $W=\varnothing$.
+
+\heading{Exclusion of progress}
+An exchange with progress would have $1\le j\le7$ and
+at most $j$ deletions from the star. A matched vertex of
+the clique or of $Q$ must be deleted, as it has at least
+eight neighbors other than its partner. Remove the matching
+edges touching the clique and discard payments in the clique.
+Each removed edge frees at least one payment. Some matching
+edge remains, since otherwise both ends of all matching edges
+were paid. The remaining payments still cover all other
+incident edges on the seven remaining vertices.
+
+Here is the small check on those vertices. For each matching
+of size $s$, minimize the number of paid vertices, requiring
+all matched members of $Q$ to be paid and all other edges
+incident to the matching to have a paid endpoint.
+\begin{center}
+\begin{tabular}{c|ccc}
+$s$ & Matchings & Minimum $s+1$ & Minimum $s+2$\\\hline
+1 & 8 & 8 & 0\\
+2 & 17 & 7 & 10\\
+3 & 8 & 8 & 0
+\end{tabular}
+\end{center}
+For reproduction, take each $s$-subset of the eight edges
+with $2s$ distinct endpoints, then test all $2^7$ subsets
+of the vertices for payment. The table exhausts the nonempty
+matchings. In particular every one costs more than its size.
+This proves the exclusion.
+
+\newsec{10}{A family with all active pairs expanding}
+
+Take seven classes of $\ell\ge3$ points each,
+\[
+                 A,\ B,\ C,\ D,\ U,\ W,\ E .
+\]
+Here the letters denote classes, separately from the notation
+for a fixed core. Call the first six classes internal, the first
+four ordinary, $U,W$ special and $E$ external. On the internal
+classes use the map $\phi$ given by
+\[
+ A\longmapsto C\longmapsto B\longmapsto D\longmapsto A,
+ \qquad U\longmapsto A,\qquad W\longmapsto B .
+\]
+Include in $H$ exactly the following triples.
+\begin{enumerate}\smallitem
+ \item Three points from three distinct internal classes.
+ \item Two points from one internal class $L$ and a third
+ from $\phi(L)$.
+ \item One external point with one special and one ordinary
+ point, or with two points of the same ordinary class.
+ \item Two external points with a special point.
+\end{enumerate}
+The count is
+\[
+ h=20\ell^3+6\ell\tbinom{\ell}{2}
+    +8\ell^3+4\ell\tbinom{\ell}{2}+2\ell\tbinom{\ell}{2}
+    =34\ell^3-6\ell^2 .
+\]
+Hence $h/\binom{7\ell}{3}\to204/343$.
+
+The tetrahedra are precisely the four-sets using four distinct
+internal classes. Inside, three points in a class are forbidden,
+two repeated pairs would need a two-cycle of $\phi$ and one
+repeated class with two other classes would need two images.
+The link of one external point on the internal classes joins
+the independent set of special points to four disjoint ordinary
+cliques. Its triangles use three points of one ordinary class,
+or two of that class with a special point. Neither is an
+internal triple. Two external points in a tetrahedron would
+need two special points, impossible in that link. Three external
+points already form a missing triple.
+
+There are $15\ell^4$ tetrahedra. Each active triple belongs
+to $3\ell$ of them. At each active pair, the graph on active
+positions is complete four-partite with classes of size $\ell$.
+A matching of size $j>0$ would leave a matched point unpaid
+by any $j$ star deletions. Its $3\ell-1>2\ell\ge j$ other
+neighbors preclude this exchange without insertions.
+
+\newsec{11}{All hole sets at the active pairs}
+
+Every missing triple has at least $\ell$ completions, meaning
+points that would form a tetrahedron with it upon insertion.
+For a missing internal triple with a repeated class $L$ use
+$\phi(L)$. For one external point with two ordinary points
+of different classes use any special point. With two special
+points use any ordinary point if their classes differ, and
+the image class if they agree. With two or more external
+points use special points. In particular removing all faces
+of a single tetrahedron never blocks every completion of a
+hole. To block one it must share two points of the hole, so
+can block at most two.
+
+Fix any active pair in classes $L,M$. The other $\ell-1$
+points of $L$, denoted by $L'$, are holes unless
+$\phi(L)=M$, in which case they are inactive. Whenever holes,
+they have all of $\phi(L)$ as present neighbors. The same
+holds with $L,M$ interchanged.
+
+We show that every nonempty independent set of active and
+missing positions has strictly more present neighbors than
+its size. Such a set can use at most one active class, and
+one active point alone supplies $3\ell$ neighbors.
+
+\heading{Two ordinary classes}
+The holes from $E$ see both special classes. The holes in
+$L',M'$ have distinct ordinary target classes when both are
+missing. Thus sets entirely of holes expand strictly. With
+an active special point the set cannot use $E$. With an
+active ordinary point it can use holes from at most one of
+$L',M'$, since any two targets exhaust the two remaining
+ordinary classes. Its size in either case is at most $3\ell-1$.
+
+\heading{Ordinary $L$ and special $M$}
+The external positions are present and inactive. Each hole in
+$L'$ sees both $E$ and $\phi(L)$, and each hole in $M'$ sees
+$\phi(M)$. Thus sets of holes expand strictly even when the
+two ordinary targets agree. With an active point the size
+is at most $3\ell-2$.
+
+\heading{Two special classes}
+The external holes form a clique joined to all four active
+classes. The other holes have distinct ordinary targets.
+This gives strict expansion again.
+
+Thus all tests of Theorem~3 pass at all the initially active
+pairs. An inactive pair in $U$ behaves differently. Its only
+present positions are in $A$, while the other points of $U$
+and all of $W$ form $2\ell-2>\ell$ independent holes.
+
+\newsec{12}{Three stages of exchanges}
+
+For $a\in A,b\in B$, the present positions are exactly
+$C\cup D\cup U\cup W$. Prescribe the deletions $Y=U\cup W$.
+The residual graph on $C,D$ is complete bipartite, with
+no isolates or single-edge components. The formula for
+$j(Y)$ gives $\ell$ from the complete bipartite graph on
+$U,W$. The only holes with all present neighbors in $Y$
+are the $\ell$ independent positions in $E$. Therefore
+for these prescribed deletions progress requires exactly
+$\ell$ insertions and $\ell$ matched edges.
+
+Number each class separately by the residues modulo $\ell$.
+Equations between points below refer to their numbers.
+Use juxtaposition for triples and four-sets.
+
+\heading{First stage}
+For each $a,b$ replace $ab+(U\cup W)$ by $ab+E$ and
+take the matching $u\mapsto w=a+b+u$ from $U$ to $W$.
+Delete the opposite triples $auw,buw$. For each fixed $a$
+every pair $u,w$ is used once over the choices of $b$, and
+likewise for fixed $b$. Thus the designated tetrahedra
+survive until used. Earlier additions cannot create adjacency
+from $E$ to $C,D$ or within $E$ at an unprocessed pair.
+Indeed each addition uses $A,B,E$ and a new adjacency there
+could only involve another point of $A$ or $B$.
+
+\heading{Second stage}
+For every $a,b$ match $c\mapsto d=a+b+c$ from $C$ to $D$.
+Delete $abd,acd,bcd$. Each remaining tetrahedron through
+$a,b$ uses $C,D$, so these deletions suffice. After this
+stage precisely the tetrahedra $cduw$ remain. All four ordinary
+classes cannot occur together. A single special point with
+three ordinary points needs either a deleted triple with $a,b$
+or one through $C,D$. Both special classes exclude $A,B$
+by the first stage.
+
+\heading{Third stage}
+For every $u,w$ use the matching $c\mapsto d=c+u+w$ and
+delete $uwd,ucd,wcd$. In each of the last two stages the
+designated rows form a packing since any three coordinates
+determine the fourth. All remain present until used. No
+tetrahedron survives.
+
+Each stage stores $\ell^3$ rows at zero gain. The final
+tetrahedron-free size and the certified number of original
+parts are both $h-9\ell^3$. This illustrates the exchange
+rule without claiming a minimum decomposition or a separation
+from all covering methods.
+
+\newsec{13}{Sources and verification}
+\begingroup\setlength{\parskip}{4pt}\linespread{1.08}\selectfont
+
+Davis and contributors~\cite{link} consider the extremal choice
+of maximizing $D$ and minimizing $h$. They show that after
+removing the boundaries of $t\ge1$ members of a maximum packing,
+restoring any $t$ absent faces increases the residual packing
+number. The link deletion in~\cite{exch} gives the ordinary
+graph test without insertions. The tree count for that test
+appears in~\cite[Section 28]{tight}. Here the graph on holes
+controls simultaneous insertions for local matchings which
+need not extend to a maximum. The proof of Theorem~5 adapts
+the matching argument of~\cite{tight}.
+
+The source, checks and output records are available at
+\begin{center}
+\repo\quad\textbullet\quad\supp
+\end{center}
+Run \texttt{bash verify.sh} in the article directory. The checks
+include all graphs on five positions for~\eqref{eq:j}, all
+restricted domains on four positions for Theorem~3, direct
+evaluation of exchanges in small ranks, the tests in Sections 9A--9D, five negative controls
+and the construction for $\ell=3,4,5$. For the table in Section~9D run
+\texttt{python3 -B checks/components.py}. The Lean certificate
+verifies the projected admissibility equivalence and the transfer
+from projected edges to row incidences under the stated
+incidence assumptions. It also checks the cost deduction. The general constructions
+are proved in the text.
+
+\heading{Acknowledgements}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6) extensively
+in the mathematical research, proof development, computations,
+verification and writing.
+
+\begingroup\fontsize{10.5}{12.5}\selectfont\setlength{\parskip}{3pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H{o}s--Sauer}, 12 December 2026.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H{o}s--Sauer problem}, 12 December 2026.
+\bibitem{edm} J. Edmonds. \href{https://doi.org/10.4153/CJM-1965-045-4}{Paths, trees, and flowers}. Canad. J. Math. \textbf{17} (1965), 449--467.
+\bibitem{er} P. Erd\H{o}s. \href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}. Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{karp} R. M. Karp. \href{https://doi.org/10.1007/978-1-4684-2001-2_9}{Reducibility among combinatorial problems}. In \emph{Complexity of Computer Computations} (1972), 85--103.
+\bibitem{special} V. Mkrtchyan.
+\href{https://arxiv.org/abs/2409.16324v2}{Three results towards the approximation of special maximum matchings in graphs}, arXiv:2409.16324v2 (2025).
+\bibitem{tight} J. Lopez. \href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\endgroup
+\end{document}

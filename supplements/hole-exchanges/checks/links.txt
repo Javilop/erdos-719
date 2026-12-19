@@ -1,0 +1,5 @@
+Fixed deletion sets and matching tests: 32768 319488
+Four-position graphs: [('domains', 5184), ('expanding domains', 1482), ('independent hole sets', 3905)]
+Bipartite weights, graphs / deletion sets / strict improvements: 249 7968 630
+Weighted example: 8191 nonempty payments, 32767 nonempty position sets.
+Four negative controls passed.

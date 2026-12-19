@@ -1,0 +1,8 @@
+'HoleExchanges.additions_iff' does not depend on any axioms
+'HoleExchanges.classify' does not depend on any axioms
+'HoleExchanges.sufficient' does not depend on any axioms
+'HoleExchanges.projection_iff' does not depend on any axioms
+'HoleExchanges.lift_present' does not depend on any axioms
+'HoleExchanges.lifts_avoid' does not depend on any axioms
+'HoleExchanges.surviving_rows' does not depend on any axioms
+'HoleExchanges.step' depends on axioms: [propext, Quot.sound]

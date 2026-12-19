@@ -1,0 +1,6 @@
+Graphs, payments, distinct components and prescriptions: 249 7968 6143 34188
+Tree matching number, largest disjoint union and residual: 5 8 2
+One copy, all 65536 deletion sets and 1024 residual forests checked.
+Both exchanges verified for t = 1, 2, 7.
+Seven-vertex costs by matching size and payment: [((1, 2), 8), ((2, 3), 7), ((2, 4), 10), ((3, 4), 8)]
+Invalid path weight rejected on all 32767 nonempty deletion sets.

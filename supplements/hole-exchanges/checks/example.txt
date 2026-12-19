@@ -1,0 +1,4 @@
+l n h initial after-first after-second packed final-size
+3 21 864 1215 486 81 81 621
+4 28 2080 3840 1536 256 192 1504
+5 35 4100 9375 3750 625 375 2975
