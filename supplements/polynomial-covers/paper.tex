@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Face covers with a polynomial size bound},pdfauthor={Javi Lopez}}
+\definecolor{ink}{HTML}{14314D}
+\definecolor{sea}{HTML}{006355}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}Face covers with a polynomial size bound}
+\fancyhead[R]{\small\color{ink}Erd\H{o}s Problem 719}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\xx}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lab}[1]{\par\smallskip{\bfseries\color{sea}#1}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}\raggedbottom
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\secpage}[2]{\newpage\xx{#1\quad #2}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\art}{https://github.com/Javilop/erdos-719/tree/main/supplements/polynomial-covers}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\ce}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}Face covers with a polynomial\\size bound\par}
+\medskip
+{\large Javi Lopez}\hfill 19 December 2026\par
+\smallskip
+\href{\art}{\small Article and checks at \texttt{github.com/Javilop/erdos-719}}
+
+\lab{Abstract}
+If a family of $k$-sets has at most $k^3/92$ members per member of a maximum face-disjoint packing, then its face covering number is at most $k-1.01$ times the packing number, for every $k\ge4$. We give larger ranges up to a quintic bound and deduce explicit orders for the Erd\H os--Sauer decomposition problem. For every fixed $d\ge2$ we also save a positive fraction of the full factor $k$ when the size ratio is at most $k^d$ and $k$ is sufficiently large. The proof integrates the cost of reserving or buying faces. Its two applications use priority orders and triangle-free samples, respectively.
+
+\xx{1\quad Statements}
+Let $\F$ be any finite family of distinct $k$-sets, called rows. A face has size $k-1$. Rows touch if they share a face. A packing consists of mutually avoiding rows, and a cover consists of faces, at least one contained in each row. Let $m=\nu$ be the maximum size of a packing and $\tau$ the minimum size of a cover, as in Aharoni and Zerbib~\cite{az}.
+
+\lab{Theorem 1}
+For $k\ge4$,
+\[
+   \boxed{\quad 92|\F|\le k^3m \quad\Longrightarrow\quad
+                    \tau\le (k-1.01)m .\quad}
+\]
+The same conclusion holds for $|\F|\le B(k)m$ with the larger bounds in Section~10. In particular we may take
+\[
+\begin{array}{c|ccccc}
+ k\text{ at least} &100&300&1000&4000&10000\\ \hline
+ B(k)&0.022 k^3&0.24 k^3&0.009 k^4&0.55 k^4&0.001 k^5 .
+\end{array}
+\]
+Each of these five bounds applies without an upper limit on $k$.
+
+\lab{Theorem 2}
+Let $k\ge 2^{256}$, $T=\ce{(\log_2 k)/16}$ and $1/k\le h\le 2^{-32}$. Then
+\[
+        |\F|\le h^{-T}m\quad\Longrightarrow\quad
+                \tau\le (1-0.99h)\,k m .
+\]
+In particular for real $d\ge2$, if $k\ge\max(2^{256},2^{16d})$ and $|\F|\le k^d m$, one may take $h=2^{-16d}$. Indeed $16dT\ge d\log_2 k$.
+
+\secpage{2}{Consequences and comparison}
+\lab{The decomposition problem}
+For $r\ge3$ let $G$ be a simple $r$-uniform hypergraph on $n$ points. Let $T_r(n)$ denote the largest number of edges on these points without a simplex, a complete $r$-graph on $r+1$ points. Take $k=r+1$ and let $\F$ consist of the vertex sets of the simplices of $G$. Then $m$ counts a largest family of edge-disjoint simplices. These are the objects in Erd\H os's problem~\cite{er,bloom}.
+
+If $n>0$, give the points distinct residues modulo $n$. Rows with the same sum of residues form a packing, since two touching rows differ by just one point. Thus $|\F|\le nm$. The same inequality is immediate at $n=0$. Deleting the edges of a face cover destroys all the simplices. Taking the $m$ simplices of a packing and all remaining edges singly gives $|E(G)|-rm$ parts.
+
+\lab{Corollary 3}
+For $n\le B(r+1)$, including $92n\le(r+1)^3$, this partition has at most $T_r(n)-0.01m$ parts. Indeed
+\[
+ |E(G)|-rm\le T_r(n)+\tau-rm\le T_r(n)-0.01m .
+\]
+Under the hypotheses of Theorem~2 with $n\le h^{-T}$ the corresponding upper bound is $T_r(n)-(0.99hk-1)m$.
+
+\lab{Comparison}
+Martini~\cite{martini,martini2} gives explicit cubic and quartic orders for the decomposition, and a range including every fixed polynomial degree. For example his cubic bound at $r=300$ is $0.025r^3$ and his quartic bound at $r=2500$ is $0.001r^4$. Here the respective sufficient bounds are $0.24(r+1)^3$ and $0.09(r+1)^4$, with the additional saving in Corollary~3. We compare these sufficient orders only. In both of our theorems $\F$ can also be arbitrary and the ground set need not satisfy an order bound.
+
+The earlier paper~\cite{super} gives $\tau\le(k-3)m$ for $|\F|\le(k/16)^{t+1}m$ and $k\ge(1024t)^{t+1}$, with integer $t\ge2$. Theorem~2 strengthens the size of the saving for each fixed polynomial degree at large $k$. The unrestricted results in \cite{log,marked} give a logarithmic saving asymptotically and the decomposition at all orders from $r=16383$, respectively. Theorem~1 applies also at much smaller ranks.
+
+\lab{Proof outline}
+Sections 3 and 4 count available choices. Sections 5--11 give the priority argument and its arithmetic. Sections 12--14 use independent deletions and split the contacts into groups by their number of owners. The common step is the integral in Section~8. We may assume $m>0$ throughout.
+
+\secpage{3}{Paying for private rows}
+Fix a maximum packing $\M$. Its $km$ faces are \emph{base} faces. Every other face is \emph{external}. The owners of $B\in\F\setminus\M$ are the members of $\M$ touching $B$. Their number $b(B)$ is positive and equals the number of base faces in $B$. A row with one owner is private to that owner. Call a base face marked if a private row contains it, and let $q_U$ count the marked faces of $U\in\M$.
+
+\lab{Lemma 4}
+Put $j=\fl{(k-1)/2}$ and let $u$ count the owners with $q_U\ge3$. Then $\tau\le km-ju$.
+
+\lab{Proof}
+Private rows of $U$ touch pairwise since two avoiding ones could replace $U$. If $q_U\ge2$ they all add the same point to $U$, one private row per marked face. Indeed two different omissions require the same added point to give contact, and each row can be compared with one using a different omission.
+
+For $q_U\ge3$ cover all $k$-subsets of the union of $U$ with that extra point. Pair the rows and take their common face in each pair, adding a face for a singleton. This saves $k-\ce{(k+1)/2}=j$ over taking all $k$ faces of $U$. At other owners take all their faces.
+
+An uncovered row $B$ has only owners $U_i=B-i+x_i$ of the first type. The indices $i\in B$ are distinct, and so are the $x_i\notin B$, by packing. The private tip $y_i$ of $U_i$ lies outside $B$ since otherwise the entire family paid at $U_i$ covers $B$. At least two private alternatives
+\[
+           P_i=(B\setminus\{i,d_i\})\cup\{x_i,y_i\}
+\]
+remain after excluding the omission of $x_i$. Here $d_i\in B-i$. If $y_i=x_l$ then $d_i\ne l$, since $P_i$ would otherwise touch $U_l$.
+
+Two alternatives touch only for reciprocal omissions $d_i=l,d_l=i$ with $y_i=y_l$, or for $y_i=x_l,y_l=x_i$ with $d_i=d_l$. Indeed one common outside point requires equal omitted pairs, while two require a common omission. Apply the preceding exclusion in each case.
+
+The second kind of tip pair forms a matching. Fix distinct omissions at its two ends. In each class of equal $y_i$ at most one choice has now been fixed, by distinctness of the $x_i$. Remove its reciprocal option if present. Any $a$ remaining lists in the class have at least $2a-1$ incidences with unordered pairs $\{i,d_i\}$, at most two per pair. Hall's theorem gives distinct pairs. These choices avoid both conflicts. Replacing the owners by their alternatives and adding $B$ increases the packing, a contradiction.\done
+
+\secpage{4}{Variables and the small ranks}
+Suppose $\tau>(k-z)m$ where $z>0$. By Lemma~4, $ju<zm$. At each owner pair up its marked faces, setting aside one marked face permanently if $q_U$ is odd. Each pair is a variable, and so is each unmarked face by itself. There are
+\[
+  W=km-\sum_{U\in\M}\ce{q_U/2}>(k-1-z)m                       \tag{1}
+\]
+variables, since $\ce{q/2}\le1+j\mathbf1_{\{q\ge3\}}$. Each owner has at least $\fl{k/2}$ variables.
+
+Start with all base faces. Dropping a variable means deleting its faces. For a pair, add the common face of the two corresponding private rows. This always saves one unit per dropped variable, counting additions with multiplicity. A single marked face when $q_U=1$ is permanent and protects every private row there.
+
+A \emph{contact} is a row outside $\M$ with $b\ge2$ owners that contains no permanent face. Its $b$ base faces correspond to $b$ distinct variables. Keeping any one of these variables covers that contact. We must also ensure coverage of $\M$ itself.
+
+\lab{Lemma 5}
+For $k\ge4$ and $\tau>(k-z)m$,
+\[
+           |\F|/m>2k+(k-4)(k-1-z)-\tbinom{k-1}{2}z .
+\]
+
+\lab{Proof}
+Make a simple graph on the variables. At an owner with even $q_U$ join two of its variables. This is possible as $\fl{k/2}\ge2$. For each contact join two of its variables from different owners. Dropping an independent set leaves at least one face at each owner and covers the contacts. Thus the independence number $\alpha$ is less than $zm$.
+
+Let $e$ count graph edges and $e_0$ count owners with even $q_U$. Each of the $e-e_0$ other edges needs a distinct contact. There are at least $\sum_U q_U$ private rows. Consequently
+\[
+       |\F|\ge m+\sum_U q_U+e-e_0=2(km-W)+e .
+\]
+In a random order take vertices preceding all their neighbours. This gives $\alpha\ge\sum_x(1+d_x)^{-1}$ for degrees $d_x$. For the integer $a=k-2$,
+\[
+             d+\frac{a(a+1)}{d+1}\ge 2a
+             \quad(d\ge0\text{ integral})
+\]
+by $(d-a)(d+1-a)\ge0$. Thus $e\ge aW-\binom{a+1}2\alpha$. Use (1) and $k-4\ge0$.\done
+
+At $z=1.01$ the displayed bound exceeds $k^3/92$ for $4\le k\le40$. Direct substitution gives minimum excess $8229/2300$ at $40$. This proves Theorem~1 there.
+
+\secpage{5}{A lower bound from random priorities}
+In the proof of Theorem~1 fix $z=1.01$ and suppose $\tau>(k-z)m$. Choose $0<h\le1/2$ and an integer $p\ge1$. Define
+\[
+ P=\frac{(2p+1)h}{(p+1)^2},\qquad
+ w_b=\frac{h^b}{\binom{p+b}b}+
+ \frac{b\,h^{2b-1}}{2(2b-1)(1-h^{b-1})\binom{p+2b-1}{2b-1}}
+                 \quad(b\ge2).                                  \tag{2}
+\]
+Both summands decrease with $b$.
+
+We may reserve a variable against deletion at price $P$ or buy an external face at price one. Remove all contacts covered by each such purchase. Charge $w_b$ for a contact of order $b$ left pending. Denote the sum of all charges divided by $m$ by $C$.
+
+\lab{Lemma 6}
+It suffices for a contradiction that
+\[
+             (k-1-z)P-h^{\fl{k/2}}-C\ge z .                       \tag{3}
+\]
+
+\lab{Proof}
+Give all unreserved variables independent uniform priorities in $[0,1]$. Drop a variable if its priority is at most $h$ and it is not last in any pending contact containing it. Ties have probability zero. Every pending contact keeps its last variable. Each row of $\M$ needing a repair gets one face. Such a row has no permanent or reserved face and all its variables have priority at most $h$, so the probability is at most $h^{\fl{k/2}}$.
+
+Given priority $u\le h$ at one variable, each incident pending contact requires at least one other priority above $u$. These increasing events in independent binary indicators have joint probability at least the product of their probabilities, by Harris's inequality. Indeed two increasing functions have nonnegative covariance by conditioning on the last bit, inducting on the other bits and using that their conditional means increase. Apply this to successive intersections.
+
+The product is $e^Z$, with $Z$ the sum of $\log(1-u^{b-1})$ over those contacts. Take $a=(1-u/h)^p$. The tangent bound $e^Z\ge a(1-\log a+Z)$ holds by continuity also at $a=0$. Now
+\[
+ \int_0^h a(1-\log a)\dd u=P,\qquad
+ b\int_0^h a u^{b-1}\dd u=h^b/\tbinom{p+b}b .
+\]
+The second identity follows by integration by parts. For $0\le x\le h^{b-1}$ the logarithm series gives $-\log(1-x)\le x+x^2/[2(1-h^{b-1})]$. Integrating with $x=u^{b-1}$ and counting all $b$ incidences gives exactly the upper charge in (2). The expected saving is at least $WP-mC-mh^{\fl{k/2}}$. Apply (1).\done
+
+\secpage{6}{Sampling contacts of several orders}
+Consider any subfamily of pending contacts with $2\le b\le t\le k$. Write $m x_t$ for its total weight, using weights $w_b$ as in (2), or any positive nonincreasing weights. Let $d$ be the greatest load on a variable, and $D$ the greatest on an external face. A load is the sum of weights using that variable or face, with no division by $m$. Empty loads are zero.
+
+\lab{Lemma 7}
+For $0<s\le1$ let $c_t=k-2$ if $t=2$, and $c_t=k$ otherwise. Put
+\[
+\begin{aligned}
+ H_t(s)&=\max_{2\le b\le t}
+       \frac{(1+\mathbf1_{\{b=2\}})w_b}{s^{b-1}},\\
+ F_t(s)&=H_t(s)+t c_t w_2+
+       \mathbf1_{\{t\ge3\}}\,t(t-1)w_3/s .
+\end{aligned}
+\]
+Then
+\[
+                 x_t\le F_t(s)+t d+c_t sD .                       \tag{4}
+\]
+
+\lab{Proof}
+Write $H=H_t(s)$. Sample the owners independently with probability $s$, giving $S\subseteq\M$. For each pair of owners that occurs as the two owners of a contact, choose a uniform diagonal of a square as follows. The owners intersect in $k-2$ points. Every row touching both uses that intersection and one point from each of their two differences. This gives a two by two square in which opposite corners avoid each other.
+
+A contact of order two must lie on its chosen diagonal to qualify. Contacts of higher orders ignore all diagonals. In addition every contact needs all its owners in $S$ and a successful private coin of bias
+\[
+              \frac{(1+\mathbf1_{\{b=2\}})w_b}{H s^{b-1}} .
+\]
+Use independent diagonal choices for distinct pairs and independent coins per row, all independent of $S$. Thus a contact $f$ of weight $w(f)=w_{b(f)}$ is selected with probability $s w(f)/H$.
+
+Join touching selected contacts in a graph. Given selection of $f$, a neighbour $g$ sharing $l$ owners with $f$ is selected with probability
+\[
+                    s^{1-l}w(g)/H,                               \tag{5}
+\]
+with one exception. If both have order two and share both owners, the two touching corners cannot be selected together. The probability in this case is zero. In all other cases any diagonal needed by $g$ is independent of the test for $f$.
+
+\secpage{7}{Counting the conditional neighbours}
+Write the owners of $f$ as $f-i+x_i$, with both the omissions and the additions distinct. For $g=f-a+y$ a common owner must have $i=a$ or $x_i=y$, so $l\le2$. The following counts bound the expected degree conditional on selecting $f$, multiplied by $H$. For one case we will sum the two directions of an edge together.
+
+\lab{No common owner}
+A contact through a base face shares its owner. Thus when $l=0$ the common face is external. There are at most $c_t$ such faces in $f$, giving a contribution at most $c_t sD$ by (5).
+
+\lab{One common owner}
+Each of the at most $t$ base faces of $f$ has load at most $d$, even when its variable consists of two faces. At an external face $f-a$, the omission $a$ is not an owner index. For a specified common owner $i$ we must therefore have $y=x_i$, giving at most one neighbour. The contribution for $l=1$ is at most $td+t c_t w_2$.
+
+\lab{Two common owners}
+Now $a$ must be an owner index and $y=x_i$ for a different index. There are at most $b(f)(b(f)-1)$ such neighbours. Two rows of order two make zero contribution. If both orders are at least three, charge the direction from $f$ to $g$ to $f$, at most $w_3/s$ per neighbour.
+
+For a mixed pair charge both directions to the row of order two. This is valid in the sum of expected degrees because the directed contribution, after multiplication by the selection probability of the first row, is symmetric in $w(f)$ and $w(g)$. The row of order two has at most two such neighbours. In units of its own selection probability divided by $H$, its charge is at most $4w_3/s$. Hence for $t\ge3$ both kinds of rows satisfy the same bound $t(t-1)w_3/s$. The term is absent for $t=2$.
+
+\lab{Independence}
+With $V$ selected contacts and $E$ edges the resulting bounds give
+\[
+  \EE V=\frac{smx_t}H,\qquad
+  \EE(V+2E)\le\frac{smx_t}{H^2}\big(F_t(s)+td+c_t sD\big).
+\]
+Every independent set can replace $S$, so its size is at most $|S|$. The random-order bound of Section~4 and Cauchy--Schwarz give $V^2\le |S|(V+2E)$, also when $V=0$. Applying Cauchy--Schwarz to the square roots yields
+\[
+             (\EE V)^2\le sm\,\EE(V+2E).
+\]
+Cancellation proves (4) if $x_t>0$, and otherwise it is immediate.\done
+
+\secpage{8}{Integrating the price of removal}
+At each step choose a reservation or an external purchase of smallest cost per unit of weight removed, ignoring options removing no weight. When the smallest ratio is at least one, or there is no option, stop and pay each remaining weight directly at ratio one. The process is finite. We use the charges of Section~5 before drawing priorities.
+
+\lab{Lemma 8}
+Let $|\F|\le Nm$. For $0<v<1$ let $X(v)$ be the total weight removed at ratios strictly greater than $v$, divided by $m$. Count the final direct payments as removals. Then
+\[
+             C=\int_0^1 X(v)\dd v,\qquad X(v)\le N w_2.            \tag{6}
+\]
+For $2\le t<k$ and $0<s\le1$,
+\[
+ X(v)\le Nw_{t+1}
+  +\left(1-\frac{w_{t+1}}{w_2}\right)
+   \left[F_t(s)+\frac{tP+c_t s}{v}\right].                        \tag{7}
+\]
+
+\lab{Proof}
+An operation removing weight $w$ at ratio $\lambda\le1$ adds $w/m$ to $X(v)$ precisely on $0<v<\lambda$. Integration proves the identity. The total starting weight is at most $Nmw_2$.
+
+Consider the first operation of ratio greater than $v$. If there is none, $X(v)=0$. Otherwise, just before that operation every remaining variable has load at most $P/v$ and every external face has load at most $1/v$. Indeed a larger load would give a cheaper operation. This holds also before the first direct payment.
+
+Keep all remaining contacts of orders at most $t$ in Lemma~7. The loads only decrease on restriction, so the second bracket in (7) bounds $x_t$. Those contacts number at least $mx_t/w_2$. The remaining higher orders thus have total weight at most $m(N-x_t/w_2)w_{t+1}$. All operations whose ratios exceed $v$ remove at most the weight present at the chosen step. Adding the two estimates proves (7).\done
+
+\lab{Integrating different choices}
+On each interval $[a,b]$ with $a>0$, any one bound in (7) with $t,s$ fixed has the form $R+Q/v$ with $Q\ge0$. Convexity bounds the integral on the interval by
+\[
+                (b-a)\left[R+\frac Q2(1/a+1/b)\right].
+\]
+We take the minimum of these integrated bounds and the constant bound of (6). The chosen branch is fixed throughout the interval. Taking a trapezoid on the pointwise minimum could give an underestimate.
+
+\secpage{9}{The rational certificate}
+Each row of the next table covers $K\le k\le U$. Use $N=A k^d$ and $P=J/(100k)$, with $p$ given in the table. Determine $h$ from (2). Write $w_j(K)$ and $h_K$ for evaluation at $K$. Then $kh$ is constant, $0<h\le1/2$ and $k^j w_j(k)$ is nonincreasing by (2). Set
+\[
+ M_j=A K^j w_j(K)\max(K^{d-j},U^{d-j}),\qquad
+ q_j=\left(\frac K U\right)^{j-2}
+       \frac{h_K^j}{\binom{p+j}j w_2(K)} .
+\]
+Thus $Nw_j(k)\le M_j$. The first summand of (2) alone gives $w_j(k)/w_2(k)\ge q_j$ by using $w_2(k)\le (K/k)^2 w_2(K)$.
+
+Use $s=s_0 c_t(K)/c_t(k)$ in (7). The expression in square brackets is largest at $K$. Indeed $c_t s$ is constant. For $t\ge3$, every term $w_j/s^{j-1}$ decreases at least as fast as $1/k$. For $t=2$, both $w_2/s$ and $(k-2)w_2$ decrease since $(k-2)/k^2$ decreases for $k\ge4$. Hence we can use $F_t$ and $P$ at $K$ with rate $s_0$.
+
+\lab{Exact steps}
+On $[0,2^{-55}]$ charge $2^{-55}M_2$. For $i=1,\ldots,55$, divide $[2^{-i},2^{1-i}]$ into six equal intervals $[a,b]$. Put $y=(1/a+1/b)/2$. For each $t\in\{2,3,4\}$ use
+\[
+ s_0=10^{-15}\left\lfloor10^{15}
+ \left(\frac{(t-1)(1+\mathbf1_{\{t=2\}})w_t(K)}{c_t(K)y}\right)^{1/t}
+ \right\rfloor .
+\]
+Integer powers check this floor and $0<s_0\le1$. With all quantities in the brackets evaluated at $K$, charge
+\[
+ (b-a)\min\left\{M_2,\ \min_{2\le t\le4}
+ \left[M_{t+1}+(1-q_{t+1})\big(F_t(s_0)+y(tP+c_t s_0)\big)\right]\right\}.
+\]
+Round each charge, including the first, up to a multiple of $10^{-15}$ and sum to get $C^+$. By Sections~5 and 8 it remains to check
+\[
+             \Delta=(K-1-z)P(K)-h_K^{12}-C^+-z\ge0.               \tag{8}
+\]
+Indeed $\fl{k/2}\ge12$ and $(k-1-z)P(k)$ increases.
+
+\secpage{10}{Bounds for the size ratio}
+For $4\le k\le40$ take $B(k)=k^3/92$. Read the following columns down the left and then down the right. Each line starts at $K$ and ends just before the next start, ending at $16383$ for the last line. Take $B(k)=A k^d$. For $k\ge16384$ take $B(k)=7k^5/4000$ as proved in Section~11. All decimals are exact.
+
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}rrrrrr@{\hspace{15pt}}rrrrrr@{}}
+\toprule
+$K$&$d$&$A$&$J$&$p$&$M$&$K$&$d$&$A$&$J$&$p$&$M$\\
+\cmidrule(r){1-6}\cmidrule(l){7-12}
+41&3&$1/92$&270&6&14647&200&3&0.07&370&2&22831\\
+42&3&$1/92$&274&6&9776&250&3&0.13&400&2&22578\\
+43&3&$1/92$&278&6&6673&300&3&0.24&410&2&7306\\
+44&3&$1/92$&282&6&4964&400&4&0.0015&380&1&9373\\
+45&3&$1/92$&286&6&4865&450&4&0.002&364&1&11432\\
+46&3&$1/92$&290&6&6530&500&4&0.0025&346&1&8596\\
+47&3&$1/92$&294&6&8178&600&4&0.0035&323&1&30283\\
+48&3&$1/92$&298&6&12410&700&4&0.005&302&1&8549\\
+49&3&$1/92$&302&6&16931&850&4&0.0065&281&1&32966\\
+50&3&$1/92$&306&6&9273&1000&4&0.009&266&1&9085\\
+52&3&$1/92$&314&6&11683&1200&4&0.011&276&1&29047\\
+55&3&$1/92$&320&6&16560&1500&4&0.017&384&1&22301\\
+60&3&0.012&330&6&6058&2000&4&0.04&497&1&19522\\
+65&3&0.013&330&6&12216&2500&4&0.09&502&1&24921\\
+70&3&0.014&330&6&23752&3000&4&0.19&483&1&12173\\
+75&3&0.015&330&6&37825&4000&4&0.55&433&1&18965\\
+80&3&0.0165&325&6&18368&5000&4&1.2&396&1&20634\\
+90&3&0.019&315&6&37599&7000&4&3.7&347&1&12051\\
+100&3&0.022&308&4&24961&8192&4&6&329&1&8893\\
+125&3&0.03&280&4&36682&10000&5&0.001&308&1&12066\\
+150&3&0.038&290&3&49491&13000&5&0.0015&300&1&22877\\
+175&3&0.05&323&2&45423&&&&&&\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+Here $M=\lfloor10^6\Delta\rfloor$ from (8), as checked in \texttt{checks/prices.py}. The smallest entry is $4865$ at $k=45$. The table covers the whole stated interval by the argument of Section~9. An independent calculation in Section~15 uses a different partition and sampling rates.
+
+\lab{Changes of exponent}
+At the transition to the quartic range $0.0015k\ge0.60>0.24$. At the transition to the quintic range $0.001k\ge10>6$. Within each degree the multipliers are nondecreasing. Thus each displayed size condition remains sufficient at all larger ranks, using the same power and multiplier. In particular $k^3/92$ suffices throughout.
+
+\lab{Example}
+At $k=1000$ the condition is $|\F|\le9\cdot10^9m$. For a $999$-uniform hypergraph with at most nine billion vertices the number of parts in Corollary~3 is at most $T_{999}(n)-m/100$.
+
+\secpage{11}{An analytic continuation of the quintic bound}
+Let $K=16384$, $k\ge K$, $A=7/4000$ and $N=A k^5$. Use $p=1$, $h=4/k$ and $P=3/k$. Here it is convenient to enlarge the weights of Section~5 to
+\[
+  w_j=\frac{h^j}{(j+1)(1-h^{j-1})}
+  \le\frac{C_j}{k^j},\qquad C_j=\frac{4^j}{(j+1)(1-(4/K)^{j-1})}.
+\]
+This follows also by using $-\log(1-x)\le x/(1-h^{j-1})$ in that section for $x=u^{j-1}$. These weights decrease, so (4), (6) and (7) apply.
+
+On $0<v<k^{-4}$ use $Nw_2$ in (6), contributing at most $AC_2/k$. On the rest take
+\[
+           t=4,\qquad s=\frac{\beta v^{1/4}}{k},\qquad
+           \beta=\frac5{16},\qquad
+ H_0=\max\{2C_2/\beta,C_3/\beta^2,C_4/\beta^3\}.
+\]
+Then $H_4(s)\le H_0v^{-3/4}/k$. Using $1-w_5/w_2\le1$ in (7) gives
+\[
+ X(v)\le AC_5+
+    \left(\frac{H_0}k+\beta\right)v^{-3/4}
+    +\frac{12 C_3}{\beta k^2}v^{-1/4}
+    +\frac{4 C_2}k+\frac{12}{k v}.
+\]
+Integrate the last term only from $k^{-4}$, and the other terms on the whole unit interval. The natural logarithm satisfies $\log 2<7/10$ by the cubic lower bound on $e^{7/10}$, and $(\log k)/k$ decreases on this range. Therefore
+\[
+ C\le\frac{A C_2}K+A C_5+4\left(\frac{H_0}K+\beta\right)
+          +\frac{16 C_3}{\beta K^2}+\frac{4 C_2}K
+          +\frac{48\cdot14\cdot(7/10)}K .
+\]
+Substitution of the rational constants gives
+\[
+              3(1-2.01/K)-(4/K)^6-C>1.0113>1.01 .
+\]
+This verifies (3) and completes the proof of Theorem~1.\done
+
+\lab{Scope}
+The factor $k-1.01$ here is subject to the given size condition. The bound $k-1.004$ in \cite{marked} for $k\ge16384$ applies to all families.
+
+\secpage{12}{A different deletion rule for Theorem 2}
+Let $L=\log_2 k\ge256$ and $T=\ce{L/16}$. Take $1/k\le h\le2^{-32}$ with $|\F|\le h^{-T}m$. Suppose $\tau>(k-z)m$ where $z=0.99hk$. We will bound all losses as fractions of the initial saving $hk$ per packed row.
+
+Keep every marked face of Section~3 permanently. By Lemma~4 there are at most
+\[
+                 2m+(k-2)u \le (2+2z)m
+\]
+such faces, since $k-2\le2j$. Each other base face is a variable by itself. After reservations and purchases, drop each free variable independently with probability $h$. Repairs of packed rows cost at most $h^km$ in expectation. Each pending contact of order $b$ needs a repair with probability $h^b$. All contacts with $b>T$ together cost at most $h^{T+1}|\F|\le hm$.
+
+\lab{Prices}
+For the contacts of orders $2\le b\le T$ use $w_b=h^b$, with reservation price $h$ and external purchase price one. Use the same rule as in Section~8 and let $C$ denote its normalized total charge, including pending weights. Equation (6) holds with $N=h^{-T}$. Up to $v=k^{-T}$ use $X(v)\le h^{-T}h^2$, costing at most $h^2$ after integration. For larger $v$ we use the following estimate in place of (4).
+
+\lab{Groups of orders}
+Start at $t=T$. At each step take $\fl{t/2}<b\le t$ and replace $t$ by $\fl{t/2}$, stopping when $t<2$. Thus each order from 2 to $T$ occurs once.
+
+\lab{Lemma 9}
+Take any remaining subfamily in one group, of total weight $mx$. Let $d$ and $D$ be its maximum base and external loads. For $0<s\le h$ put
+\[
+   A=2^{3t},\qquad R=At/4,\qquad
+   u_0=h^{\fl{t/2}+1},\qquad H=h(h/s)^{t-1}.
+\]
+Then
+\[
+ x\le A H+8A(td+tk u_0+t^2u_0/s)
+              +16 k s D/t +16 R k A s u_0 .                      \tag{9}
+\]
+
+The use of groups makes $u_0$ small enough to offset the growing $A$. The proof uses the triangle-free sample of \cite[Lemmas 3 and 4]{log}, with a separate bound for each group.
+
+\secpage{13}{Extracting a triangle-free sample}
+\lab{Proof of Lemma 9}
+Suppose (9) fails. Sample owners independently with probability $s$, giving $S$. A contact in the group is selected when all its owners are sampled and its own independent coin succeeds, with bias $A s^{1-b}w_b/x$. This is valid since $s^{1-b}w_b\le H$ and $x>AH$. No diagonal test is used here. The selection probability is $As w_b/x$, giving $A sm$ selected rows in expectation.
+
+Join touching selected rows. Apply the following three tests to the original graph and discard the union of failures. Condition on selection of $f$.
+
+\lab{A neighbour sharing an owner}
+As in Section~7, a neighbour $g$ with $l$ shared owners has conditional probability $As^{1-l}w(g)/x$. Through base faces the contribution for $l=1$ is at most $Atd/x$. Through external faces there are at most $tk$ choices with $l=1$. At most $t^2$ choices have $l=2$. All weights are at most $u_0$. Thus the probability of any such neighbour is at most
+\[
+               A(td+tk u_0+t^2u_0/s)/x<1/8.
+\]
+
+\lab{More than $R$ neighbours with disjoint owner sets from $f$}
+Each such contact with $f$ occurs through an external face. Its selection is independent of that of $f$. At each face the expected count is at most $AsD/x<R/(4k)$ by (9) and $R=At/4$. The probability of failing this test is at most $1/4$ by Markov's inequality.
+
+\lab{A triangle through $f$ with pairwise disjoint owner sets}
+The three selections are independent. Given the first neighbour, a third row touching both must contain their shared face or lie in their union. Indeed if it misses a point of the shared face, it needs both points of the symmetric difference. The first case has probability sum at most $R/(4k)$, and the second at most $kAsu_0/x$ since there are at most $k$ further rows in the union. Sum first over the third row and then the first neighbour. The failure probability is at most
+\[
+          \frac{R^2}{16k}+\frac R4\,\frac{kAsu_0}{x}\le\frac1{32}.
+\]
+Here $T\le L/15$, $A\le k^{1/5}$ and $R^2\le k/4$ for $L\ge256$.
+
+\lab{Survivors}
+The remaining graph is triangle-free, has maximum degree at most $R$ and has at least $19Asm/32$ vertices in expectation.
+
+\secpage{14}{Summing the charges for Theorem 2}
+A triangle-free graph of maximum degree at most $R$ has an independent set of at least $2/A$ times its order here. Choose a uniform independent set as in~\cite{graph,log}. At a vertex condition on the part outside its closed neighbourhood and let $j$ neighbours remain available. They are mutually nonadjacent. The conditional mean of $R$ times the indicator of taking the vertex plus the number of neighbours taken is
+\[
+            R p+(1-p)j/2,\qquad p=1/(1+2^j).
+\]
+This is at least $t$ if $j\ge2t$. If $j<2t$ use $1+2^j\le2^{2t}\le A/4=R/t$. Summing gives the claim since $t/(2R)=2/A$. The expected independence number among survivors therefore exceeds $sm$, impossible as every independent set can replace $S$. This proves Lemma~9.\done
+
+\lab{Integrating (9)}
+At the first ratio above $v$ all groups have $d\le h/v$ and $D\le1/v$. Set
+\[
+            \alpha_t=(At/k)^{1/t},\qquad s=h\alpha_t v^{1/t}.
+\]
+Here $k^{-1/2}\le\alpha_t\le1$. Sum (9) over groups. Integrate from $k^{-T}$ to one, extending each term except $8At h/v$ down to zero. This yields
+\[
+ \frac C{kh}\le \frac hk+\sum_t\left[17\alpha_t+
+ \frac{8At T\log k}k+8At h^{\fl{t/2}}
+ +\frac{16At^2}{\sqrt{k}}+16RAu_0\right].                        \tag{10}
+\]
+Indeed $AH$ contributes $\alpha_t$ and the external term contributes $16\alpha_t$. The term containing $1/s$ uses $h^{\fl{t/2}-1}\le1$ and $t/(t-1)\le2$.
+
+For the $i$th group, starting at zero, $t\le T/2^i$, so $\alpha_t\le16\cdot 2^{-15\cdot2^i}$. Thus $17\sum_t\alpha_t\le272/(2^{15}-1)$. The terms with $\log k$ and $\sqrt{k}$ sum to at most $24L^4 2^{-3L/10}<2^{-35}$ by decrease from $L=256$. The other two terms in brackets sum to at most
+\[
+ \sum_{t\ge2}\left(8t 2^{3t-32\fl{t/2}}
+          +4t 2^{6t-32(1+\fl{t/2})}\right)<10^{-5}.
+\]
+Separate even and odd indices. Each summand of either type decreases by a factor at most $2^{-19}$ after two indices. Adding the permanent faces and the repairs gives
+\[
+             \frac C{kh}+\frac{2+2z}k+\frac{h^k+h}{kh}<0.01 .
+\]
+The expected saving exceeds $zm$, proving Theorem~2.\done
+
+\secpage{15}{Reproduction and attribution}
+\lab{Verification}
+The \href{\art}{article directory in \texttt{Javilop/erdos-719}} contains the sources, integer inputs, output certificates and verification script. Run \texttt{bash -euo pipefail verify.sh} there. The Python checks use only the standard library. The finite arithmetic in Sections~9 and 10 is part of the proof of Theorem~1. The proof of Theorem~2 uses only the estimates given here.
+
+\lab{Second computation}
+The program \texttt{independent.py} repeats all 43 intervals from their seven integers. It integrates the two polynomial terms of the logarithm bound by factorials. It pays the constant bound up to $3^{-40}$ and divides each of the 40 intervals with endpoint ratio three into twelve equal cells. For a cell $[a,b]$ of ratio $(i+1)/i$, $6\le i\le17$, let $x=1/(2i+1)$. Then
+\[
+  \log(b/a)\le 2\left(x+\frac{x^3}{3}
+                            +\frac{x^5}{5(1-x^2)}\right)
+\]
+by integrating the geometric series for $2/(1-x^2)$. Use this bound divided by $b-a$ in place of $y$ in Section~9. The sampling rate is chosen by taking the next multiple of $2^{-96}$ above the root, capped at one. This calculation gives excess over $1.01$ greater than $0.006$ in all intervals.
+
+\lab{Controls}
+Keeping the chosen branches fixed, both halving the sampling rates and doubling the size bound fail the second certificate in every interval. These are failures of sufficient tests. Local controls check the two replacement conflicts, the diagonal probabilities, association on four other variables and the triangle tests of Section~13. A clique on 33 vertices shows why the degree condition alone does not give the independent-set estimate in Section~14.
+
+\lab{Attribution}
+The private-row method uses work of Yu~\cite{yu} and Davis and collaborators~\cite{mult}, including the latter's full families on $k+1$ points and paired repairs. The simultaneous choice follows \cite{two,pair}. Martini's degree reduction, sampling and priorities~\cite{martini,martini2} underlie Sections~5--8. The argument develops the simultaneous sampling and purchases in \cite{super,pair,marked}. We use a common diagonal for each pair of owners, charge the two directions of mixed conflicts together, and integrate the costs over the ratio of price to removed weight. In the linear saving we apply the triangle-free argument of \cite{log} separately to the groups of Section~12.
+
+\lab{AI use}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6) extensively for mathematical research, proof development, literature review, code, verification and writing.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{mult} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}.
+Research note, revision \texttt{f52a94a}, 12 December 2026.
+\bibitem{graph} E. Davies, M. Jenssen, W. Perkins and B. Roberts.
+\href{https://arxiv.org/abs/1606.01043}{On the average size of independent sets in triangle-free graphs}. arXiv:1606.01043.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{super} J. Lopez. \href{https://github.com/Javilop/erdos-719-superpolynomial/blob/d81dfe4d16cff337be7c097f8c4868942f368b73/paper.pdf}{A superpolynomial range for the Erdős--Sauer decomposition problem}. 17 December 2026.
+\bibitem{log} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-large-rank/blob/126dbd6f2eb681180f7837d8fc80ca2bd547385a/logarithm.pdf}{A logarithmic saving for integral face covers}. 17 December 2026.
+\bibitem{two} J. Lopez. \href{https://github.com/Javilop/erdos-719-two-replacements/blob/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa/paper.pdf}{Two private replacements in every rank}. 18 December 2026.
+\bibitem{pair} J. Lopez. \href{https://github.com/Javilop/erdos-719-paired-exchanges/blob/8bccbc341d5b0012c2649edd87640b1c4fff1fa3/paper.pdf}{Paired exchanges for the Erdős--Sauer problem}. 19 December 2026.
+\bibitem{marked} J. Lopez. \href{https://github.com/Javilop/erdos-719/blob/1d8622bdf05648b45ec4fdc3a14cf222511188e3/supplements/marked-pairs/paper.pdf}{The Erdős--Sauer bound from rank 16,383}. 19 December 2026.
+\bibitem{martini} N. F. Martini.
+\href{https://github.com/rolottr/erdos-719/blob/e6dda6c2b6960567b26aa18ad6a0250e4d92fa12/Erdos719/SharperCubic.lean}{Cubic and quartic ranges for the Erdős--Sauer decomposition problem}.
+Erdős Problem 719, version 2.3.0 preview, revision
+\texttt{e6dda6c}, 17 December 2026. See \texttt{pair\_bound}, \texttt{priority\_bin\_lb}, \texttt{tripleSample} and \texttt{tripleStep}.
+\bibitem{martini2} N. F. Martini.
+\href{https://github.com/rolottr/erdos-719/blob/e619948e52320f5c86888e3cd0e44efe31829317/Erdos719/SuperPoly.lean}{Erdős Problem 719, SuperPoly.lean}.
+Version 2.3.0, revision \texttt{e619948}, 17 December 2026. See \texttt{erdos\_719\_degree\_cone}.
+\bibitem{yu} Y. Yu.
+\href{https://zenodo.org/records/24766617}{Erdős Problem 719 holds when each edge lies in $\le 1+\lfloor r/2\rfloor$ copies of $K_{r+1}^r$}.
+Zenodo 24766617, 3 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

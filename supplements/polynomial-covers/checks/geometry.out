@@ -1,0 +1,17 @@
+neighbours 3 1 7 8
+neighbours 4 3 16 20
+neighbours 5 6 30 40
+neighbours 6 10 50 70
+neighbours 7 15 77 112
+neighbours 8 21 112 168
+neighbours 9 28 156 240
+neighbours 10 36 210 330
+changes k,b,patterns,menus,overlaps 4 2 5 25 0
+changes k,b,patterns,menus,overlaps 4 3 37 287 6
+changes k,b,patterns,menus,overlaps 4 4 372 4212 84
+changes k,b,patterns,menus,overlaps 5 2 5 117 0
+changes k,b,patterns,menus,overlaps 5 3 37 3240 6
+changes k,b,patterns,menus,overlaps 5 4 372 117369 84
+changes k,b,patterns,menus,overlaps 5 5 4736 5241024 1280
+coin classes 48
+negative controls passed
