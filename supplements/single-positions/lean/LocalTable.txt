@@ -1,0 +1,4 @@
+'Products.LocalTable.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Products.LocalTable.examples' depends on axioms: [propext, Quot.sound]
+'Products.LocalTable.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Products.LocalTable.directions' does not depend on any axioms

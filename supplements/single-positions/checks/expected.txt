@@ -1,0 +1,10 @@
+Four-single incidence types and table rows (126, 9)
+Expansion types, nonempty cubic remainders, extra cubic samples (76, 2, 96)
+Nonempty subsets checked in the first chain example 4095
+Cycle patterns of lengths 3 to 9 1009
+Blocked runs of lengths 0 to 6 5461
+Maximum packings and representative choices in Section 9 (18, 162)
+Assignment counts in the two witness examples (1, 0)
+Additional pairs and form I alternatives (7, 2)
+Permitted classes with 1 to 4 pairs (8, 16, 8, 2)
+Negative controls rejected 12

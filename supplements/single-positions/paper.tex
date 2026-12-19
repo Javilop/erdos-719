@@ -1,0 +1,695 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{blue}{HTML}{153D53}
+\definecolor{green}{HTML}{006254}
+\definecolor{tint}{HTML}{E8F4F2}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,citecolor=green]{hyperref}
+\hypersetup{pdftitle={Expansion and reciprocal contacts in products of four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.085}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\noindent{\color{green}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{blue}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{blue}Singleton positions in products}
+\fancyfoot[L]{\small\color{blue}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\om}{\mathbin{\setminus}}
+\newcommand{\refs}{\cite{rep}}
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{blue}
+Expansion and reciprocal contacts\\in products of four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\smallskip
+\heading{Abstract}
+We prove the triple covering bound $\tau\le 3\nu$ when a product of
+maximum packings has at least $5s/2$ distinct points in every $s$
+singleton positions. This improves the earlier expansion requirement
+of $3s$. The coefficient $5/2$ is optimal for guaranteeing disjoint
+representatives without reciprocal pairs. For four singleton positions,
+nine points in their union suffice. We also give a path test that
+allows reciprocal pairs. It applies to connected families of unbounded
+packing size where every product of maximum size and every choice of
+representatives leave reciprocal rows in the earlier test.
+
+\sect{1}{Setting and previous result}
+A row is a four-set and a face is a triple. Two rows \emph{touch} if
+they share a face, including when equal. Otherwise they \emph{avoid}
+one another. For a finite family $\F$ of rows let $\nu$ be the maximum
+size of a packing of mutually avoiding rows and $\tau$ the fewest
+faces covering all rows by inclusion. The four-set case of Aharoni
+and Zerbib's conjecture~\cite[Conjecture~1.10]{az} asks for
+$\tau\le 3\nu$.
+
+A \emph{product}~\cite{prod} consists of $m$ positions. Each supplies
+one row or two distinct touching rows from $\F$. Rows in different
+positions avoid one another. Every choice of one row per position
+is a packing. Call a singleton's row a \emph{single} and let $\U$ be
+the family of singles. A row \emph{blocks} a paired position if it
+touches both ends.
+
+Following~\cite[Section~2]{rep}, choose pairwise disjoint two-sets
+$e_i\subset U_i$ for the singles and set $D_i=U_i\om e_i$.
+Distinct indices $i,j$ are \emph{reciprocal} if
+\[
+                     e_i\cap U_j\ne\varnothing,\qquad
+                     e_j\cap U_i\ne\varnothing .
+\]
+Let $\E$ consist of the rows $e_i\cup e_j\in\F$ that block no
+paired position and have reciprocal indices $i,j$. The theorem of~\refs{}
+constructs either a packing of size $m+1$ or at most $3m$ faces
+covering $\F\om\E$. Sections~2--4 give new conditions making $\E$
+empty. Sections~5--9 allow rows in $\E$. We include the full
+payment argument below, adapting~\cite[Sections~4--11]{rep}.
+
+\heading{Existence of representatives}
+Disjoint choices exist precisely when every $s$ singles use at least
+$2s$ points. For sufficiency, match two copies of each single to their
+points. In a largest matching, start at an unmatched copy and follow
+all edges to points, returning along matched edges. An unmatched
+point would give an augmenting path. Otherwise all reached points
+are matched to reached copies. The reached copies then outnumber
+their combined points, contradicting the hypothesis applied to their
+distinct singles. Necessity follows by counting the chosen points.
+
+\newsec{2}{An expansion bound}
+\heading{Theorem 1}
+Suppose every $s$ singles have union of size at least $5s/2$.
+There are pairwise disjoint representatives $e_i$ with no reciprocal
+indices. Consequently if $m=\nu$, then $\tau\le 3m$.
+
+The previous expansion bound without a common point was $3s$
+in~\cite[Section~3]{rep}. Both bounds concern only the singles.
+There is no expansion requirement on the paired positions.
+
+\heading{Proof}
+It suffices to obtain
+\begin{equation}
+         e_i\cap U_j=\varnothing\quad\text{or}\quad
+         e_j\cap U_i=\varnothing \qquad(i\ne j).
+\tag{1}
+\end{equation}
+This implies disjointness. Equivalently, one of $D_i,D_j$ must contain
+the entire intersection $U_i\cap U_j$.
+
+Call a point private at this stage if it occurs in just one remaining
+single. Whenever a single has at least two private points, take two
+of them as its representatives and delete the single. Its choice avoids
+every remaining single, so (1) holds for each pair of indices involving
+a deleted single by considering the first deletion.
+
+Suppose $t>0$ singles remain. Let $p$ count their private points.
+We have $p\le t$. Every other point occurs at least twice, so
+\[
+        \frac{5t}{2}\ \le\ \left|\bigcup U_i\right|\
+        \le\ p+\frac{4t-p}{2}\ \le\ \frac{5t}{2}.
+\]
+Thus every remaining single has exactly one private point and every
+other point occurs exactly twice.
+
+Make a multigraph with a vertex for each remaining single and an edge
+for each shared point joining its two occurrences. It is cubic, without
+loops or triple edges. The double edges form a matching when each
+parallel pair is counted once. Contract each parallel pair to a vertex,
+removing those two edges. The new multigraph has minimum degree two.
+In each component orient a cycle cyclically, allowing a cycle of
+length two. Direct a spanning forest outwards from that cycle and
+orient leftover edges arbitrarily. Every vertex has an incoming edge.
+
+Lift these directions. At each contracted pair at least one of the
+two original vertices has an incoming edge. Direct both parallel
+edges towards the other vertex, choosing either if both already
+have incoming edges. Take at each vertex its private point and the
+point of one incoming edge. Since all edges between the same two
+vertices have the same direction, (1) follows. Now $\E$ is empty and the
+covering claim follows from~\refs{}, or directly from Theorem~4
+below as explained in Section~6.\hfill$\square$
+
+\newsec{3}{Sharpness for representatives}
+\heading{Theorem 2}
+For every real $c<5/2$ there is a packing of four-sets such that
+every $s$ of its rows use at least $cs$ points, yet no two-set
+choices satisfy (1). Each point is used at most twice.
+
+\heading{Construction}
+Start with two double edges $A_0A_1$ and $B_0B_1$. For each of the
+four pairs $A_i,B_j$ insert a chain joining them, using $k\ge1$ new
+disjoint double edges alternating with $k+1$ simple edges. The chains
+are internally disjoint.
+
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=1.42cm,line cap=round,
+ v/.style={circle,fill=blue,inner sep=2.2pt},
+ w/.style={circle,draw=green,thick,fill=tint,inner sep=2.2pt},
+ s/.style={draw=blue,thick},
+ d/.style={draw=green,very thick,double=white,double distance=2.8pt}]
+ \foreach \i/\y in {0/1,1/-1} {
+   \node[v,label=left:$A_{\i}$] (a\i) at (0,\y) {};
+   \node[v,label=right:$B_{\i}$] (b\i) at (8,\y) {};
+ }
+ \draw[d] (a0) -- (a1);
+ \draw[d] (b0) -- (b1);
+ \foreach \i/\j in {0/0,0/1,1/0,1/1} {
+  \foreach \x/\l in {1/u,2/v,6/w,7/z} {
+   \pgfmathsetmacro{\h}{(1-2*\i)*(1-\x/8)+(1-2*\j)*\x/8}
+   \node[w] (\l\i\j) at (\x,\h) {};
+  }
+  \draw[s] (a\i) -- (u\i\j);
+  \draw[d] (u\i\j) -- (v\i\j);
+  \draw[s,preaction={draw=white,line width=3pt}] (v\i\j) -- (w\i\j);
+  \draw[d] (w\i\j) -- (z\i\j);
+  \draw[s] (z\i\j) -- (b\j);
+ }
+\end{tikzpicture}
+
+{\small The four chains for $k=2$. Only the circles represent vertices.}
+\end{center}
+Give each edge its own point. Form one row at each vertex using
+the points of its incident edges. Add a fresh private point at every
+internal vertex to give size four. The rows form a packing since
+no multiplicity exceeds two.
+
+Suppose (1) holds. Each double edge requires one of its endpoints
+to use both places of $D$ on that edge. Choose such an endpoint for
+the $A$ pair and one for the $B$ pair. On the chain joining the two
+chosen vertices, neither can pay a simple edge with $D$. Each of its
+$k$ internal pairs can pay at most one simple edge. This leaves one
+of the $k+1$ simple edges unpaid, contradicting (1).
+
+\heading{Expansion}
+Take $s>0$ vertices, including $r$ original vertices, with $b$ edges
+leaving the set, counted with multiplicity. There are $(3s+r-b)/2$
+internal edges. Their points are counted twice in the rows, so the
+union has size
+\[
+                    4s-\frac{3s+r-b}{2}=\frac{5s-r+b}{2}.
+\]
+If no entire chain including both endpoints is selected, then $b\ge
+2r$. From each selected original vertex follow both incident chains
+to their first cut edges. These edges are distinct, since two selected
+endpoints of an incomplete chain encounter different cuts. Otherwise
+$s\ge2k+2$. In either case, using $r\le4$, the union has at least
+$(5/2-1/(k+1))s$ points. Take $k$ sufficiently large.\hfill$\square$
+
+The sharpness concerns (1) alone. The examples, taken as families in
+their own right, are packings and have $\tau=\nu$.
+
+\newsec{4}{Four singles}
+\heading{Theorem 3}
+For four singles a union of size at least nine suffices for (1), and
+therefore for $\tau\le3m$ when $m=\nu$. Eight points can fail to
+give (1), as shown in Section~9.
+
+\heading{Proof}
+At most three singles always satisfy (1)~\cite[Section~2]{rep}.
+For three, order them cyclically and take two representatives outside
+the next single. For two take two outside each other. Thus we can
+finish after any deletion in Section~2. If no deletion is available,
+the same incidence count gives at most ten points. Equality is
+handled by the cubic multigraph argument.
+
+For nine points label the rows $0,1,2,3$ and let $n_j$ count
+points occurring $j$ times. Counting points and incidences gives
+$n_1=2+n_3+2n_4\le4$. Relabel so that the first $n_1$ rows have
+private points. In the table, $P$ lists the row sets of points used
+three or four times. The column $L$ gives the numbers of points
+used exactly on the pairs $01,02,03,12,13,23$, in that order.
+The last two columns give the rows and choices satisfying (1).
+In these columns the digits name ground points.
+\begin{center}\small
+\begin{tabular}{@{}cclll@{}}\toprule
+$n_1$ & $P$ & $L$ & $U_0,U_1,U_2,U_3$ & $e_0,e_1,e_2,e_3$\\ \midrule
+2 & ---     & 012211 & 0234, 1567, 2568, 3478 & 02, 17, 56, 34\\
+2 & ---     & 102202 & 0234, 1256, 5678, 3478 & 02, 15, 78, 34\\
+2 & ---     & 111112 & 0234, 1256, 3578, 4678 & 02, 15, 37, 46\\
+3 & 012     & 101012 & 0348, 1358, 2678, 4567 & 03, 15, 28, 46\\
+3 & 013     & 011111 & 0348, 1568, 2357, 4678 & 03, 15, 27, 46\\
+3 & 013     & 101102 & 0348, 1358, 2567, 4678 & 03, 15, 26, 48\\
+4 & 012,012 & 001011 & 0478, 1578, 2678, 3456 & 04, 15, 27, 36\\
+4 & 012,013 & 001101 & 0478, 1578, 2567, 3468 & 04, 18, 25, 36\\
+4 & 0123    & 101101 & 0458, 1468, 2678, 3578 & 04, 16, 27, 35\\ \bottomrule
+\end{tabular}
+\end{center}
+To see exhaustiveness, view $L$ as edge multiplicities. With $n_1=2$
+the degrees are $3,3,4,4$, so $L=(p,q,r,r,q,p+1)$ with $p+q+r=3$.
+We may take $q\le r$ and every entry is at most two, giving three
+lines. With $P=012$ the degrees are $2,2,2,4$, forcing one edge among
+the first three vertices. With $P=013$ the degrees are $2,2,3,3$,
+giving the displayed form for $L$ with $p+q+r=2$ and $p,q,r\le1$,
+since these pairs already share a point from $P$ or have the same
+multiplicity as one that does. We may again take $q\le r$.
+
+Two equal triples in $P$ force a star at the omitted index. Two
+different triples saturate their common pair, leaving degrees
+$1,1,2,2$ with the first two vertices nonadjacent. This gives a path.
+A fourfold point leaves a simple cycle. These are the last three
+lines.\hfill$\square$
+\newsec{5}{A test allowing reciprocal rows}
+Return to an arbitrary number of singles. Choose pairwise disjoint
+$e_i\subset U_i$ of size two, as in Section~1.
+
+\heading{Initial payment}
+Buy the faces $D_i+c$ for both $c\in e_i$ at every single, writing
+$+$ for adjoining a point. Set aside the covered rows and all rows
+blocking a paired position. The latter will be covered separately.
+Call the other rows \emph{pending}. A pending row touching no
+single can be added to the singles together with one avoiding
+choice at each pair, giving a packing of size $m+1$.
+
+Write $D_i=\{x,y\}$. Every pending row touching $U_i$ has one of
+the two forms
+\[
+             e_i+x+u,\qquad e_i+y+v,\qquad u,v\notin U_i.
+\]
+A pending row touching two singles must therefore equal $e_i\cup
+e_j$ for reciprocal indices, and cannot touch a third. Conversely
+every row in $\E$ is pending. Indeed it touches the indicated
+singles through faces containing their respective $e$ sets. An
+initial payment of a third single would require a point of its
+disjoint $e$ set. These are the rows set aside in the earlier
+covering theorem~\refs. Call each remaining pending row with just
+one single a \emph{local row} of that single.
+
+\heading{Compatibility}
+Two pending rows have a \emph{witness} when some paired position
+has one end touching the first and the other touching the second.
+Call the rows compatible if they touch each other or have a witness.
+
+\heading{Theorem 4}
+Suppose every pending row can be assigned to one of the singles
+it touches, with the rows assigned to each single pairwise
+compatible. One can construct either a packing of size $m+1$ or
+a cover of $\F$ by at most $3m$ faces. In particular
+$\tau\le 3m$ if $m=\nu$.
+
+\heading{Two small tests}
+Use singles $U=0123$, $V=0145$ with representatives $02,14$ and
+add $X=0124$, writing sets by their digits. Complete each family by
+the two local rows and the paired position in one line.
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}\toprule
+$T$ at $U$ & $S$ at $V$ & Pair & Assignment for $X$ \\ \midrule
+0236 & 1457 & 0248, 0268 & $U$ only \\
+0235 & 1456 & 0256, 1256 & Neither end \\ \bottomrule
+\end{tabular}
+\end{center}
+The witness is for $X,T$ in the first line and $T,S$ in the second.
+Both products are maximum. A packing of four would need
+$X,T,S$ and an end avoiding all three, since $U,T$ touch and
+$V,S$ touch. The second line illustrates the scope
+of the sufficient condition.
+
+\newsec{6}{The test and the payment argument}
+\heading{Testing compatibility}
+For fixed representatives the condition can be tested by 2-SAT.
+Local rows have a fixed assignment. For each row in $\E$ use a
+Boolean variable specifying one of its two choices. An incompatible
+pair at a single forbids the conjunction of the two assignments
+there. This gives clauses of size at most two, with the empty
+clause allowed. If two local rows of the same single are
+incompatible they can replace their single and we can make an
+avoiding choice at every pair, giving $m+1$ rows. Thus when $m=\nu$
+and $\E$ is empty, the forced assignment satisfies Theorem~4.
+
+\heading{Proof of Theorem 4}
+The following proof adapts~\cite[Sections~4--11]{rep}. The new
+points are the use of compatibility to supply witnesses and the
+locality check in Section~7.1. We also give a direct payment
+calculation for two different uses of the same additional pair.
+
+\heading{Lists and witnesses}
+Place each assigned row on its list at its assigned single only.
+At $U_i$ the two lists consist of the tips $u,v$ in Section~5.
+For each unordered pair of distinct tips occurring on opposite
+lists, take one such occurrence and request a payment $e_i+u$ or
+$e_i+v$. The corresponding rows avoid each other. In place of
+the one-single insertion in~\cite[Section~5]{rep}, compatibility
+supplies a witness directly.
+
+Write the ends of the witness as $H+p,H+q$ with common triple $H$.
+It has one of the following forms.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Form & $H$ & $\{p,q\}$ \\ \midrule
+I & $e_i+z$, $z\notin U_i\cup\{u,v\}$ & $\{u,v\}$\\
+II & $\{a,u,v\}$, $a\in e_i$ & $D_i$\\ \bottomrule
+\end{tabular}
+\end{center}
+Each end contains two points of $U_i$ and its assigned tip, since
+it avoids $U_i$. Neither assigned row touches both ends. If $p,q$
+are outside $U_i$, its two points in $H$ must be $e_i$ and $p,q$
+are the two tips. Otherwise $p,q$ are both inside and $H$ contains
+the two tips. The point of $U_i$ in $H$ lies in $e_i$, forcing
+$\{p,q\}=D_i$. Prefer form I whenever available. A fixed paired
+position can receive only one request per single, since both the
+form and the unordered pair of tips are determined there.
+
+\heading{Routine payments}
+Buy $H$ at each pair. The other blockers are among the three rows
+$Q_h=(H\om\{h\})+p+q$ for $h\in H$. A prescribed face
+$(H\om\{h\})+p$ or $(H\om\{h\})+q$ covers $Q_h$ and one more
+face suffices for the other two. Form I allows such a prescription
+and uses two points of $H$, so only one form I request is possible.
+For form II the initial face $D_i+a$ covers both $Q_h$ with $h\ne a$.
+This leaves one arbitrary payment, or two if two different singles
+request in form II, since their points $a$ are distinct. If both
+forms occur, form II must use the third point $z$ of form I, and
+the form I payment covers $Q_z$. One payment remains for form II.
+Thus a pair with at most two requests can meet them all.
+
+\newsec{7.1}{The three-request case}
+A pair receiving three requests must receive them all in form II.
+The three singles have a common $D_i=\{p,q\}$ and the triple $H$
+draws one point from each of their representative sets. No other
+single can request a payment there.
+
+\heading{Locality at the insertion}
+All six assigned rows giving these three requests are genuine local
+rows. For example, take one at $i$ of the form
+\[
+                     e_i+p+b,\qquad b\in e_j,
+\]
+where $j$ is another of the three. If it touched any other single,
+that single's representative set would have to be $\{p,b\}$. Since
+$b\in e_j$ and the representative sets are disjoint, this would be
+$e_j$. Yet $p\in D_j$. Thus a row assigned from $\E$ never occurs in
+a three-request insertion.
+
+\heading{Paying several pairs together}
+Write $U,V,W$ for singles with the same $D=\{i,j\}$, now using
+$i,j$ as point names. Denote their representative sets by
+\[
+            e_U=uu',\qquad e_V=vv',\qquad e_W=ww',
+\]
+writing sets by juxtaposition. Consider the class of all paired
+positions with ends $H+i,H+j$ where $H$ takes one point from each
+of these three sets. Each such pair has all three $Q_h$ covered by
+the initial payments, leaving two arbitrary payments after buying
+$H$. Only these three singles can request anything at the pair.
+Distinct classes have disjoint positions, by disjointness of the
+representatives.
+
+If there are at least three positions, six payments suffice.
+At $U$ buy $e_U+v$ and $e_U+v'$, since each possible request
+there uses a point of $e_V$. Proceed cyclically at $V,W$.
+
+Distinct common triples in the class agree in at most one point,
+since the ends containing $i$ must avoid each other. When there
+are exactly two positions and their common triples agree in one
+point, name the triples $uvw$ and $u'v'w$. Buy $e_U+w$ and
+$e_V+w$, leaving two payments for the requests at $W$.
+
+In every remaining class there is just one position, or there are
+two with disjoint common triples. Call a position in such a class
+\emph{isolated}. The only difficulty left is an isolated position
+with three requests. We handle each by an insertion and then check
+the compatibility of all the resulting payments.
+
+\newsec{7.2}{Replacing three rows by four}
+Take an isolated position with common triple $uvw$ and three
+requests. Call $u,v,w$ the anchors of $U,V,W$ respectively.
+At each anchor the other two points
+occur as tips, one on list $i$ and one on list $j$. For some two
+anchors the lists used for each other differ. Otherwise the three
+uses of list $i$ would come in pairs. Relabel to obtain four rows
+assigned at $U$ and $V$ respectively,
+\[
+           A=juu'v,\quad A'=iuu'w,\quad
+           B=jvv'w,\quad B'=ivv'u.
+\]
+These rows are mutually avoiding by inspection. Each touches only
+its own single by Section~7.1. The original pair is the only witness
+for $A,A'$ or for $B,B'$ separately. A form I alternative would
+have been preferred, and two form II witnesses for fixed tips would
+have ends sharing those tips and $i$.
+
+Replace $U,V$ and the original pair's chosen row by the four rows.
+Either a packing of size $m+1$ results by a suitable choice in every
+other pair, or another pair loses both ends, one to a row at $U$
+and one to a row at $V$. No individual row blocks a pair.
+Each of the four rows already shares two faces with its single and
+the original pair. The remaining faces and the possible additional
+pairs are as follows.
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}\toprule
+Row & First & Second \\ \midrule
+$A$ & $ju'v$ & $uu'v$\\
+$A'$ & $iu'w$ & $uu'w$\\
+$B$ & $jv'w$ & $vv'w$\\
+$B'$ & $iv'u$ & $vv'u$\\ \bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}ccc@{}}\toprule
+Rows & Common triple & Added points \\ \midrule
+$A,B'$ & $uvz$ & $u',v'$\\
+$A,B$ & $vv'u'$ & $u,w$\\
+$A',B'$ & $uu'v'$ & $v,w$\\
+$A',B$ & $u'v'w$ & $i$ or $u$, $j$ or $v$\\ \bottomrule
+\end{tabular}
+\end{center}
+Here $z$ is outside $\{i,j,u,u',v,v',w\}$. Two faces on opposite
+ends use at most five points. If they share just one point, each
+end extends its face by one point from the other face.
+
+For $A,B'$ the first face of $A$ cannot extend by $u$ or $i$,
+as this touches $U$, nor by $v'$, as this touches $V$. The first
+face of $B'$ is similarly excluded. The second faces share $u,v$,
+forcing the first line since neither row touches both ends.
+For $A,B$ the first face of $A$ cannot extend by $w$ or $v'$,
+and its second face misses the first of $B$. With both second faces,
+avoidance of the original ends forces the extensions $v',u'$
+respectively. The case $A',B'$ is symmetric.
+For $A',B$ the faces meet only at $w$. The extension at $A'$ can
+use neither $j$ nor $v$, as this touches $U$ or an original end.
+Thus it uses $v'$, and similarly the extension at $B$ uses $u'$.
+
+\newsec{7.3}{Simultaneous payments}
+The middle two lines of the table would be form I witnesses at
+$V,U$ respectively. In the last line the option $i,j$ would give a
+second position in the class agreeing at $w$, contradicting isolation.
+
+\heading{The two uses}
+In the first line prescribe $e_U+v$ at the additional pair.
+Call this use 1. In the last line at least one of $u,v$ is an added
+point. Prescribe $e_U+w$ if $u$ is added, or $e_V+w$ otherwise.
+Call this use 2. Both are allowed prescriptions by Section~6.
+Each handles one original request, leaving at most two at the
+isolated pair.
+
+\heading{Ordinary requests}
+Neither use allows a form I request, since the common triple
+contains no complete representative set. For use 1 a form II
+request must use $z$, since $u,v$ belong to singles with $D=ij$.
+Its single therefore already paid $zu'v'$. The exceptional row
+left is $uvu'v'$, covered by $e_U+v$. This leaves one payment for
+that form II request. In use 2 no form II request is possible,
+since each point of the common triple belongs to one of the
+three singles with $D=ij$. For the same reasons no additional
+pair belongs to a class paid jointly in Section~7.1.
+
+\heading{Multiple uses}
+In use 1 the added points $u',v'$ identify the singles $U,V$
+and thus their mates $u,v$ and the set $D=ij$. Two original pairs
+with added points $i,j$ cannot both have common triples containing
+$u,v$. A position is therefore needed in use 1 at most once.
+
+In use 2 the common triple determines the three singles and their
+common $D$. If both added points lie outside $D$ they identify
+$u,v$ and hence $w$. If only one lies outside $D$, say $u$, the
+two candidate original triples are $uvw$ and $uv'w'$. Both would
+be in the same class and agree at $u$, precluding isolation.
+So a position is needed in use 2 at most once.
+
+Even if both uses were assigned to the same position, the costs
+would fit. In use 1 notation the position has common triple $uvz$
+and added points $u',v'$. Use 2 identifies the same $U,V$ from
+$u,v$, so its original common triple is $u'v'z$. That triple
+is already paid, covering two exceptional rows. The third,
+$uvu'v'$, is covered by the use 1 prescription. Use 2 excludes
+any ordinary request.
+
+\heading{Conclusion}
+All requests and blockers are now paid within three faces per
+paired position. Remove each paid tip from both lists at its single.
+If one list is empty, one face covers the other direction. Otherwise
+both have the same sole surviving tip $u$ and $e_i+u$ suffices.
+Together with the initial payments this uses at most three faces
+per single. This proves Theorem~4.\hfill$\square$
+
+\newsec{8}{Paths and the cost of incompatible assignments}
+Join reciprocal indices. Every vertex has degree at most two since
+$D_i$ contains a different point for each neighbor~\cite[Section~3]{rep}.
+
+\heading{Lemma 5}
+The representatives can be changed so that this graph is a union
+of paths and isolated vertices.
+
+\heading{Proof}
+Take a cycle of length $r\ge3$, numbering its vertices modulo $r$.
+Each $D_i$ consists of one point from each neighboring representative
+set. Replace the representatives on the cycle by
+\[
+                         e'_i=U_i\om U_{i+1}.
+\]
+Each of these two-sets takes the point of $e_i$ unused by $U_{i+1}$
+and the point of $e_{i-1}$ used by $U_i$. Thus the new representatives
+remain disjoint and use exactly the same union. No representative
+outside the cycle meets any of the cycle's singles. The cycle edges
+are gone. Nonadjacent cycle vertices can share points only from the
+representative sets of common neighbors, at most one point per such
+neighbor. Only the two opposite pairs on a four-cycle can therefore
+give new edges. This change replaces the cycle by isolated vertices
+and at most two disjoint edges.\hfill$\square$
+
+Use the new representatives and recompute the pending rows.
+The rows of $\E$ now correspond to edges of paths. Assume the
+packing enlargements of Sections~5--6 have been ruled out.
+At an end of an edge, call the assignment \emph{blocked} if a local
+row there is incompatible with its row in $\E$. Split each path of
+$\E$ into runs by cutting between consecutive edges whose rows have
+a witness. Different consecutive rows share just the representative
+two-set of their common vertex, so within a run they are incompatible.
+
+\heading{Theorem 6}
+In a run ordered from left to right, call $[i,j]$ bad if $i\le j$,
+edge $i$ is blocked at its left end and edge $j$ at its right end.
+An assignment as in Theorem~4 exists exactly when there are no bad
+intervals. If $\beta$ is the maximum number of pairwise edge-disjoint
+bad intervals over all runs, then $\tau\le3m+\beta$ when $m=\nu$.
+
+\heading{Proof}
+The word of assignments in each run must have all left choices before
+all right choices. A cut after $q$ edges works precisely if every edge
+blocked at its right end is at or before $q$ and every edge blocked
+at its left end is after $q$. This proves the equivalence.
+To meet all bad intervals in a run, select the last edge of one
+ending earliest, discard the intervals containing it and repeat.
+The intervals used for these choices are disjoint, so the total
+number of selected edges is $\beta$. Set their rows aside, apply
+Theorem~4 to the remaining family and pay one face for each row set
+aside. All product rows remain available.\hfill$\square$
+
+\newsec{9}{Consequences and examples}
+\heading{A single source of local rows}
+If each path component of $\E$ has local rows at at most one
+vertex, direct all its edges away from that vertex, or from any
+vertex if there is none. No bad interval occurs. For example,
+suppose every $s$ rows of a maximum packing have union of size at
+least $2s$ and at most one packing row has any private replacement,
+meaning an outside row touching just that packing row. Use the
+packing as a product of singles, choose disjoint representatives,
+and apply Lemma~5. This proves $\tau\le3\nu$.
+
+\heading{An insertion along a bad interval}
+At the two outer vertices choose local rows witnessing the blockages.
+The $r$ interval rows and the two local rows would replace $r+1$
+singles. The interval rows avoid each other, and each local row avoids
+all interval rows. At the adjacent edge this follows from incompatibility.
+Each other interval row misses the local row's representative two-set. Nonconsecutive
+interval rows are disjoint, so cannot touch opposite ends of one pair.
+Consequently a bad interval yields a larger packing unless the two
+local rows touch or two rows in this insertion with disjoint sets of
+single contacts have a witness. This gives another sufficient condition
+when both obstructions are absent. Earlier uses of paths with different
+packing data include~\cite{domains}.
+
+\heading{Separation from the empty-$\E$ test}
+On eight distinct points $a_i,b_i$ for $0\le i\le3$ take
+\[
+ U_i=\{b_i\}\cup\{a_j:j\ne i\},\qquad
+ X_i=\{b_0,b_i\}\cup\{a_j:j\ne0,i\}\quad(1\le i\le3),
+\]
+where all four $U_i$ are used. Add $2k$ fresh points $Z$, $k\ge2$,
+and all rows $\{a_1,a_2,x,y\}$ with distinct $x,y\in Z\cup\{b_0\}$.
+
+The added rows in a packing give a matching with at most $k$ edges.
+Using any $X_i$ excludes $U_0$ and the corresponding $U_i$. An added
+row using $b_0$ also excludes $U_0$. Thus the maximum packings are the
+four $U_i$ together with a perfect matching of $Z$. None can be
+changed in just one row, so every product of size $\nu$ has only
+singles. The contact graph of the family is connected and the
+multiplicities of faces are unbounded as $k$ grows.
+
+Disjoint representatives exist. On the four $U_i$ they must have
+the form $e_i=\{b_i,a_{\sigma(i)}\}$ for a fixed-point-free
+permutation $\sigma$. Choose $i$ outside $\{0,\sigma(0),\sigma^{-1}(0)\}$.
+Then $X_i=e_0\cup e_i$ is reciprocal, so $\E$ is never empty.
+Yet each row outside the packing touches at least two packing rows,
+and the first paragraph applies. The four $U_i$ alone also give the
+obstruction to (1) on eight points.
+
+\newsec{10}{Scope and verification}
+\heading{Erd\H{o}s--Sauer}
+For a simple triple system $G$ on $n$ points take $\F$ to be the
+four-sets with all four faces in $G$. Suppose in each component of
+the contact graph the hypotheses of Theorem~1, 3 or 4 hold for a
+product of maximum size in that component. Packings and covers add
+across components. Removing a minimum cover leaves a tetrahedron-free
+triple system, so
+\[
+      |G|-3\nu(\F)\le |G|-\tau(\F)\le\ex_3(n,K_4^{(3)}).
+\]
+Using each packed tetrahedron as one part and the remaining triples
+individually gives this case of Erd\H{o}s Problem~719, posed by
+Erd\H{o}s and Sauer~\cite{erdos}.
+
+\heading{Higher ranks}
+The link reduction of Davis and contributors~\cite{link} applies
+when the four-set base cases reached satisfy the component criterion.
+For a nonempty family of $k$-sets, $k>4$, choose a point in a row
+and remove it from the sets containing it to form its link. A maximum packing of size $p$ there
+and a cover of cost at most $(k-2)p$ let us buy the lifted cover
+and the $p$ packed link sets as faces. Each surviving row avoids
+the point and shares no face with any lifted packed row. A packing
+of survivors can thus be extended by $p$ rows. Induction on rank
+and family size gives the factor $k-1$.
+
+\heading{Checks}
+The written arguments are independent of computation. The
+supplementary Python checks enumerate the nine incidence types of
+Section~4, test representatives and the examples, and compare the
+interval criterion with exhaustive assignment on short runs.
+They include deliberately altered inputs. The Lean~4 files prove the
+cut criterion for arbitrary finite runs and check the nine choices,
+the two witness tables and the opposite-direction step. The
+\href{https://github.com/Javilop/erdos-719/tree/main/supplements/single-positions}{supplement}
+at \repo{} records the scope of each verification.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex (GPT-6) extensively in
+the mathematical research, testing, coding and preparation of the text.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H{o}s--Sauer}, 12 December 2026.
+\bibitem{erdos} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+\emph{Combinatorica} 1 (1981), 25--42, Section IV.3.
+\bibitem{rep} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-representatives/blob/f379fbeb2433a459df1ae091fd00ac8e3a438429/paper.pdf}{Disjoint representatives in products of four-sets}, 18 December 2026.
+\bibitem{domains} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-matching-domains/blob/72b103b0295c77f5f6db0e1fc8a272d706b299f7/paper.pdf}{Matching domains for packing and covering four-sets}, 18 December 2026.
+\bibitem{prod} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf}{Products of maximum packings of four-sets}, 18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
