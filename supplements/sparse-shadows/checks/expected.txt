@@ -1,0 +1,15 @@
+Order seven: 5812 certificates, 524288 graphs, 80 unexcluded labelled profiles.
+Order eight: 4347 profiles, 43320 direct reductions.
+Profiles by number of remaining edges: [4248, 52, 43, 4]
+Three-centre witnesses: 19 labellings.
+Negative controls rejected: 10
+Subcubic check on both possible prescribed degrees passed.
+Nine-point labellings checked: 30
+Additional negative controls rejected: 5
+Two degree-seven centres. k, h, first-link orbits, pairs, certificates
+4 4 169 34127 33
+4 5 293 194184 34
+4 6 169 59508 9
+5 5 128 156018 12
+5 6 128 86664 9
+6 6 41 27706 4

@@ -1,0 +1,4 @@
+'SparseShadows.Corners.subcubic' does not depend on any axioms
+'SparseShadows.Corners.sixCycle' does not depend on any axioms
+'SparseShadows.Corners.balanced' does not depend on any axioms
+'SparseShadows.Corners.nine' does not depend on any axioms

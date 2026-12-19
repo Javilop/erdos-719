@@ -1,0 +1,1052 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{blue}{HTML}{153D53}
+\definecolor{green}{HTML}{006254}
+\definecolor{tint}{HTML}{E8F4F2}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,citecolor=green]{hyperref}
+\hypersetup{pdftitle={A density bound for arbitrary families of triples},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.075}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\noindent{\color{green}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{blue}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{blue}A density bound for triples}
+\fancyfoot[L]{\small\color{blue}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\supplement}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/sparse-shadows}{supplement}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mad}{\operatorname{mad}}
+\newcommand{\om}{\mathbin{\setminus}}
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{blue}
+A density bound for arbitrary\\families of triples\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\smallskip
+\heading{Abstract}
+We prove the bound $\tau\le 2\nu$ for any family of triples whose
+pair shadow has maximum average degree at most $141/20$.
+For the family of all triangles in a graph this raises
+Puleo's density threshold from below seven to at most $7.05$.
+The theorem allows arbitrary omissions of triples, including ones that
+leave the entire shadow intact. A stronger local statement gives
+a test on forward links for the bound $\tau\le 3\nu$ on four-sets.
+The proof uses discharging, simultaneous packings at several points
+and finite checks with a separate certificate verifier.
+
+\sect{1}{The result}
+Let $\HH$ be a finite family of triples. A pair is a \emph{label}.
+Two triples \emph{touch} if they share a label, including when equal.
+A packing consists of mutually non-touching triples. Write $\nu$
+for its maximum size and $\tau$ for the least number of labels
+covering $\HH$ by inclusion. Its shadow $G$ is the graph of all labels
+in its triples, on the active points. Let $\mad(G)$ be the largest
+average degree of a nonempty subgraph, with value zero for an
+empty graph.
+
+\heading{Theorem 1}
+If $\HH\ne\varnothing$ and $G$ has average degree at most $141/20$,
+there is a nonempty packing $P$ and a set of at most $2|P|$ labels
+covering all triples touching $P$. Consequently,
+\[
+                    \mad(G)\le141/20\quad\Longrightarrow\quad \tau\le 2\nu .
+\]
+
+Call the local conclusion a \emph{reduction}. To see the consequence,
+remove all triples touching $P$. The shadow of the rest is a subgraph
+of $G$. Continue until no triples remain. The packings combine and
+the sum of the cover sizes is at most twice their combined size.
+
+\heading{Context}
+Aharoni and Zerbib~\cite[Conjecture~1.2]{az} ask for the inequality
+for all families of triples. Puleo~\cite[Theorem~1.2]{puleo} proves it
+for all triangles of a graph of maximum average degree below seven.
+His reductions and discharging strategy motivate our proof. Missing
+triples affect both the available packings and the graphs at pairs
+of adjacent points. We keep track of the actual triples in each link.
+
+\newsec{2}{Local reductions}
+We argue throughout Sections 2--17.1 under the hypothesis that
+$\HH\ne\varnothing$ admits no reduction. Write $d(x)$ for the
+degree of $x$ in $G$. Its link $\Gamma_x$ has vertex set $N_G(x)$
+and edges $uv$ such that $xuv\in\HH$. We concatenate points to
+denote sets and write $x+J$ for adjoining $x$ to each member of $J$.
+
+\heading{Checking a local construction}
+Suppose every packed triple contains one of a specified set of
+centres. Pay every label of a packed triple with both ends outside
+the centres. Then any neighbour of the packing still to be checked
+must contain a centre. We use this sufficient condition even when
+some of the centres have common neighbours. It is the local
+accounting principle of~\cite[Definitions~2.1 and~4.2]{puleo}.
+
+\heading{Matching reductions}
+No link has a nonempty matching $J$ with at most $|J|$ vertices $C$
+meeting every edge outside $J$ incident to an end of $J$. Otherwise
+pack $x+J$ and pay $J$ and $x+C$, as in~\cite[Section~22]{tight}.
+
+Every nonempty independent set $I$ in such a link satisfies
+$|N(I)|>|I|$~\cite[Section~28]{tight}. Otherwise choose nonempty
+$I$ maximizing $|I|-|N(I)|\ge0$. Hall's theorem matches $N(I)$ into
+$I$, since if $S\subseteq N(I)$ had fewer than $|S|$ neighbours
+in $I$, removing these from $I$ would increase the difference.
+Paying $N(I)$ is then a matching reduction. For completeness, the
+matching criterion used here follows by starting at an unmatched
+point of the side to be saturated in a largest matching, following
+edges to the other side and returning along matched edges. An
+unmatched point reached there gives an augmenting path. Otherwise
+the reached points on the starting side outnumber their neighbours.
+
+\heading{Small orders}
+Every link has minimum degree at least two by expansion. A link of
+order three reduces by one edge and the remaining vertex. A graph
+on four vertices of minimum degree two has a perfect matching,
+after whose removal two vertices cover all other edges. Thus
+$d(x)\ge5$. At orders five and six the complement of the link is a
+matching, possibly empty. We include the details.
+
+For order five, if $p$ misses $q,r$, then $qr$ is an edge by
+expansion. Match $qr$ and an edge at $p$ and pay the two vertices
+outside $p,q,r$. This is a matching reduction.
+
+\newsec{3}{Two low points}
+At order six suppose $p$ has degree two. Its three non-neighbours
+form a triangle by expansion. If one of them meets a neighbour of
+$p$, match that pair, match $p$ to its other neighbour, and take
+the remaining triangle edge. Pay both neighbours of $p$ and the
+triangle vertex matched outside. Otherwise the triangle is isolated
+and reduces. If $p$ has degree three, its two non-neighbours are
+adjacent and some two of its neighbours are adjacent. Match those
+two edges and match $p$ to the remaining neighbour. Pay the three
+neighbours. This proves the claim of Section~2.
+
+Call a point \emph{low} if its degree in $G$ is five or six.
+\heading{Lemma 2}
+Low points are independent in $G$.
+
+\heading{Proof}
+Suppose $x,y$ are adjacent low points. Let $D=\{i:xyi\in\HH\}$,
+$A=\Gamma_x-y$, $B=\Gamma_y-x$. Both graphs have $D$ and at most
+one extra vertex, which is universal when present. The two extras
+may coincide. Put $k=|D|\in\{3,4,5\}$.
+
+Take edge-disjoint matchings $J\subseteq A$, $K\subseteq B$.
+Pack $x+J,y+K$, adding $xyt$ when specified, with $t\in D$ free
+in both. Pay $J,K,x+C,y+E$. Each choice below gives $C\cup E\supseteq D$
+and every edge surviving outside $C$ in $A$, or outside $E$ in $B$,
+belongs to $J\cup K$. This covers both stars.
+
+\heading{$k=3$}
+There are extras $z,w$. Choose different edges $e,f$ of $D$ in $A,B$
+respectively, from at least two choices each. Complete $e$ to $J$
+by matching $z$ to the remaining point, and similarly $f$ to $K$
+using $w$. Set $C=e,E=f$. The cost is eight for four triples.
+
+\heading{$k=4$, no extras}
+Each graph has at least two perfect matchings since its missing
+edges extend to a perfect matching of the complete graph. Take
+different perfect matchings $J,K$. The remaining edges of the
+complete graph form a third perfect matching. Partition $D$ into
+$C,E$ with one end of each remaining edge in each part. Again the
+cost is eight for four triples.
+
+\newsec{4}{Three common neighbours}
+\heading{End of the proof of Lemma 2}
+If $k=4$ and some extra is present, let $z$ be an extra of
+$A$ by symmetry. Choose $t\in D$ and include
+$xyt$. Take a perfect matching $J$ of $A-t$, say $e,zi$ with
+$e\subset D$. Choose an edge $f\ne e$ inside $D\om\{t\}$ in $B$.
+If there is an extra $w$ in $B$ take $K=\{f,wj\}$, matching $w$
+to the remaining point $j\ne i$. Otherwise take $K=\{f\}$. Put
+$C=D\om\{i\}$. Take $E=D\om\{j\}$ when there is $w$, and
+$E=D\om e$ otherwise, using the paid edge $e$. This costs ten
+for five triples or eight for four.
+
+If $k=5$ there are no extras. Choose $t\in D$, include $xyt$ and
+take different perfect matchings $J,K$ over $D\om\{t\}$. For
+$J=\{e,f\}$ use $C=D\om e,E=D\om f$. This costs ten for five.
+All cases contradict the absence of a reduction.\hfill$\square$
+
+\heading{Lemma 3}
+Three low points have at most two common neighbours in $G$.
+
+\heading{Proof}
+Suppose $x_1,x_2,x_3$ have common neighbours $D=\{u,v,w\}$.
+Let $A_i=\Gamma_{x_i}$ and $O_i=V(A_i)\om D$, of size two or
+three. By Lemma~2 no triple contains two of the $x_i$.
+
+It is enough to find edge-disjoint matchings $J_i$ in the $A_i$,
+of size $\lfloor |V(A_i)|/2\rfloor$, whose union pays all present
+edges on a common three-set $T$. Pack the $x_i+J_i$ and buy the
+matchings and the pairs $x_i+(V(A_i)\om T)$. This costs exactly
+two per packed triple and covers all three stars.
+
+First suppose each edge of $D$ occurs in at least one $A_i$. Assign
+distinct present edges $e_i$ in $D$ to the three links by Hall's
+theorem. Each link has at least two choices and together they have
+three. Extend $e_i$ by matching the remaining point of $D$ to $O_i$.
+Such crossing edges cannot coincide. For $|O_i|=3$, take a perfect
+matching of the four points left by $e_i$. There are at least two
+choices, with different edges internal to $O_i$. By Hall we can make
+the internal edges distinct unless all three internal lists are the
+same two edges. In the successful case use $T=D$.
+
+\newsec{5}{Completing the common-neighbour argument}
+In the exceptional case the three sets $O_i$ are the same, since
+two different edges on a triple determine it. All three links are
+on the same six points. Extend the missing edges of the first link
+to a perfect matching and include it in a factorization of the
+complete graph into five perfect matchings. Such a factorization
+is obtained by rotating the pairs $\infty0,14,23$ modulo five,
+then renaming the points. The first link contains at least four
+whole factors, and each other link contains at least two, as it
+misses at most three edges. Choose different factors $J_i$ in
+the three links. The two unused factors form a six-cycle since
+they are edge-disjoint perfect matchings. Either parity class of
+that cycle gives the required triple $T$.
+
+It remains to consider a pair $uv$ missing in all three links. Take
+$uw,vw$ in $A_1,A_2$ respectively and extend by $vp,uq$ with
+$p\in O_1,q\in O_2$ and an internal edge in $O_i$ when $|O_i|=3$.
+We can arrange $p\ne q$ with different internal edges. Indeed there
+are at least two choices of partner on each side. With two outside
+points both are available as $uv$ is already missing, and with three
+there are at least two perfect matchings of the four remaining
+points. Among two choices on each side, at most two combinations
+have $p=q$. If the two $O_i$ are equal triples, this suffices. If
+they are different triples, at most one more combination repeats
+an internal edge.
+
+In $A_3$ match all of $O_3$ into $D$ avoiding $vp,uq$. Each point
+of $D$ loses at most one possible partner since $u,v$ already miss
+each other. No point of $O_3$ is isolated since $p\ne q$. For
+$|O_3|=3$ this gives Hall's condition on the $D$ side by minimum
+degree two there. For $|O_3|=2$ it gives Hall's condition on the
+$O_3$ side since every point of $D$ has a neighbour. Again $T=D$
+works. This proves Lemma~3.\hfill$\square$
+
+\heading{A further restriction}
+Two low neighbours of $y$ of degree three in $\Gamma_y$ have at
+most one common neighbour in that link. Otherwise let $p,q$ be two
+such neighbours. Each $\Gamma_{x_i}$ has order five and just one
+non-neighbour $z_i$ of $y$. Use $J_1=\{yp,z_1q\}$ and
+$J_2=\{yq,z_2p\}$. These matchings are disjoint. They cover all
+present pairs on $yqz_1$ in the first link and $ypz_2$ in the
+second. Paying also the two complementary spokes at each centre
+gives the same reduction as in Lemma~3.
+
+\newsec{6}{A point of degree eight}
+\heading{Lemma 4}
+If $d(y)=8$, then $y$ has at most two low neighbours.
+
+\heading{Proof}
+The low neighbours are independent in $\Gamma_y$, so by expansion
+there can be at most three. Suppose there are three $x_1,x_2,x_3$.
+Let $W$ be the other five neighbours of $y$, identified with
+$0,1,2,3,4$. Put $S_i=N_{\Gamma_y}(x_i)\subseteq W$. Each size is
+three, four or five by the form of $\Gamma_{x_i}$. The triple
+intersection has size at most one by Lemma~3 since $y$ is another
+common neighbour in $G$. Two sets of size three meet in exactly one
+point by Section~5.
+
+Up to renaming and reordering this gives four systems
+\[
+\begin{array}{ll}
+ (012,034,01234), & (012,034,0123),\\
+ (012,034,1234), & (012,1234,0234).
+\end{array}
+\]
+Three sets of size three would use at least six points. Three sets
+of size at least four have two common points. With just one set of
+size three the other two must omit distinct points of that set. With
+two sets of size three the last set omits their common point,
+another point, or nothing.
+
+Write $A_i=\Gamma_{x_i}-y$ with vertex set $V_i$ of size $n_i=4$
+or $5$. It has $S_i$ and possibly an extra point universal in $A_i$.
+The graph $\Gamma_y[W]$ has an edge by expansion. We use the
+finite check below to choose such an edge $e$, distinct points
+$t_i\in S_i\om e$, pairwise edge-disjoint matchings $J_i$ of
+size $n_i-3$ in $A_i-t_i$ avoiding $e$, a point $q\in W$ and
+an edge $f_i\in J_i$ with $q\notin f_i\cap S_i$.
+
+Pack $y+e$, the three $yx_it_i$ and all $x_i+J_i$. Pay
+\[
+ \{e\}\cup\bigcup_i J_i,\qquad
+ y+(W\om\{q\}),\qquad x_i+(V_i\om f_i)\quad(1\le i\le3).
+\]
+The only mixed triple at $x_i,y$ possibly unpaid at $y$ uses $q$
+and is then paid at $x_i$. Each pair inside $W$ meets $W\om\{q\}$.
+In $A_i$ the only edge left by the spokes is $f_i$, already paid.
+This covers all four stars for $2(4+\sum_i |J_i|)$ labels.
+
+\newsec{7}{The finite check at degree eight}
+To enumerate the $A_i$, take each possible extra point in
+$W\om S_i$, a previously named extra outside $W$, or a new point.
+Allow an absent extra when $|S_i|$ itself is four or five. Keep
+only orders $n_i=4,5$. Complete the missing edges in $S_i$ to
+a matching of size $\lfloor |S_i|/2\rfloor$. This last convention
+only restricts the choice of packing. We checked coverage even
+with every pair restored inside $V_i$.
+
+For each choice and each pair $e\subset W$, try every bijection
+from the three indices onto $W\om e$ with $t_i\in S_i$. For these
+$t_i$ try every allowed triple of matchings. A $J_i$ with two
+edges allows every $q$, since one of its edges avoids $q$. A
+$J_i$ of one edge rules out just that edge's points in $S_i$.
+Accept when some $q\in W$ remains.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{4}{c}{Number of pairs $e$ failing the test}\\
+\cmidrule(lr){3-6}
+System in Section 6 & Choices & 0 & 1 & 2 & 3\\
+\midrule
+$012,034,01234$ & 1,350 & 1,350 & 0 & 0 & 0\\
+$012,034,0123$  & 999   & 999 & 0 & 0 & 0\\
+$012,034,1234$  & 999   & 995 & 4 & 0 & 0\\
+$012,1234,0234$ & 999   & 904 & 48 & 43 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the $43\,470$ tests, $43\,320$ give the construction directly.
+Every failed pair still admits a bijection as above. If every
+actual edge of $\Gamma_y[W]$ fails, there are at most three such
+edges on five points. We can choose one, $e$, leaving the rest
+covered by one point. Indeed among three edges some two meet.
+Then $e$ and the three $x_it_i$ are a perfect matching of
+$\Gamma_y$. The three $x_i$ and the point covering the remaining
+edges give a matching reduction. This contradiction proves
+Lemma~4.\hfill$\square$
+
+The table is a finite step of the proof. The code in the
+\supplement{} enumerates these choices and checks each successful
+packing against the triples allowed at the four centres. Section~18
+specifies the reproduction procedure.
+
+\newsec{8}{The link of a point of degree seven}
+Suppose $x$ is low, $d(y)=7$ and $xy\in E(G)$. As in Section~3
+write $D=\{i:xyi\in\HH\}$, $A=\Gamma_x-y$, $B=\Gamma_y-x$,
+$O=V(B)\om D$. The set $D$ has size $k=3,4$ or $5$. The graph
+$A$ has $D$ and possibly an extra vertex $z$, universal in $A$.
+Write $M$ for the matching of missing edges in $A[D]$.
+
+\heading{Lemma 5}
+Every pair between $D$ and $O$ is present in $B$. The following
+table gives all remaining possibilities. An absent $z$ is denoted
+by a dash. Write $L_j$ for a complete graph on $j$ vertices
+with a possibly empty matching removed. The letter $F$ denotes
+a perfect matching of $D$ containing $M$, possibly with $M$ empty.
+
+\begin{center}
+\small
+\begin{tabular}{crclllr}
+\toprule
+Case & $k$ & $z$ & $|M|$ & $B[D]$ & $B[O]$ & Count\\
+\midrule
+1 & 3 & outside $O$ & 0 & arbitrary & $L_3$ & 32\\
+2 & 3 & in $O$ & 0 & $L_3$ & star at $z$ & 4\\
+3 & 3 & outside $O$ & 1 & subset of $M$ & $L_3$ & 8\\
+4 & 4 & --- & 0 & $F$ or $L_4$ & empty & 13\\
+5 & 4 & --- & 1 or 2 & $F$ & empty & 2\\
+6 & 4 & outside $O$ & 0 & $L_4$ & arbitrary & 20\\
+7 & 4 & outside $O$ & 2 & $F$ & empty & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a star at $z$ on three vertices has exactly two edges.
+Counts refer to fixed names for $D,O,z$ and one canonical $M$
+per size. In case 5 there is one graph per size of $M$.
+
+\heading{Proof by certificates}
+Label $D$ by $0,\ldots,k-1$ and $O$ by $k,\ldots,5$. Set $z=k$
+when in $O$ and $z=6$ when outside. The missing edges are the
+first $|M|$ of $01,23$. This is possible by permuting $D$ and
+$O$ separately. For $k=3$ there is an extra vertex, for $k=4$
+it is optional and for $k=5$ it is absent. Thus there are
+$4+9+3=16$ labelled choices for $A$ and $2^{15}$ choices of $B$
+for each. All triples through $x$ or $y$ are specified by
+\[
+  \{xyi:i\in D\}\ \cup\ (x+E(A))\ \cup\ (y+E(B)).
+\]
+
+\newsec{9}{Checking a two-centre certificate}
+For each of the 16 choices, regard the first two parts of the
+display in Section~8 as fixed. There are 15 optional triples,
+one per possible edge of $B$. Each certificate consists of a packing
+$P$ of fixed or optional triples and a set $C$ of labels. Check that
+$P$ is nonempty, no label repeats in it, $|C|\le 2|P|$ and every
+packed label outside $x,y$ belongs to $C$. Also check that all
+fixed triples touching $P$ are covered, as are all members of $P$.
+
+Let $I$ be the optional triples in $P$ and $J$ the optional triples
+touching $P$ that are unpaid. The certificate gives a reduction
+whenever the chosen optional triples contain $I$ and avoid $J$.
+This follows directly from the rule for centres in Section~2.
+This is the interval check of Kandasamy~\cite[Lemma~2.5]{kan},
+applied to sets of triples with coverage required only on the
+touched neighbourhood. Mark all those choices. There are $5\,812$ certificates, with some
+applicable to every $A$ for a given $k$. The verifier marks choices
+by enumerating subsets of the free optional triples. Of
+$16\cdot 2^{15}=524\,288$ cases, 80 are unmarked and each satisfies
+the displayed table and the condition on $D,O$. This proves
+Lemma~5.\hfill$\square$
+
+\heading{Consequence}
+A point $y$ of degree seven has at most one low neighbour.
+Indeed, for two such neighbours $x,x'$ the second belongs to $O$
+for the first by Lemma~2. Completeness between $D$ and $O$ gives
+$D\subseteq D'$ and symmetrically equality. Their common size
+cannot be three by Section~5. It is four. Let $r$ be the remaining
+neighbour of $y$ outside $D,x,x'$. There is no edge $xr$ or $x'r$
+in $\Gamma_y$ by the definition of $D$.
+
+Choose distinct perfect matchings on $D$ in the links of $x,x',y$.
+If both low links are complete there, the table gives at least
+one choice at $y$, and we take the other two at $x,x'$. If some
+low link is incomplete on $D$, the link of $y$ there is the
+unique perfect matching containing the missing edges. The other
+two perfect matchings are available in both low links by the same
+table. Pack the two triples per centre given by these matchings.
+Pay the six pairs of $D$, the pairs $xy,x'y,yr$ and the possible
+$xz,x'z'$ to the extra vertices. These at most eleven labels cover
+all three stars and all other neighbours of the six triples,
+a contradiction.
+
+\newsec{10}{Degree-seven neighbours of a low point}
+Fix a low point $x$, let $K=N_G(x)$, and for this section write $M$
+for the matching of all missing edges of $\Gamma_x$. Call neighbours
+of $x$ of degree seven \emph{medium}.
+
+\heading{Lemma 6}
+For $d(x)=6$ there are at most two medium neighbours. For $d(x)=5$
+there is at most one, with a possible exception of two, in which
+case the other three neighbours all have degree at least ten.
+
+\heading{Proof}
+When $|K|=6$, cases 6 and 7 of Lemma~5 require a medium point $y$
+to miss a partner $z$ in $\Gamma_x$, with $yz$ absent even from
+$G$. Also $|M|=1$ or $3$. In the first case only the endpoints of
+that pair qualify. In the second, case 7 puts both other pairs
+of $M$ in $\Gamma_y$, hence in $G$. Their endpoints cannot be
+medium.
+
+Suppose $|K|=5$. For a medium $y$ put
+$R_y=N_G(y)\om (K\cup\{x\})$. Lemma~5 gives the following.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item In cases 2, 4 and 5, $|R_y|=2$, and $y$ is adjacent in $G$
+to the other four points of $K$. Every $ypr$ for $p\in K\om\{y\}$,
+$r\in R_y$ is present, and the triple $\{y\}\cup R_y$ is absent.
+In case 2 this uses both edges of the star at $z$.
+\item In cases 1 and 3, $|R_y|=3$. The partner of $y$ in $M$ is
+nonadjacent to $y$ in $G$. For the three remaining points $p$ of
+$K$ and every $r\in R_y$, the triple $ypr$ is present.
+\end{itemize}
+Thus if two medium points are adjacent in $G$, their sets $R_y$
+are equal. Every exterior point for one is an exterior point for
+the other and conversely.
+
+Suppose we have two medium points. Name $x=0$, write $K=12345$ as a set of digits
+and take $1,2$ medium. We give reductions for all cases except
+when $1,2$ are nonadjacent in $G$ with disjoint $R_1,R_2$.
+The data for the reductions on the next page use three centres
+$0,1,2$. A missing pair in $M$ only describes the link of $0$.
+Its status in the shadow will be stated separately when needed.
+
+\newsec{11}{Four three-centre constructions}
+\heading{A}
+If $R_1=R_2=67$ and $12\notin M$, then $M$ has at most one edge.
+Indeed, for two missing edges a medium point with a partner would
+give case 3 and three exterior points. At most one point of $K$
+would have no partner. Hence $M$ is empty or, after renaming,
+is $\{13\}$ or $\{35\}$.
+\heading{B}
+If $R_1=R_2=67$ and $12\in M$, case 2 gives $M=\{12\}$,
+and $12$ is present in $G$. In A and B the possible triples through
+$1,2$ avoiding $0$ lie in $K\cup\{6,7\}$ and cannot use $6,7$
+together.
+\heading{C}
+If $12\in E(G)$ and $|R_1|=3$, then $R_1=R_2=678$ and both
+points miss partners in $K$. Rename so $M=\{13,24\}$. Both
+these pairs are absent in $G$.
+\heading{D}
+If $12\notin E(G)$, then $M$ contains $12$ and possibly also
+$34$. When $R_1,R_2$ meet, write $R_1=678$, $R_2=89a$, with
+$a$ a point name. Allow identifications between $67$ and $9a$
+preserving the size of each triple of exterior points. For
+$i=1,2$ the triples through $i$ avoiding $0$ use the other two
+points from $\{3,4,5\}\cup R_i$.
+
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+Case & Packed triples, followed by paid pairs\\
+\midrule
+A & $012\ \ 034\ \ 146\ \ 157\ \ 237\ \ 256$\\
+  & $01\ 05\ 15\ 16\ 17\ 23\ 24\ 34\ 37\ 46\ 56\ 57$\\[2pt]
+B & $025\ \ 034\ \ 136\ \ 157\ \ 237\ \ 246$\\
+  & $01\ 02\ 05\ 12\ 15\ 25\ 34\ 36\ 37\ 46\ 47\ 57$\\[2pt]
+C & $012\ \ 034\ \ 146\ \ 158\ \ 237\ \ 256$\\
+  & $05\ 12\ 14\ 17\ 23\ 27\ 34\ 37\ 46\ 56\ 58\ 68$\\[2pt]
+D & $024\ \ 035\ \ 137\ \ 146\ \ 158\ \ 238\ \ 259$\\
+  & $03\ 05\ 14\ 16\ 17\ 2a\ 24\ 29\ 35\ 37\ 38\ 46\ 58\ 59$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each line, packed rows through $0$ avoid $M$ in their other
+pair, and all others are guaranteed by Section~10. Direct inspection
+gives no repeated label, pays all packed labels outside the centres,
+and covers every possible triple through a centre touching the
+packing. The checks include all seven identifications in D.
+
+\newsec{12}{Two points of degree seven}
+\heading{Completion of Lemma 6}
+The only remaining pair of medium points $1,2$ misses each other
+in $G$ and has disjoint exterior triples. There cannot be a third
+medium point since $M$ is a matching. Each of $3,4,5$ meets $0$,
+at least three points of $K$, and all six exterior points. Hence
+each has degree at least ten.\hfill$\square$
+
+From now on call all points of degree seven \emph{medium}, and
+those of degree at least eight \emph{high}.
+
+\heading{Lemma 7}
+If two medium points are in at least four triples together,
+they have a common high neighbour in $G$.
+
+\heading{Proof}
+Take the two points $x,y$. Put $D=\{i:xyi\in\HH\}$, $k=|D|\ge4$,
+$A=\Gamma_x-y$, $B=\Gamma_y-x$. Both graphs have order six.
+Their common points are the common neighbours of $x,y$ in $G$.
+Write $h$ for their number, with $6\ge h\ge k$. Suppose none
+is high. Then each common point has degree at most five in
+$A\cup B$, since it also meets $x,y$ in $G$.
+
+\heading{A six-cycle}
+Suppose $h=6$ and two points are universal in $A\cup B$.
+They have no neighbours in $G$ outside these eight points.
+If $A,B$ have edge-disjoint perfect matchings $J,K$, pack
+$x+J,y+K$. Their six pairs in $J,K$ form a cycle.
+Choose two consecutive points on it so that each of the
+two edges leaving this pair contains a universal point.
+For marked universal points $0$ and $i$ in cyclic order
+$012345$, take $01$ if $i=1,2$ and $12$ if $i=3$, reversing
+the order if necessary.
+
+Put the chosen pair with $x,y$ on one side of a balanced
+partition of the eight points. Buy the twelve pairs internal
+to the two sides. They cover every triple on these points.
+The only unpaid packed pairs away from $x,y$ are the two
+edges just specified. They cannot occur in a triple leaving
+the eight points. Neither can any pair through $x$ or $y$.
+This gives a reduction.
+
+\newsec{13}{The remaining pairs of links}
+For each $k,h$ let the common points be $0,\ldots,h-1$ and
+$D$ the first $k$ of them. The other points of $B$ are
+$h,\ldots,5$, and those of $A$ are $6,\ldots,11-h$.
+Use $8,9$ for $x,y$. Start with each of the $2^{15}$
+graphs on each side. Restore the other centre joined to $D$
+in each link and discard links with an isolated point or
+a matching reduction. For the latter test take every nonempty
+matching and every set of as many vertices, checking whether
+they cover all other edges incident to a matching endpoint.
+
+By symmetry assume $|E(A)|\ge|E(B)|$. For $A$ take one
+representative up to permutations within $D$, the remaining
+common points and the private points of $A$. Test all $B$.
+Remove the cases violating the degree bound of Section~12
+and those settled by the six-cycle argument.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $h$ & Orbits for $A$ & Pairs remaining & Certificates\\
+\midrule
+4 & 4 & 169 & 34,127 & 33\\
+4 & 5 & 293 & 194,184 & 34\\
+4 & 6 & 169 & 59,508 & 9\\
+5 & 5 & 128 & 156,018 & 12\\
+5 & 6 & 128 & 86,664 & 9\\
+6 & 6 & 41 & 27,706 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use the certificate test in Section~9, now fixing only
+$\{xyi:i\in D\}$ and allowing thirty optional triples,
+fifteen at each centre. Thus each packing with its cover
+requires certain edges on each side and forbids others on
+each side. Extend its validity by all permutations within
+the four classes of points and by exchanging the centres
+and their private points. For a given $A$ to which the
+certificate applies, mark all $B$ with the required edges
+and none of the forbidden ones. The $101$ checked certificates
+mark all $558\,207$ remaining pairs. This proves Lemma~7.
+\hfill$\square$
+
+\newsec{14}{High neighbours and degree nine}
+\heading{Lemma 8}
+Every medium point has a high neighbour. Every point
+of degree nine has at most three low neighbours.
+
+\heading{Proof}
+If a medium point $y$ has a low neighbour $u$, then $u$
+has at least three neighbours in $\Gamma_y$. They are
+neighbours of $u$ in $G$, so none is low and at most
+two are medium by Lemmas~2 and 6. This gives a high neighbour
+of $y$. Otherwise, if all neighbours of $y$ are medium, by
+Lemma~7 the maximum degree in $\Gamma_y$ is at most three.
+
+Here is a short proof excluding such a link of order seven.
+Compare~\cite[Lemma~3.1]{kan} for a stronger subcubic result.
+An independent triple $I$ in the link has all four other
+points as neighbours by expansion. Each must have at least
+two neighbours in $I$. Indeed if $p$ has just one, match it
+to that one. Strict expansion and Hall match the other two
+into the remaining three points. Buying those three gives
+a matching reduction.
+
+By parity and minimum degree two, take a point $a$ of
+degree two, with neighbours $b,c$. If the other four points
+induce a complete graph, $abc$ is an isolated triangle and
+reduces. Otherwise write them as $p,q,r,s$ with $pq$ absent.
+Apply the preceding paragraph to $apq$. Both $r,s$ meet
+both $p,q$, while each of $b,c$ meets $p$ or $q$. By the
+degree bound we can name them so $bp,cq$ are present.
+If $rs$ is present, match $ab,rs,cq$ and buy $c,p,q$.
+If $rs$ is absent, apply the same reasoning to $ars$ and
+name the points so $br,cs$ are present. Match $ab,pr,qs$
+and buy $c,p,r$. Both are matching reductions.
+
+For degree nine there are at most four low neighbours by
+expansion. If there are four, their sets $S_i$ of neighbours
+in the link are again on five points as in Section~6.
+As there, neither three sets of size three nor three sets
+of size at least four are possible. There must be two of each
+kind. The two larger sets must omit distinct points belonging
+to each of the two smaller sets, since triple intersections
+have size at most one. But the smaller sets have just one
+common point. This proves Lemma~8.\hfill$\square$
+
+\newsec{15}{Low points with one medium neighbour}
+For a low point $x$ of degree five with a unique medium
+neighbour $y$, let $B$ be the four other neighbours of $x$.
+They are high. Put $R=N_G(y)\om (B\cup\{x\})$. This set
+contains no low point by Section~9. Section~10 gives two types.
+
+\heading{Type I}
+Here $|R|=2$. The point $y$ sees all of $B$ and every $ybr$
+with $b\in B$, $r\in R$ is present. There is a perfect matching
+$P$ in $\Gamma_y[B]$ containing the missing pairs of
+$\Gamma_x[B]$. In case 2 of Lemma~5 the latter graph is
+complete and $\Gamma_y[B]$ is missing at most one edge.
+In cases 4 and 5 this follows directly from the table.
+In particular $B$ induces a complete graph in $G$.
+
+If $v\in B$ has degree eight and a second low neighbour,
+its neighbours are exactly the two lows, $B\om\{v\}$, $y$ and $R$.
+Thus it has at most three medium neighbours, each adjacent
+to all four high points of $B$.
+
+\heading{Type II}
+Here $|R|=3$. The one point $w\in B$ nonadjacent to $y$
+in $G$ is its missing partner in $\Gamma_x$. Put $D=B\om\{w\}$.
+All triples $ybr$ with $b\in D$, $r\in R$ are present.
+
+Every $v\in D$ sees $y,w$, at least one other point of $D$ and
+the three points of $R$. At least one $v\in D$ sees both other
+points of $D$ in $\Gamma_x$ since at most one edge is missing
+in this triple. Choose one such $v$ and call it the \emph{selected}
+neighbour of $x$. It has at least seven non-low neighbours,
+including three high ones.
+
+A point $v\in D$ of degree eight with two low neighbours
+sees exactly the six non-low neighbours listed above.
+If the selected neighbour has degree eight, it sees the
+seven just listed and has only $x$ as a low neighbour.
+In either situation all medium neighbours lie in
+$\{y\}\cup R$ and each sees at least the three high points of $D$.
+
+\newsec{16}{Shared high neighbours}
+\heading{Lemma 9}
+Two points of type I cannot share a neighbour of degree eight.
+
+\heading{Proof}
+Suppose $x,x'$ share such a neighbour $v$, and use
+primes for the data of $x'$. We have $y'\ne y$ by
+Section~9. The description of the eight neighbours of $v$
+forces $y'\in R$ and $y\in R'$. Consequently $y'$ meets
+all of $B$ and $y$ all of $B'$ by the guaranteed triples.
+Hence $|B\cap B'|\ge3$, since $y'$ has only one neighbour
+outside $B'\cup\{x',y\}$.
+
+Write $B=1234$. If $B'=B$, comparison at $v$ gives
+$R=\{y',5\}$, $R'=\{y,5\}$ for one more point $5$.
+Otherwise name the points so that
+\[
+           B'=1235,\qquad R=\{y',5\},\qquad R'=\{y,4\}.
+\]
+In either case $x,x',y,y'$ have all their neighbours in
+$S=\{x,x',y,y',1,2,3,4,5\}$.
+
+Keep the perfect matching $P$ of Section~15. Choose
+edge-disjoint perfect matchings $J$ in $\Gamma_x[B]$ and
+$K$ in $\Gamma_{x'}[B']$ as follows. If $B'=B$, choose $K$
+different from $P$ and take $J$ to be the third perfect
+matching. If $B'=1235$, take $J$ different from $P$ and
+then $K$ avoiding the one pair of $J$ in $123$. There are
+at least two choices before this restriction. In either
+case $\Gamma_x[B]$ contains both perfect matchings other
+than $P$.
+
+Rename $1,2,3$ so $P=\{14,23\}$ and $J=\{12,34\}$.
+The choices for $K$ are among
+\[
+             \{13,24\},\qquad \{13,25\},\qquad \{15,23\}.
+\]
+Pack the eight triples
+\[
+              x+J,\quad x'+K,\quad y14,\quad y53,\quad
+              y'45,\quad yy'2.
+\]
+They are present by the choices and Section~15, and
+no pair repeats. Pay the sixteen pairs internal to the two
+parts $\{x,x',y,y'\}$ and $12345$. This covers all triples
+on $S$ and pays every packed pair away from the four centres.
+Thus we have a reduction.\hfill$\square$
+
+\newsec{16.1}{Degree eight with two neighbours of degree five}
+Let $v$ have degree eight with two neighbours $x,x'$ of
+degree five. Neither low has two medium neighbours, by
+Lemma~6. We record two consequences for the degree sum.
+
+\heading{One point of type I}
+Suppose $x$ has type I and $v$ has three medium neighbours.
+Then all three points of $H=B\om\{v\}$ have degree at least nine.
+
+Indeed, the three medium neighbours of $v$ are $y$ and
+the two points of $R$. Its only high neighbours are the
+three points of $H$. By Lemma~9, $x'$ either has no medium
+neighbour or has type II.
+
+If $x'$ has no medium neighbour, the at least three neighbours
+of $v$ in $\Gamma_{x'}$ must be exactly $H$. The remaining
+neighbour $z$ of $x'$ other than $v$ and $H$ is high and
+outside $N_G(v)$. As $vz$ is missing in $\Gamma_{x'}$,
+$z$ sees all of $H$.
+
+Suppose $x'$ has type II, using primes for its data.
+If $v\in D'$, then $y'$ is a medium neighbour of $v$,
+different from $y$, so lies in $R$. It sees the whole
+of $B$. But $w'$ is a high neighbour of $v$ and thus
+in $B$, whereas $y'$ misses $w'$. Therefore $v=w'$.
+Now $D'=H$, since all three points of $D'$ meet $w'$
+and are high. Put $z=y'$, which is outside $N_G(v)$
+and sees all of $H$.
+
+In both cases each point of $H$ sees $x,x'$, the three
+other points of $B$, $y$, both points of $R$ and $z$.
+These are nine different neighbours.
+
+\heading{Neither point of type I}
+If $v$ belongs to the set $D$ of a type II neighbour,
+Section~15 gives at most four medium neighbours of $v$,
+each seeing at least three high points. Otherwise $v$
+has at most two medium neighbours. Indeed both $x,x'$
+then see at least three high points in $\Gamma_v$.
+With three or more medium neighbours of $v$ the two lows
+would both have degree three in $\Gamma_v$ with the
+same three neighbours, contrary to the last part of Section~5.
+
+\newsec{17}{The degree sum}
+Give each point $1\,200$ times its degree. Every high point
+sends units to each adjacent medium point according to the
+number of high neighbours of the recipient. Send $15$ for
+four or more, $20$ for three and $60$ for one or two.
+By Lemma~8 each medium point receives at least $60$.
+
+For a type I low point call a high neighbour \emph{restricted}
+if it has degree eight, a second low neighbour of degree five
+and three medium neighbours. Each high point sends the
+following amounts to its adjacent lows.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Recipient and sender condition & Units\\
+\midrule
+Degree six & 315\\
+Degree five with no medium neighbour & 492\\
+Degree five with two medium neighbours & 820\\
+Type I from degree at least nine & 630\\
+Type I from a restricted neighbour & 585\\
+Type I otherwise & 615\\
+Type II from its selected neighbour & 984\\
+Type II from any other high neighbour & 492\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Low points}
+By Lemmas~2 and 6 a point of degree six receives at least
+$4\cdot315=1\,260$. A point of degree five receives at least
+$2\,460$. This follows from
+\[
+     5\cdot492=3\cdot820=984+3\cdot492=4\cdot615=2\,460
+\]
+unless it has type I and a restricted neighbour. In that case
+Section~16.1 gives at least $585+3\cdot630=2\,475$.
+
+\heading{High points of degree eight}
+Such a sender has at most two low neighbours by Lemma~4.
+It cannot send $820$ by Lemma~6. If it sends $984$ it is the
+selected neighbour of a type II point. It then sends at most
+$984+4\cdot20=1\,064$ in total by Section~15.
+Otherwise, with at most one low neighbour the total is at most
+$615+7\cdot60=1\,035$.
+
+\newsec{17.1}{Checking the remaining transfers}
+For a sender of degree eight with two low neighbours, if one
+is of degree six, there are at least two high neighbours.
+Indeed in the link of the point of degree six the sender has
+at least four neighbours, at most two of which are medium.
+If the other low has type I, there are at most three medium
+neighbours each getting $15$ by Section~15, so the total is
+at most $315+615+45$. Otherwise it is at most $315+492+240$.
+
+For two low neighbours of degree five with one of type I,
+Section~15 and Lemma~9 give at most $585+492+45=1\,122$
+with three medium neighbours and $615+492+30=1\,137$ otherwise.
+With neither of type I, Section~16.1 gives at most
+$2\cdot492+\max(4\cdot20,2\cdot60)=1\,104$.
+All senders of degree eight thus retain more than $8\,460$.
+
+\heading{Degree nine}
+By Lemma~8 there are at most three low neighbours, none
+receiving $820$. In the absence of a payment of $984$ the
+total is at most $3\cdot630+6\cdot60=2\,250$. If there is
+such a payment, the sender has at least seven non-low
+neighbours, at least three of them high. Thus with $s\le2$
+low neighbours it sends at most $984s+60(6-s)\le2\,208$.
+
+\heading{Degree $d\ge10$}
+Write $s$ for the number of low neighbours, so $2s<d$ by
+expansion. Without a transfer of $984$ or $820$ the sender
+pays at most $630s+60(d-s)\le345d-285$. Otherwise $s\le d-7$.
+For $984$ this follows from Section~15. For $820$, Section~12
+gives six distinct exterior neighbours, none low by Section~9,
+and at least three other non-low neighbours in $K$.
+For $d=10,11$ the total is at most $984(d-7)+420$.
+For $d\ge12$ it is at most $984s+60(d-s)\le522d-462$.
+Each bound leaves strictly more than $8\,460$.
+
+All points finish with at least $8\,460$ units, strictly more
+for every high point. There is a high point since every medium
+or low point sees one. The average degree therefore exceeds
+$8\,460/1\,200=141/20$. This proves Theorem~1.\hfill$\square$
+
+
+\newsec{18}{Reproducing the finite steps}
+The \supplement{} at \repo{} contains the code and certificates.
+Run \texttt{bash verify.sh} in the article directory with
+Python 3.10 or later. No network access or external solver
+is needed.
+
+\heading{One low point and a point of degree seven}
+The verifier reads \texttt{degree7.cert} for Sections~8--9.
+The keys give $k$, the position of $z$ (absent, inside,
+outside) and the number of missing edges in $D$. A key
+giving $k$ alone applies to every such choice.
+The points $x,y$ are $7,8$ in that file.
+
+\heading{Two points of degree seven}
+The file \texttt{medium.cert} uses $8,9$ for the centres.
+The key is $kh$ as two digits, with names for the remaining
+points as in Section~13. In both files the key is followed
+by the packed triples, a slash and the paid pairs. The
+verification tests membership, disjointness, cost, coverage
+of the mandatory neighbourhood and payment of all packed
+pairs away from the centres. It derives the forbidden optional
+triples from the very same packing and cover. Section~13
+uses one bit per graph on the second side. Intersections of
+sets of these bits implement the tests for required and
+forbidden edges.
+
+\heading{Other checks}
+The programs enumerate the degree-eight table in Section~7,
+compare the four constructions of Section~11 to the article
+and check their nineteen labellings. They also check the
+subcubic step, the nine-point choices and fifteen negative
+controls.
+
+The Lean 4 files separately check the four constructions of
+Section~11, the two small matchings of Section~14, the
+six-cycle choice and the normalized packings and cover
+of Section~16. They prove the final degree-sum calculation
+for arbitrary lists satisfying the structural bounds.
+The other finite steps use the Python verifier.
+
+\newsec{19}{Forward links and four-sets}
+For a family of $k$-sets, a label is a $(k-1)$-set. Define packing,
+cover, $\nu$ and $\tau$ as before. Fix a linear order of the points.
+The \emph{forward link} at $v$ is obtained by taking the rows with
+least point $v$ and deleting $v$ from each.
+
+\heading{Corollary 10}
+If in a family of four-sets every forward link has shadow of maximum
+average degree at most $141/20$, then $\tau\le3\nu$. In particular this
+holds if all full point links satisfy the condition.
+
+\heading{Proof}
+Take the least active point $v$. By Theorem~1 there is a reduction
+in its link. Pack the $v+P$ obtained from that reduction, pay the
+triples of $P$ and lift each paid pair of the reduction by adjoining
+$v$. These at most $3|P|$ labels cover all neighbours of $v+P$.
+Indeed a neighbour avoiding $v$ contains a member of $P$ and one
+containing $v$ projects to a triple touching $P$. Delete the covered
+neighbourhood and repeat. Every remaining forward link is a subfamily
+of its original forward link, so its shadow still meets the density
+condition.\hfill$\square$
+
+This is the neighbourhood form of the lifting in~\cite{davis}.
+More generally, for a family of $(r+1)$-sets, $r\ge3$, fix the
+order and require that for each prefix of $r-2$ smallest points
+of a row, the family of remaining triples among rows with this
+prefix satisfy the same condition. The identical argument gives
+$\tau\le r\nu$, by induction on $r$ using the first point and the
+bound for its forward link. Equivalently, one can lift the local
+reduction one point at a time, paying one additional label per
+packed row at each step.
+
+\heading{A necessary condition}
+Suppose a nonempty family of $(r+1)$-sets has no reduction
+at cost $r$ per packed row. This is necessary in any
+inclusion-minimal counterexample to $\tau\le r\nu$.
+Write $a_i$ for the number of $i$-sets contained in its
+rows. Each full link at an active $(r-2)$-set has shadow
+of average degree greater than $141/20$ by the same lifting.
+Summing twice the edge counts and the point counts over these
+links gives $40\binom{r}{2}a_r>141(r-1)a_{r-1}$, or
+$20r a_r>141a_{r-1}$.
+
+\heading{The simplex problem}
+Take the rows to be the $(r+1)$-sets all of whose $r$-subsets
+belong to an $r$-uniform hypergraph with $h$ edges on $n$ points.
+Under this prefix condition, delete a cover of the rows. At least
+$h-r\nu$ edges remain and no row survives. Thus $h-r\nu\le T_r(n)$,
+where $T_r(n)$ is the extremal number for avoiding the complete
+$r$-graph on $r+1$ points. This is the conclusion of the problem
+of Erd\H{o}s and Sauer~\cite[Section~IV.3]{erdos} under the stated
+density hypothesis.
+
+\newsec{20}{Examples and local structure}
+\heading{Crossing seven}
+On an even number $m\ge38$ of points take a cycle, add the
+matching of opposite points, and add seven more disjoint pairs
+of non-neighbours. Join every point to two new adjacent points
+$u,v$. The average degree is $7+2/(m+2)$. Every proper nonempty
+subset of $s$ cycle points spans at most $(3s-2)/2$ edges
+before the last seven additions, since at least two cycle edges
+leave it. With $u,v$ included this gives at most $7(s+2)/2$
+edges. With at most one of $u,v$, the bound $3s$ follows from
+maximum degree four on the cycle points. Hence the maximum
+average degree is $7+2/(m+2)$.
+
+Take all triangles and optionally omit a triangle $uij$ where
+$i,j$ are consecutive on the cycle. All pairs remain in the
+shadow. The pair $uv$ has multiplicity $m$ and the opposite
+matching with $v$ gives a packing of size $m/2$.
+
+\heading{Four-sets with large full links}
+Take $b$ eight-point sets with a common triple $T$, otherwise
+disjoint. In each block take all four-sets except one disjoint
+from $T$. Order all outside points before $T$. Every forward link
+is a family on at most seven points, so Corollary~10 applies. The
+full link of a point in $T$ has shadow formed by $b$ copies of
+$K_7$ sharing an edge. Its average degree is
+$2(20b+1)/(5b+2)$, exceeding $7.05$ for $b\ge3$. The triple $T$
+belongs to $5b$ rows, and one row per block avoiding $T$ gives
+a packing of size $b$. Restoring all omissions also gives an
+example induced by its triple shadow. A row using exterior points
+of different blocks would have a missing face.
+
+\heading{Why the one-link test alone does not apply}
+Every active pair link in the four-set example is $K_6$ with at
+most one edge omitted, or a union of copies of $K_6$ sharing a
+single vertex. None has a matching reduction. In a single block
+a matching of size $j$ and at most $j$ paid vertices leave at least
+$6-j$ unpaid vertices, including a matching endpoint. Such an
+endpoint has at most two other unpaid vertices, its partner and
+a possible non-neighbour. Thus $j=3$. The three unpaid vertices
+are all endpoints, but their pairs cannot all lie in the union
+of the matching and the missing edges, since two matchings cannot
+cover a triangle. Across blocks, each block with selected edges
+needs strictly more payments than its selected edges. Sharing
+one vertex among $m$ such blocks can save at most $m-1$ payments.
+This excludes a matching reduction also in the union.
+
+\newsec{21}{Related results and attribution}
+The graph reductions in Section~2 follow the weak K\H{o}nig--Egerv\'ary
+approach of Puleo~\cite{puleo} and its neighbourhood version
+in~\cite{tight}. Puleo's Proposition~5.2 gives the independence
+of low points for graph triangle families. Here the edges in the
+link are read from the given family of triples. For instance, Puleo's Proposition~5.1 excludes two disjoint
+missing pairs in a link of order five by packing two triangles
+away from the centre. Such triples may be absent here, so we
+allow both missing pairs. The actual set of common triples can also be smaller
+than the list of common shadow neighbours. Sections~6--17.1 give
+the additional local arguments used for this setting.
+
+For graph triangle families Kandasamy~\cite{kan} proves the bound for maximum degree at most ten. Higher density thresholds are available under
+other hypotheses. For example, Tsujimura~\cite[Theorem~1.1]{tsu}
+gives $25/2$ under specified restrictions on triangle overlap.
+Our bound imposes no restriction on the multiplicity of a pair.
+For previous work on the steps from triples to four-sets see
+also~\cite{links}.
+
+\heading{Acknowledgements}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6)
+extensively in the mathematical research, proof development,
+programming, testing and preparation of the manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H{o}s--Sauer}, 12 December 2026.
+\bibitem{erdos} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+\emph{Combinatorica} 1 (1981), 25--42, Section IV.3.
+\bibitem{kan} A. Kandasamy.
+\href{https://arxiv.org/abs/2610.15269}{Tuza's conjecture for graphs of maximum degree at most 10}.
+\bibitem{links} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/paper.pdf}{Pair covers of triples and triple covers of four-sets}, 17 December 2026.
+\bibitem{tight} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\bibitem{puleo} G. J. Puleo.
+\href{https://arxiv.org/abs/1308.2211}{Tuza's conjecture for graphs with maximum average degree less than 7}.
+\emph{European Journal of Combinatorics} 49 (2015), 134--152.
+\bibitem{tsu} Y. Tsujimura.
+\href{https://arxiv.org/abs/2611.11128}{Triangle-overlap cores and density bounds for Tuza's conjecture}.
+\end{thebibliography}
+\endgroup
+\end{document}

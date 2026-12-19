@@ -1,0 +1,4 @@
+'SparseShadows.Witness.caseA' does not depend on any axioms
+'SparseShadows.Witness.caseB' does not depend on any axioms
+'SparseShadows.Witness.caseC' does not depend on any axioms
+'SparseShadows.Witness.caseD' does not depend on any axioms

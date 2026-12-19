@@ -1,0 +1,4 @@
+'SparseShadows.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseShadows.lower' depends on axioms: [propext, Quot.sound]
+'SparseShadows.medium' depends on axioms: [propext, Quot.sound]
+'SparseShadows.sumOfDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
