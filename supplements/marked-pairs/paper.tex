@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The bound from rank 16,383},pdfauthor={Javi Lopez}}
+\definecolor{ink}{HTML}{14314D}
+\definecolor{sea}{HTML}{006355}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}The bound from rank 16,383}
+\fancyhead[R]{\small\color{ink}Erd\H{o}s Problem 719}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\xx}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lab}[1]{\par\smallskip{\bfseries\color{sea}#1}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}\raggedbottom
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\secpage}[2]{\newpage\xx{#1\quad #2}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}The Erd\H os--Sauer bound\\from rank 16,383\par}
+\medskip
+{\large Javi Lopez}\hfill 19 December 2026\par
+\smallskip
+\href{https://github.com/Javilop/erdos-719/tree/main/supplements/marked-pairs}{\small Article and checks at \texttt{github.com/Javilop/erdos-719}}
+
+\lab{Abstract}
+We prove the decomposition bound in Erd\H os Problem 719~\cite{er,bloom} at every order for $r\ge16383$. This halves the previous sufficient threshold for $r+1$. We bound the independence number of a graph with a designated set of edges by charging triangles differently according to whether they use such an edge. In the graph of sampled exchanges this separates the effects of conditioning from a count using products of probabilities. At larger loads we use two simpler estimates. Two rational computations certify the resulting bounds on the cost of a cover.
+
+\xx{1\quad The covering theorem}
+Let $\F$ be any finite family of distinct $k$-sets. Call its members rows and their $(k-1)$-subsets faces. Two rows touch when they share a face, including when equal. A packing consists of mutually avoiding rows. A cover consists of faces, at least one in each row. Write $\nu$ for maximum packing size and $\tau$ for minimum cover size, as in the setting of Aharoni and Zerbib~\cite{az}.
+
+\lab{Theorem 1}
+For every such family,
+\[
+   \boxed{\quad \tau\le (k-1.004)\nu \qquad(k\ge 16384).\quad}
+\]
+The bound at $k=16384$ suffices for the stated range by the link argument in Section 2. The earlier theorem in \emph{Paired exchanges}~\cite{pair} gives the coefficient $k-1.002$ from $k=32768$. Both the threshold and the saving change here.
+
+\lab{Corollary 2}
+Let $H$ be an $r$-uniform hypergraph on $n$ points, $r\ge16383$, with $h$ edges. Write $T_r(n)$ for the maximum number of edges of an $r$-uniform hypergraph on $n$ points containing no complete one on $r+1$ points. Let $m$ be the maximum number of edge-disjoint complete ones on $r+1$ points in $H$. Then
+\[
+           h-rm\ \le\ T_r(n)-0.004m.
+\]
+In particular, $H$ can be decomposed into single edges and complete $r$-graphs on $r+1$ points using at most $T_r(n)$ parts.
+
+\secpage{2}{Reduction and proof plan}
+\lab{Link induction \cite{davis}}
+Suppose Theorem 1 holds at $k$. Use induction on the size of a family of $(k+1)$-sets. The empty family is immediate. Otherwise take a point $v$ in a row. Its link consists of the $k$-sets $S$ avoiding $v$ for which $S+v$ is a row. Here $+$ and $-$ on sets adjoin and remove points.
+
+Take a maximum packing of size $a$ in this link and a link cover of size at most $(k-1.004)a$. Buy each face of that cover with $v$ adjoined, and buy each of the $a$ packed $k$-sets. This covers all rows through $v$. It also covers every row avoiding $v$ that touches the lifted packing, since such a row contains the corresponding packed $k$-set. The uncovered remainder has packing number at most $\nu-a$. Induction there gives total cost at most
+\[
+        (k+1-1.004)a+(k+1-1.004)(\nu-a).
+\]
+Thus it suffices to prove Theorem 1 at the first uniformity.
+
+\lab{Decomposition}
+For Corollary 2 take all $(r+1)$-sets whose $r$-faces belong to $H$. Their packing number is $m$. Deleting the edges of a cover destroys every such complete subgraph, giving $h-\tau\le T_r(n)$. The theorem gives $\tau\le(r-0.004)m$. Use a largest packing and keep the remaining edges as singletons. This gives exactly $h-rm$ parts.\done
+
+\lab{Plan}
+Fix henceforth $k=16384$, $r=k-1$ and a maximum packing $\M$ of $m>0$ rows in $\F$. Its $km$ faces are \emph{base} faces. Every other face is \emph{external}. The owners $N(B)$ of a row $B$ are the members of $\M$ touching it. For $B$ outside $\M$, $b(B)=|N(B)|$ is the number of its base faces, one per owner. It is positive by maximality.
+
+Start with all base faces. We save more than $1.004m$ in three steps.
+\begin{enumerate}
+\item Protect rows having just one owner. Mark base faces for deletion with marginal probability $p=1.2518/k$ and with at most four marks in any row.
+\item Before drawing the marks, buy protection for some rows with two to four owners. We use pairs of exchanges and then individual exchanges to bound the cost per unit of risk removed.
+\item Repair any uncovered rows. Together the purchases and repairs cost less than $0.246319m$ in expectation, apart from the first protection step.
+\end{enumerate}
+
+\secpage{3}{Protecting rows with one owner}
+A row outside $\M$ with only one owner is called private to that owner. For $U\in\M$ call a face active if a private row of $U$ contains it. Write $q_U$ for the number of active faces. The following argument is included from the method of~\cite{rank,pair}. All private rows of $U$ touch pairwise since two avoiding rows could replace $U$. Thus if $q_U\ge2$ they all add the same point to $U$ after their respective omissions. Indeed different omissions force equal added points, and each omission has another with which to compare. Call this point the tip.
+
+\lab{Lemma 3}
+Either Theorem 1 holds for $\F$, or $\sum_U q_U<6m$.
+
+\lab{Proof}
+Say that $U$ is rich for $q_U\ge4$. Suppose $b(B)\ge2$ outside $\M$ and all base faces of $B$ are active in rich owners. Write its owners as $U_i=B-i+x_i$. The indices $i$ and also the outside points $x_i$ are distinct within their respective lists. The tip $y_i$ of $U_i$ is outside $B$, since the only other possibility $i$ would make $B$ private by activity of $B-i$.
+
+For each $i$ there are at least three choices of $d_i\in B-i$ with $U_i-d_i$ active. Its private row
+\[
+             P_i=(B\setminus\{i,d_i\})\cup\{x_i,y_i\}
+\]
+avoids $B$. If $y_i=x_j$ then $d_i\ne j$ by privacy. Two choices $P_i,P_j$ can touch only if
+\[
+ y_i=y_j,\ d_i=j,\ d_j=i
+ \quad\text{or}\quad
+ y_i=x_j,\ y_j=x_i,\ d_i=d_j .
+\]
+Indeed one shared added point requires equal omitted pairs and a cross equality is then forbidden. Two shared added points require intersecting omitted pairs.
+
+For each mutual pair with $y_i=x_j$ and $y_j=x_i$, preselect $d_i,d_j$ with $d_i\ne d_j$. This is possible since each has at least three choices. These pairs are disjoint and at most one preselected index occurs in a class of equal tips, since the $x_j$ are distinct. Within each class forbid the other indices to point to any such preselected index. Each remaining index still has at least two choices of $\{i,d_i\}$ and each pair occurs at most twice. By Hall's theorem we can choose distinct pairs within that class. No two $P_i$ touch. Each avoids the other packed rows by privacy, and $B$ touches none outside its owners. We can replace the owners by all the $P_i$ and $B$, gaining one row. This is impossible.
+
+Now delete the active faces at each rich owner, keeping one if all its faces are active. Rows with at least two owners remain covered. There is exactly one private row per deleted face, by uniqueness of the tip. Pair the exposed private rows at each rich owner and pay a common face per pair and a face for a singleton. Deleting $t$ faces saves $\lfloor t/2\rfloor$. This saves at least $(q_U-3)/2$ per owner, counting unchanged ones too. If the sum of the $q_U$ is at least $6m$, the total saving is at least $1.5m$, proving the lemma.\done
+
+\secpage{4}{A graph bound with designated edges}
+We adapt the closed neighbourhood argument of Shearer~\cite{shearer} with a separate charge for triangles containing a designated edge. The role of the designation will be to retain independence of random samples in all other triangles.
+
+\lab{Lemma 4}
+In a finite simple graph on $n$ vertices with $e$ edges, designate $b$ edges as red. Let $t$ count triangles having no red edge. For every $y>0$ the independence number satisfies
+\[
+           y(y+2)\alpha\ \ge\ 2yn-e-3b-t.                  \tag{1}
+\]
+
+\lab{Proof}
+Induct on $n$, starting at zero. For each vertex $v$ delete its closed neighbourhood and keep the designations on the remaining graph. A largest independent set there extends by $v$. Let $L_v,J_v,U_v$ be the losses in edges, red edges and triangles without red edges. By induction,
+\[
+ y(y+2)(\alpha-1)\ \ge\
+ 2y(n-1-d_v)-(e-L_v)-3(b-J_v)-(t-U_v)
+\]
+where $d_v$ is the degree of $v$. If $T$ counts all triangles, then
+\[
+   \sum_v L_v=\sum_v d_v^2-3T,\qquad
+   \sum_v J_v\ge T-t,\qquad \sum_v U_v\ge3t .
+\]
+For an edge $ij$, the vertices causing its deletion are the union of the two open neighbourhoods of $i,j$, including the two endpoints. Their number is $d_i+d_j$ minus the number of common neighbours. Summing gives the first identity. Each red edge is deleted in particular at its common neighbours. This accounts at least once for each triangle with a red edge. Finally each of the other triangles disappears at all three of its vertices.
+
+Sum the induction inequalities and move the term $ny(y+2)$ to the right. The right side exceeds or equals $n(2yn-e-3b-t)$ by at least
+\[
+   ny(y+2)-2y\sum_v(1+d_v)+\sum_v d_v^2
+       =\sum_v(y-d_v)^2\ge0.
+\]
+Division by $n$ proves (1).\done
+
+\lab{A second bound}
+We also use $\alpha\ge n^2/(n+2e)$ for $n>0$. In a uniform ordering take the vertices preceding all their neighbours. They are independent and have expected count $\sum_v 1/(1+d_v)$, giving the bound by convexity. This is the Caro--Wei argument.
+
+\secpage{5}{A marking rule on small sets}
+We construct a random test on subsets of a finite label set. Among the $d$-subsets of any $(d+1)$-set at most two may pass. Tests on disjoint sets must be independent. We use independent data at different sizes and require probabilities
+\[
+ (h_0,\ldots,h_8)=
+ (1,1,\tfrac12,\tfrac{185}{648},\tfrac14,
+            \tfrac9{64},\tfrac9{64},\tfrac1{64},\tfrac1{128})
+\]
+with zero thereafter. Sizes five and six are where we change~\cite{pair}.
+
+\lab{Through size two}
+Accept the empty set and singletons. Give the labels independent fair bits and accept pairs of different bits.
+
+\lab{Triples}
+Use two independent levels of the Frankl--F\"uredi construction~\cite{ff}. On $\{\infty\}\cup\mathbb Z/5\mathbb Z$ use the ten triples
+\[
+       \{\infty,i,i+1\},\qquad \{i,i+1,i+3\}\qquad(i\bmod 5).
+\]
+Every four points span two triples, by counting the two omitted points using degrees five and pair degrees two. Give each label two independent uniform colours on the six points, independently across labels. Accept if the first colours form a listed triple. If all three agree, apply the test to the second colours. The probability is $(5/18)(1+1/36)$. On four labels, if precisely three first colours agree at most one triple can pass. If all agree use the second test. In the other repeated cases at most two triples have three different colours.
+
+\lab{Four labels}
+Use the tournament construction of Gunderson and Semeraro~\cite{gs}. Give all pairs independent fair signs and extend by $e_{ij}=-e_{ji}$. On four labels in any order test
+\[
+               |e_{12}e_{34}-e_{13}e_{24}+e_{14}e_{23}|=3.
+\]
+Permuting the labels or reversing the signs incident to one label preserves this test. Make all signs from one vertex positive this way. The other three must form a directed cycle, of probability $1/4$. Three passing sets on five labels would have two common labels. After making the signs from one of them positive, the signs from the other to the three remaining labels would need to be pairwise different.
+
+\lab{Seven and eight labels}
+Order the labels and give the $(d-1)$-sets independent fair signs. A $d$-set passes if the signs of its deletions alternate in order, of probability $2^{1-d}$. On a $(d+1)$-set indexed from zero, two passing deletions $i<j$ with initial signs $s_i,s_j$ require $s_i(-1)^{j-1}=s_j(-1)^i$ on the shared set. Thus $(-1)^i s_i$ and $(-1)^j s_j$ are opposite. Three cannot pass.
+
+\secpage{6}{Five and six labels}
+The density $9/64$ at size six is due to Gunderson and Semeraro~\cite[Theorem 1.1]{switch}. Sidorenko~\cite[p.\ 2]{sid} records the implication for size five by links. We give explicit tests for the two sizes, with a small verification of the form needed here.
+
+\lab{Five labels}
+Use a uniform random tournament on the label set, with independent arcs on unordered pairs. On vertices numbered $0,\ldots,4$, store the indicator of $i\to j$ for $i<j$ in bit $\binom j2+i$, starting at bit zero. Accept a five-set if its tournament is isomorphic to either of the words
+\[
+                            66,\qquad 200.
+\]
+The two orbits are disjoint and have sizes $120,24$, giving probability $144/1024=9/64$. To check the cap it suffices to take one passing five-set and extend it by a sixth point. The two words and the $32$ possible lists of new arcs give eight extensions with precisely one passing deletion and 56 with precisely two.
+
+\lab{Six labels}
+Draw a fresh tournament. Choose a reference vertex $i$ and reverse the arcs across the cut between its out-neighbours and the other vertices, so $i$ becomes a sink. Test the five other vertices by the two words above. For a fixed $i$, conditional on its original arcs the remaining normalized tournament is uniform, giving the same probability.
+
+This test is independent of the choice of reference. Indeed any cut reversal before normalization has no effect after normalization at the same vertex. The composition of two cut reversals uses the symmetric difference, and a cut preserving all arcs at the sink must be trivial. If one reference works, make that vertex a sink and relabel the others as one of the two words. Changing to any of the six possible references again gives a passing word. This takes twelve checks. Now three passing six-sets on seven points would share a reference. Normalizing at it throughout gives three passing five-sets on the other six points, a contradiction.
+
+\lab{Finite checks}
+Here is pseudocode for both counts. The function \texttt{word} uses the given vertex order, and \texttt{sink} performs the cut reversal.
+\begin{verbatim}
+A = all relabellings of words 66 and 200 on five vertices
+for w in (66,200):
+    for mask = 0,...,31:
+        W = w + 1024*mask
+        count deletions of W whose word belongs to A
+    for i = 0,...,5:
+        check word(sink(w with sink 5, i) minus i) belongs to A
+\end{verbatim}
+The file \texttt{checks/marks.py} supplies the computations. At every size the test depends only on random data on subsets of the given set. This gives the required independence on disjoint label sets.
+
+\secpage{7}{Marking faces with at most four per row}
+\lab{Lemma 5}
+There is a random marking of the $r$-sets of any finite ground set with at most four marks in any $k$-set and marginal probability $p=1.2518/k$. The probabilities for $b$ specified faces of a $k$-set to be marked together satisfy the upper bounds
+\[
+      w_2=3.76/k^2,\qquad w_3=7.52/k^3,\qquad w_4=3.66/k^4 .        \tag{2}
+\]
+As usual throughout the proof $k=16384$, $r=k-1$.
+
+\lab{Construction}
+Use the affine marking method of~\cite{pair,rank}, based on the cap construction in~\cite[Section 3]{pyz}. Use $N=6\,160\,000\,000$ labels and $q=6563$, prime by trial division. Assign every ground point an independent uniform label. For each label $i$ take independent uniform columns $X_i\in\FF_q^r$ and $Y_i\in\FF_q^3$, all independent. Take also independent uniform $a\in\FF_q^r$ and $\eta\in\FF_q$ common to all tests. Fix a nonsquare $\xi\in\FF_q$ and let
+\[
+                 H(u,v,w)=u^2-\xi v^2-w .
+\]
+An $r$-set gets a preliminary mark exactly when its labels are distinct and their set $A$ passes all three tests below.
+\begin{enumerate}
+\item The $X_i$ for $i\in A$ form a basis. For the linear map $f_A$ taking them to the corresponding $Y_i$, require $Y_j\ne f_A(X_j)$ for every label $j\notin A$.
+\item The set of labels at zero coordinates of $a$ in this basis passes the test of Sections 5 and 6. Use a single independent draw of those tests for all faces.
+\item $H(f_A(a))=\eta$.
+\end{enumerate}
+
+\lab{The cap}
+On a $k$-set with repeated labels only the two omissions of a single repeated pair can work. Otherwise suppose a face with labels $A$ passes and the remaining label is $j$. For any representation of $a$ using the $k$ columns with coefficient $b$ at $j$, the lift under the $Y$ columns is
+\[
+                    f_A(a)+b(Y_j-f_A(X_j)).
+\]
+The direction is nonzero. The level $H=\eta$ cuts the line at most twice, by a nonzero quadratic coefficient or a nonzero vertical linear term. For each such $b$ the representation is unique. If its zero set on the $k$ labels is $Z$, any marked face giving it must omit $i\in Z$ and pass the test on $Z-i$. At most two do, proving the cap.
+
+\secpage{8}{The marginal and the fourth moment}
+Set
+\[
+  g(n,j)=\sum_{d=j}^8 h_d\binom nd q^{-d}(1-1/q)^{n-d}.
+\]
+The preliminary marking probability is at least
+\[
+ \left(1-\binom r2/N\right)
+ \left(1-\frac1{q-1}-\frac N{q^3}\right)\frac{g(r,0)}q > p.      \tag{3}
+\]
+The first factor bounds the chance of no label collision. Each nonzero coefficient vector has probability $q^{-r}$ of giving zero with the $X$ columns, and singularity gives at least $q-1$ such vectors. Conditional on a basis and its lifts, each unused label violates the first test with probability $q^{-3}$. The coordinates of $a$ are then independent uniform scalars. Finally $\eta$ is uniform.
+
+The preliminary marginal is common to all faces since the point labels are independent and uniform. Thin the marks independently to marginal $p$ and apply an independent uniform permutation of the ground set. Conditional on one specified face being marked, at most three of the other $r$ faces are marked, exchangeably. They give at most three marked pairs among them. Thus $3p/r$ and $3p/\binom r2$ suffice for the first two bounds of (2).
+
+\lab{Four specified faces}
+Four preliminary marks require distinct labels, with two distinct representations giving two omissions each. Each such face has at least one zero in its own coordinates. There are eight ordered pairs of marked faces going between the representations.
+
+For an ordered pair $A=S+i$, $A'=S+j$ fix the distinct labels and the first basis $X_A$. The coordinates $C$ of $a$ and $D$ of $X_j$ on this basis are independent uniform vectors. We require $D_i,C_i\ne0$ to have a second basis and distinct representations. Conditional on these two nonzero coordinates, the lists on $S$ are $C_S$ and $C_S-(C_i/D_i)D_S$. They are independent and uniform. The remaining coordinate in each basis is nonzero. Intersection of the two zero sets has probability at most $(r-1)/q^2$. For disjoint nonempty zero sets the tests are independent. Summing the products of the two acceptance probabilities even without the disjointness restriction gives at most $g(r-1,1)^2$.
+
+The two coefficient vectors padded to length $k$ are linearly independent by their entries at $i,j$. Before imposing any restrictions on the lifts, their images under the independent $Y$ columns are independent uniform vectors. Both level tests pass with probability $q^{-2}$. Drop the restrictions on unused labels and sum over the $k(k-1)$ ordered pairs. Divide by eight to bound the probability of four marks anywhere in the row. The permutation makes all $\binom k4$ possible choices equally likely and thinning can only remove marks. For four specified faces the bound is
+\[
+  \frac{k(k-1)}{8q^2\binom k4}
+            \left(g(r-1,1)^2+\frac{r-1}{q^2}\right)<w_4.          \tag{4}
+\]
+For (3) and (4) use the binomial expansion of $(1-1/q)^a$ through degrees 19 and 20 respectively, by the Bonferroni inequalities.\done
+
+\secpage{9}{The cost of a purchase}
+A \emph{contact} will mean a row $B$ outside $\M$ with $2\le b(B)\le4$. Its weight is $w_{b(B)}$, the upper bound in (2). Work with any nonempty subfamily $\B$ of contacts. Set
+\[
+   x=\frac1m\sum_{B\in\B} w_{b(B)},\qquad
+   D(f)=\sum_{B\in\B,\ f\subset B}w_{b(B)}.
+\]
+Buying a base face reserves it against deletion and costs $p$ in expected savings. Buying an external face adds it to the cover at cost one. In either case remove all the contacts containing it from consideration. At specified $Y>0$ we will show that some face violates the simultaneous bounds
+\[
+    D(f)\le px/Y\ \text{on base faces},\qquad
+    D(f)\le x/Y\ \text{on external faces}.                      \tag{5}
+\]
+When (5) fails there is a purchase of cost less than $Y/x$ times the weight removed. It is also possible to leave the remaining contacts to be repaired at expected cost at most their weight. All purchases are made before drawing the marks.
+
+\lab{Single-contact bound}
+Assuming (5), for every $0<s\le1$,
+\[
+ 1\le \frac{\max_{2\le b\le4} w_b s^{1-b}+12w_2/s+4kw_2}{x}
+       +\frac{4p+ks}{Y}.                                      \tag{6}
+\]
+
+\lab{Proof}
+Write $H_0=\max_b w_b s^{1-b}$. Sample each owner independently with probability $s$. Retain a contact of type $b$ if all its owners are sampled and a separate independent coin of bias $w_b s^{1-b}/H_0$ succeeds. Its probability is $sw_b/H_0$. An avoiding family of retained contacts has size at most the sample size, since it can replace the sample in $\M$.
+
+Join distinct contacts that touch. Condition on retaining $B$. A neighbour $F$ of $B$ has conditional retention probability $sw_{b(F)}/(s^i H_0)$ if there are $i$ common owners. For $F=B-j+z$ to touch an owner $B-a+t$ of $B$ requires $j=a$ or $z=t$. Both coordinate lists of the owners are injective. Thus $i\le2$, with at most $4\cdot3$ neighbours for $i=2$. This gives the term $12w_2/s$ in $H_0$ times the expected conditional degree.
+
+Neighbours with one common owner cost at most $4px/Y$ on base faces in $H_0$ times the expected degree. For an external face $f$ of $B$ and a fixed owner $U$ of $B$ there are just two possible extensions of $f$ touching $U$, since $|f\cap U|=k-2$. One is $B$. Hence at most $4k$ neighbours need to be counted on external faces in this case. With no common owner we need only count external loads, costing at most $ksx/Y$.
+
+For each retained contact the conditional probability of preceding all its retained neighbours in a uniform ordering is at least the reciprocal of one plus the expected conditional degree, by convexity. Summing and comparing with the expected sample size $sm$ gives
+\[
+  sm \ge \frac{smx}{H_0+12w_2/s+4kw_2+(4p+ks)x/Y}.
+\]
+This proves (6).\done
+
+\secpage{10}{Pairs of contacts}
+\lab{Candidates}
+For $k$-sets let $\dist(U,V)=|U\setminus V|$. Use pairs as in~\cite[Section 8]{pair}. A candidate $P=(v;B,E)$ consists of a centre $v\in\M$ and an unordered pair of contacts $B,E\in\B$ owned by $v$. Require that
+\begin{enumerate}
+\item $\dist(B,E)\ge2$, and
+\item every row of $N(B)\setminus\{v\}$ is at distance at least three from every row of $N(E)\setminus\{v\}$.
+\end{enumerate}
+These two groups are the \emph{auxiliaries} of $P$, with union $T_P$ of size at most six. In particular the centre is unique.
+
+\lab{Three distance counts}
+Distinct $k$-sets have at most two common owners in a packing. At distance one their common neighbours lie on the shared face or inside the union, two cliques. At distance two all common neighbours take the intersection and one of the two remaining points on each side, forming a four-cycle. Greater distances give none. In particular any three given packed rows can own at most one contact.
+
+For clarity, a common neighbour of two rows at distance one that drops a point from their shared face must keep both points outside it. Thus it lies inside their union. At distance two all $k-2$ common points must remain, with one of two choices on each side, and only the two opposite corners of the four-cycle can be taken together.
+
+Also, two packed rows at distance at least three have at most 36 packed rows at distance two from both. Distance four gives at most $\binom42^2$ choices by taking the intersection and two points per side. At distance three take the intersection and one per side, or all but one of the intersection and two per side. In the first case the remaining point is unique if it exists by packing. In the second the omitted point is unique for the same reason. There are at most $9+9$ choices. Greater distances than four are impossible here.
+
+\lab{Use of separation}
+Each auxiliary row is at distance exactly two from the centre, since it is distinct from it in a packing and both own the same contact. Two auxiliaries in the same group are also at distance two. The separation between groups therefore has two consequences. A single contact cannot touch rows in both groups. If two rows in opposite groups are specified, the preceding count bounds the number of possible centres by 36.
+
+\secpage{11}{How much weight is available}
+Use $t_B=w_{b(B)}/(b(B)x)$ and write its three values as
+\[
+        h=w_2/(2x),\qquad j=w_3/(3x),\qquad u=w_4/(4x).
+\]
+Here $h\ge2j\ge4u$, so $(b(B)-1)t_B\le h$ and $(b(B)-2)t_B\le j$.
+Take $\theta>0$ and define
+\[
+  Z_v=\sum_{B\in\B:\,v\in N(B)} t_B,\qquad
+  g_v=\max(Z_v,\theta),\qquad
+  \mu(v;B,E)=2t_Bt_E/g_v .
+\]
+Then $\sum_v Z_v=m$. Assume (5) for the derivation of the tests through Section 16.
+
+\lab{Lemma 6}
+The sum of $\mu$ over candidates is at least $m z_0$, where
+\[
+                z_0=1-\theta/4-16kh-2p/Y .                     \tag{7}
+\]
+
+\lab{Proof}
+Fix an incidence $v,B$. Write $B=v-a+y$ and a possible partner $E=v-b+z$. The other owners of $B$ have the form
+\[
+             U=(v\setminus\{a,c\})\cup\{y,w\}
+\]
+with both added points outside $v$, as the owners avoid each other. Likewise another owner of $E$ has form $V=(v\setminus\{b,d\})\cup\{z,t\}$.
+
+Exclude $b=a$ and the at most three values of $c$ from $B$. Each excluded $b$ costs at most $p/(2Y)$ in $t_E$ by the load of the face $v-b$. Exclude also $z=y$ and the at most three values of $w$, losing at most $4k$ contacts. Now $B,E$ avoid each other.
+
+For $\dist(U,V)\le2$ there must be at least two coincidences in total between their deletion pairs and between their insertion pairs. Each comparison has room for only one. Hence $d\in\{a,c\}$ and $t\in\{y,w\}$. For given $U,b,d,t$ at most one $z$ gives a row $V$ in the packing. This excludes at most $12k$ further contacts.
+
+Thus nonpartners, including $B$ itself, cost at most $2p/Y+16kh$ in $t_E$. Sum over $v,B$ after multiplying by $t_B/g_v$. Ordered partners give exactly the asserted unordered mass. Use $Z_v/g_v\le1$ and $Z_v^2/g_v\ge Z_v-\theta/4$ to obtain (7).\done
+
+\secpage{12}{The sampled graph}
+Choose $A>0$ and $0<s<1$ satisfying
+\[
+  2Ah^2\le\theta s,\qquad 2Aj^2\le\theta s^3,\qquad
+  2Au^2\le\theta s^5.                                        \tag{8}
+\]
+Sample each row of $\M$ independently with probability $s$, giving a set $S$. Select a candidate $P$ if $T_P\subseteq S$ and its independent coin succeeds with probability
+\[
+                 \frac{As\,\mu(P)}{s^{|T_P|}}.
+\]
+This is at most one by (8), using geometric means when the two types differ. There is no condition on the centre. Write $\pi_P=As\mu(P)$ for the selection probability.
+
+Two candidates conflict when a contact of one touches or equals a contact of the other. On the selected candidates make a simple graph using these conflicts. Every independent set of size $a$ would allow us to delete $S$ and at most $a$ further rows, the centres, inserting $2a$ mutually avoiding contacts. Consequently $\alpha\le|S|$, and
+\[
+   \EE\alpha\le sm,\qquad M_0:=\sum_P\pi_P\ge Asm z_0.          \tag{9}
+\]
+
+\lab{Plain contribution}
+For distinct candidates $P,Q$, selection of $P$ changes the probability of $Q$ to $\pi_Q s^{-|T_P\cap T_Q|}$. In the expected degree conditioned on $P$ divide all contributions by $A$. The plain contribution uses $\pi_Q/A$ alone and the excess uses the difference. A contact $F$ occurs in candidates of total mass at most $2 b(F)t_F$, by summing $t_G/g_v$ over all partners $G$ at each possible centre $v$. Summing on the faces of the two contacts of $P$ bounds the plain contribution by
+\[
+           B_0/Y,\qquad B_0=4s(4p+k).                         \tag{10}
+\]
+
+\lab{Red edges}
+Designate a conflict as red whenever the two candidates have any owner in common, including their centres. Every nonzero excess is on such an edge. For a fixed owner the mass of candidates using it is at most $2kp/Y$, by the same count on its base faces. Each $P$ has at most seven owners. The plain red contribution is thus at most $14skp/Y$.
+
+\secpage{13}{Excess from one shared group}
+Fix a selected $P$ and abbreviate $T=T_P$. For a different candidate $Q=(v;F,G)$ write $i_v(F)=|(N(F)\setminus\{v\})\cap T|$. Its conditional contribution before subtracting the plain part is
+\[
+            \frac{2s}{g_v}\,(t_F s^{-i_v(F)})(t_G s^{-i_v(G)}).
+                                                                    \tag{11}
+\]
+Call a contact ordinary if it is different from both contacts of $P$. An ordinary contact touches auxiliaries of only one group of $P$ by separation. It touches at most two of them since it cannot share three owners with the corresponding contact of $P$.
+
+First consider $Q$ with both contacts ordinary. Expand the two factors in (11) into their original values and increments. For each positive exponent bound the increment by the entire inflated value. For zero exponent it vanishes. We bound the two terms with one increment by designating the incremented contact as $F$. This counts both positions, with each choice of $F$ fixing the order.
+
+\lab{When $F$ touches a contact of $P$}
+Sum $t_G/g_v$ first, at most one. For exponent one fix the shared auxiliary $i$. If $F$ uses its common face with the corresponding contact of $P$, the total of $(b(F)-1)t_F$ across these choices is at most $3p/(4Y)$. This allows all centres except $i$. To touch that contact by a different face and still touch $i$, the new point of $i$ must be used. There are at most $k$ choices. To touch the other contact of $P$ there are at most four, since that contact does not touch $i$.
+
+For exponent two there are at most six pairs within the two groups. Each gives at most three ordinary contacts, as one of the four possible common neighbours is already in $P$. Across centres use $(b(F)-2)t_F\le j$. Thus a bound is
+\[
+       U=9p/Y+12(k+4)h+36j/s .                               \tag{12}
+\]
+
+\lab{When $G$ touches a contact of $P$}
+At each of the at most seven owners of $P$ exponent two for $F$ is impossible. The centre either belongs to the owners of the same original contact, giving three common owners, or is too far from the shared auxiliaries. Exponent one gives at most $6\cdot4$ choices of $F$, and we sum $t_G/g_v\le1$ in total at each centre.
+
+At each remaining centre there are at most eight possible $G$, by common neighbours with the contacts of $P$. For $F$ of exponent one sum over six auxiliaries, each costing at most $3kp/(4Y)$ in $(b(F)-1)t_F$ before the factor $1/s$. For exponent two use the count giving $18j$ before the factor $1/s^2$. Thus the second one-increment term is bounded by
+\[
+ V=336h+\frac{16h}{\theta}
+           \left(\frac{9kp}{2Y}+\frac{18j}{s}\right).          \tag{13}
+\]
+
+\secpage{14}{Two increments and repeated contacts}
+\lab{Both increments}
+Here we can drop the requirement of a conflict. The shared auxiliaries of $F$ and $G$ belong to opposite groups of $P$, since within a group the distances are at most two, contrary to separation in $Q$. This also specifies the order of the two contacts in the count.
+\begin{itemize}
+\item Two exponents one give at most $3^2$ choices of shared auxiliaries and at most 36 choices of centre by Section 10, with four possible contacts on each side.
+\item With exponents one and two there are at most $2\cdot3\binom32$ choices of shared auxiliaries. On the double side at most three contacts are possible, each allowing total weight at most $j$ across centres. For each centre the other side has at most four contacts.
+\item Two exponents two give at most $\binom32^2$ choices of shared auxiliaries. The first side has at most three contacts with weight at most $j$ each across centres. Once the centre is fixed, the other pair and the centre determine at most one contact, of weight at most $j$.
+\end{itemize}
+The counts before the common factor are bounded by $9\cdot36\cdot16$, $18\cdot3\cdot4$ and $9\cdot3$ respectively, with $h$ for each single side and $j$ for each double side. Including $2s/g_v$ gives at most
+\[
+ W=\frac{2}{\theta}
+    \left(\frac{5184h^2}{s}+\frac{216hj}{s^2}
+                              +\frac{27j^2}{s^3}\right).       \tag{14}
+\]
+
+\lab{Repetition}
+If $Q$ uses a contact of $P$, its other contact is ordinary by uniqueness of the centre. Repeating a contact of type $b$ preserves $b-1$ auxiliaries at the original centre or $b-2$ at any of $b-1$ other centres. The other contact adds at most $24h/(s\theta)$ to its ordinary normalized sum of at most one, by the seven-centre argument of Section 13. For one repeated contact the sum of its factors $2s\,t_F s^{-i_v(F)}$ over centres is
+\[
+  2s^{2-b} t_F(1+(b-1)s).
+\]
+Here $s^{2-b}t_F$ is $h$, $j/s$ or $u/s^2$. Counting both possible repetitions at full cost gives
+\[
+ R_0=4(1+3s)\max(h,j/s,u/s^2)(1+24h/(s\theta)).               \tag{15}
+\]
+
+\secpage{15}{Using the triangle count}
+Set $E_0^*=U+V+W+R_0$. Thus $AE_0^*$ bounds the excess in each conditional expected degree. We give two consequences of (5), always assuming (8) and $Az_0>1$.
+
+\lab{The ordinary test}
+By the ordering argument of Section 4, conditional on its selection, each candidate precedes all its selected neighbours with probability at least $1/(1+A(B_0/Y+E_0^*))$ on average. Comparing with (9) yields
+\[
+             z_0-1/A\le B_0/Y+E_0^*.                           \tag{16}
+\]
+
+\lab{The red-edge test}
+Fix two conflicting candidates $P,Q$ whose owners are disjoint. For candidates $W'$ with owners disjoint from both, conflicting with both, we claim that the sum of $\pi_{W'}/A$ is at most
+\[
+ C_0=8s\left(1/Y+2(k+1)h\right)
+                    +\frac{8h}{\theta}\frac{B_0}{Y}.            \tag{17}
+\]
+If one contact of $W'$ touches a contact of each, there are four pairs to consider, each with distinct contacts. A common neighbour lies on their common face or in their union when they are at distance one. That face must be external as otherwise its owner is shared. At distance two there are at most four options. For one pair the common face contributes at most $2s/Y$ by Section 12. Outside that face at most $k+1$ possible contacts remain, each contributing at most $2s b(F)t_F\le4sh$. Four times this sum gives the first term.
+
+Otherwise choose the contact of $W'$ touching $P$ and a centre for it. In the summation of Section 12 giving $B_0/Y$, the sum of the partner weights $t_G/g_v$ at that centre can be reduced from one to $8h/\theta$. Indeed $v$ is not an owner of a contact of $Q$. Its common neighbours with the two contacts of $Q$ give at most eight possibilities for $G$. This proves (17).
+
+Every triangle with no red edge has selection probability equal to the product of its three marginals, since the auxiliary sets are disjoint. Summing (17) over unordered nonred conflicts counts each such triangle three times. The sum of $\pi_P\pi_Q$ over these conflicts is at most $A M_0 B_0/(2Y)$ by (10), counting each edge twice before division. Multiplying by $A C_0/3$ bounds the expected number of triangles with no red edge. With $e,b,t$ as in Lemma 4 this gives
+\[
+ \frac{2\EE t}{A M_0}\le \frac{A B_0 C_0}{3Y},\qquad
+ \frac{2\EE(e+3b+t)}{A M_0}
+ \le K_*:=\frac{B_0}{Y}+4 E_0^*+\frac{42skp}{Y}+
+                              \frac{A B_0 C_0}{3Y}.
+\]
+
+\secpage{16}{From the two tests to a price}
+In the last bound $4 E_0^*$ includes the full excess and its three extra copies on red edges. The term $42skp/Y$ is for the three extra copies of the plain red contribution. Apply (1) with $y=Az_0-1>0$. By (9),
+\[
+ y(y+2)sm\ge 2yM_0-A M_0 K_*/2.
+\]
+Using $sm/M_0\le 1/(Az_0)$ and simplifying gives
+\[
+                        2(z_0-1/A)^2/z_0\le K_* .               \tag{18}
+\]
+
+\lab{Certificate intervals}
+Take $X=2^{72}$. For each of the $4864$ intervals
+\[
+ \left[\,2^e i/64,\ \ 2^e(i+1)/64\,\right],
+ \qquad -4\le e<72,\qquad 64\le i<128 ,
+\]
+the accompanying arithmetic gives a positive $Y$ ruling out (5) at its left endpoint $x_0$. We use (18) for $e<11$, (16) for $11\le e<24$ and (6) thereafter. The parameters for pairs are given below.
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$e$ starts at&$-4$&2&6&9&11&14&18&21\\
+\midrule
+$A$&14&17&21&25&12&18&28&46\\
+$\theta$&.56&.46&.35&.28&.31&.21&.14&.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use a column of parameters until the next start, ending before $e=24$. Round a positive root up to the nearest multiple of $10^{-21}$, denoting that operation by brackets. At $x_0$ take
+\[
+ s=\left[(2Au^2/\theta)^{1/5}\right]\quad(e<24), \qquad
+ s=\frac{19}{10}\left(\frac54\right)^{\lfloor(e-24)/4\rfloor}
+         \left[(w_4/x_0)^{1/3}\right]\quad(e\ge24).
+\]
+
+\lab{Why one endpoint suffices}
+Freeze all parameters including $s,Y$. For $x\ge x_0$, the values $h,j,u$ can only decrease. Condition (8) persists, $z_0$ can only increase, and all costs on the right of (16) and (18) are nonincreasing. The left side of (18) increases with $z_0>1/A$. In (6) only the first term depends on $x$ and it decreases. Thus every certificate remains valid at every larger $x$.
+
+\secpage{17}{Reproducing the price calculation}
+For $e<24$ write $z=1-\theta/4-16kh$ and $E_0^*=D_0+D_1/Y$ by (12)--(15), where
+\[
+                    D_1=(9+72kh/\theta)p.
+\]
+The following rules give rational numbers to round strictly upwards to the next multiple of $10^{-13}$ for $Y$.
+\begin{enumerate}
+\item For $e<11$, use $2z_0-4/A+2/A^2$ as a lower bound for the left side of (18), since $z_0\le1$. Subtract $K_*$ and collect the terms as $d-c/Y-q'/Y^2$, with
+\[
+\begin{aligned}
+ d&=2z-4/A+2/A^2-4D_0,\\
+ c&=4p+B_0+4D_1+42skp+(AB_0/3)\,16s(k+1)h,\\
+ q'&=(AB_0/3)(8s+8hB_0/\theta).
+\end{aligned}
+\]
+All three are positive. Round $c/d+q'/c$ upwards. Since $Y>c/d$, this gives $dY>c+q'/Y$.
+\item For $11\le e<24$, round $(2p+B_0+D_1)/(z-1/A-D_0)$ upwards.
+\item For $e\ge24$, round $(4p+ks)$ divided by one minus the first term on the right of (6) upwards.
+\end{enumerate}
+
+\lab{Price function}
+Use price one below $1/16$. For $1/16\le x<X$ put
+\[
+   \rho(x)=\min\left(1,\ \frac{\min_{x_0\le x}Y(x_0)}{x}\right).
+\]
+This is nonincreasing. A purchase at price below one is available by failure of (5). When the price is one we can simply stop and repair. For a purchase changing $x$ to $x'$ the cost divided by $m$ is at most
+\[
+            \rho(x)(x-x')\le\int_{x'}^x\rho(t)\dd t.
+\]
+This also holds for final repairs with $x'=0$. To integrate over a certificate interval, multiply the running minimum of $Y$ by $(1/i+1/(i+1))/2$, an upper bound for $\log(1+1/i)$ by convexity of $1/t$. Count $1/16$ separately.
+
+\secpage{18}{Truncating the initial load and finishing}
+To start below $X$ take an inclusion-maximal subfamily of the contacts with
+\[
+           D(f)\le 2X/11\quad\text{on base faces},\qquad
+           D(f)\le 20\,000\,000 X\quad\text{on external faces}.
+\]
+Its normalized weight is less than $X$. Indeed the proof of (6) with $s=6\cdot10^{-13}$ and these load bounds would otherwise give
+\[
+ 1\le \frac{\max_b w_b s^{1-b}+12w_2/s+4kw_2}{X}
+              +8/11+20\,000\,000ks <1 .                       \tag{19}
+\]
+The right inequality is a numerical check.
+
+Purchase each face loaded to at least $999/1000$ of its limit in this subfamily. These purchases protect every omitted contact by maximality, since $1000 w_2$ is smaller than either limit. The sum of base loads is less than $4mX$ and of external loads less than $kmX$. Thus this step costs, per packed row, at most
+\[
+      \frac{1000}{999}\left(22p+\frac{k}{20\,000\,000}\right).
+\]
+Drop all protected contacts. Use the price function on what is left. Each further purchase removes a contact, so this procedure terminates.
+
+\lab{Numerical bounds}
+The checks of Section 19 give the following upper bounds. The table excludes the separate cost $1/16$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Step & Intervals & Cost per packed row\\
+\midrule
+Red-edge test & 960 & .156649600\\
+Ordinary test & 832 & .012416788\\
+Single contacts & 3072 & .012249895\\
+Initial truncation & & .002502587\\
+\bottomrule
+\end{tabular}
+\end{center}
+Including $1/16$ the total is below $0.246319$.
+
+\lab{Cover}
+Unless Lemma 3 already proves the theorem, retain all active faces, fewer than $6m$, and all purchased faces. Draw the marks of Lemma 5 and remove every marked base face except those retained. Packed rows keep a face by the cap, private rows keep an active face and rows with at least five owners keep a base face. Each remaining contact needs a repair with probability at most its weight. Adding one face per uncovered contact has already been charged. The expected cover size per packed row is at most
+\[
+                 k-(k-6)p+0.246319 < k-1.004 .
+\]
+This proves Theorem 1 and hence Corollary 2.\done
+
+\secpage{19}{Checks and attribution}
+\lab{Arithmetic}
+The primary verifier \texttt{checks/budget.py} treats every decimal as a rational number. It uses the alternating truncations in Section 8, integer root comparisons and rational arithmetic. It checks every denominator, (8), $Az_0>1$ and the strict reverse of the applicable test on each interval, as well as (19) and the final total. The rules in Sections 16 and 17 specify all parameters without a numerical optimizer.
+
+The independent program \texttt{checks/independent.py} computes binomial probabilities with full integer powers. It uses binary enclosures of roots, evaluates the cost differences from the incidence counts at three values of $1/Y$, and solves the resulting quadratic or linear inequality. It bounds the logarithm by its alternating expansion through degree seven. The two budgets can differ because of the choices of rational upper bounds. Each gives a saving above $1.005$. The second program checks that halving each proposed $Y$ fails its sufficient test, that halving the pair sampling rate fails a coin condition and that doubling the external truncation limit violates the chosen numerical inequality.
+
+\lab{Additional tests}
+The script \texttt{checks/marks.py} checks the constructions in Sections 5 and 6. The script \texttt{checks/local.py} tests (1) on every graph through five vertices with all choices of red edges, including controls dropping each of the two correction terms. It also checks the distance counts at three small uniformities. The optional Lean file \texttt{checks/Counting.lean} proves the algebra of the deletion and expectation arguments under their explicit counting hypotheses, and the final budget implication. These are partial formal checks. We compare the source tables with the certificates using \texttt{checks/tables.py}.
+
+\lab{Relation to earlier work}
+The link argument is from Davis and collaborators~\cite{davis}. The private-row observation is used by Yu~\cite{yu} and Davis and collaborators~\cite{mult}. The single-contact estimate draws on Martini's sampling argument~\cite{martini}. Sections 3, 5, 7, 8 and 10--14 adapt the earlier papers~\cite{rank,pair}. Here we use a new graph estimate for the conflicts, a count of the possible centres when both factors change, and different purchasing tests at different loads. The underlying small densities are credited in Sections 5 and 6.
+
+\lab{Reproduction}
+Run \texttt{bash -euo pipefail verify.sh} in the
+\href{https://github.com/Javilop/erdos-719/tree/main/supplements/marked-pairs}{article directory} of the repository \texttt{Javilop/erdos-719}.
+The directory contains the data, source, licences and instructions.
+
+\lab{AI use}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6) extensively for mathematical research, proof development, literature review, code, verification and writing.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4.2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{mult} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}.
+Research note, revision \texttt{f52a94a}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{ff} P. Frankl and Z. Füredi. An exact result for 3-graphs. Discrete Mathematics \textbf{50} (1984), 323--328.
+\bibitem{gs} K. Gunderson and J. Semeraro.
+\href{https://arxiv.org/abs/1509.03268}{Tournaments, 4-uniform hypergraphs, and an exact extremal result}. arXiv:1509.03268.
+\bibitem{switch} K. Gunderson and J. Semeraro. \href{https://arxiv.org/abs/2204.10775v1}{Turán numbers and switching}. Discrete Mathematics \textbf{348} (2025), 114275.
+\bibitem{rank} J. Lopez. \href{https://github.com/Javilop/erdos-719-rank-threshold/blob/19b3dfb1ff53a7f78403f27b4c2edf8604507c76/paper.pdf}{The Erdős--Sauer decomposition bound from rank 262143}. 18 December 2026.
+\bibitem{pair} J. Lopez. \href{https://github.com/Javilop/erdos-719-paired-exchanges/blob/8bccbc341d5b0012c2649edd87640b1c4fff1fa3/paper.pdf}{Paired exchanges for the Erdős--Sauer problem}. 19 December 2026.
+\bibitem{martini} N. F. Martini.
+\href{https://github.com/rolottr/erdos-719/blob/e6dda6c2b6960567b26aa18ad6a0250e4d92fa12/Erdos719/SharperCubic.lean}{Cubic and quartic ranges for the Erdős--Sauer decomposition problem}.
+Erdős Problem 719, version 2.3.0 preview, revision
+\texttt{e6dda6c}, 17 December 2026. See in particular
+\texttt{tripleSample}, \texttt{tripleStep} and \texttt{tripleReduce}.
+\bibitem{pyz} O. Pikhurko, J. Yang and X. Zhu.
+\href{https://arxiv.org/abs/2610.11757}{Turán densities of hypergraph augmentations}.
+arXiv:2610.11757v2, 22 October 2026, Section~3.
+\bibitem{shearer} J. B. Shearer. A note on the independence number of triangle-free graphs. Discrete Mathematics \textbf{46} (1983), 83--87.
+\bibitem{sid} A. Sidorenko. \href{https://arxiv.org/abs/2205.02006v4}{Turán numbers of $r$-graphs on $r+1$ vertices}. J. Combin. Theory Ser. B \textbf{169} (2024), 150--160.
+\bibitem{yu} Y. Yu.
+\href{https://zenodo.org/records/24766617}{Erdős Problem 719 holds when each edge lies in $\le 1+\lfloor r/2\rfloor$ copies of $K_{r+1}^r$}.
+Zenodo 24766617, 3 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

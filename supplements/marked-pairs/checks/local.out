@@ -1,0 +1,7 @@
+graph order, cases, failures without red cost, without triangle cost 1 1 0 0
+graph order, cases, failures without red cost, without triangle cost 2 3 0 0
+graph order, cases, failures without red cost, without triangle cost 3 27 7 1
+graph order, cases, failures without red cost, without triangle cost 4 729 63 1
+graph order, cases, failures without red cost, without triangle cost 5 59049 1153 21
+distance checks 15
+two-increment coefficients 5184 216 27
