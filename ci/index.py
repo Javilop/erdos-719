@@ -32,6 +32,8 @@ def download(row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--write-manifest", action="store_true",
+                        help="regenerate MANIFEST.sha256 from the validated bibliography")
     args = parser.parse_args()
     rows = [verify(r) for r in json.loads((ROOT / "papers.json").read_text())]
     bib = (ROOT / "README.md").read_text()
@@ -43,7 +45,16 @@ def main():
         base = "https://github.com/" + n
         if f"{base}/blob/{rev}/{f}" not in bib or f"{base}/tree/{rev}" not in bib:
             raise ValueError(f"missing link for {n} at {rev}")
-    print(f"Index entries checked: {len(rows)} PDFs in {len(repos)} repositories.")
+    manifest = ROOT / "MANIFEST.sha256"
+    expected = "".join(
+        f"{digest}  {name.split('/')[1]}/{file}\n"
+        for name, _, file, digest in rows
+    ).encode("ascii")
+    if args.write_manifest:
+        manifest.write_bytes(expected)
+    if manifest.read_bytes() != expected:
+        raise ValueError("MANIFEST.sha256 differs from papers.json")
+    print(f"Index and MANIFEST.sha256 checked: {len(rows)} PDFs in {len(repos)} repositories.")
     if args.download:
         with ThreadPoolExecutor(max_workers=4) as pool:
             for status in pool.map(download, rows):

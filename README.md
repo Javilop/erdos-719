@@ -81,6 +81,14 @@ The links below pin both the PDFs and the corresponding source trees to specific
 
 Run `python3 -B ci/index.py` to check the pinned bibliography and `python3 -B ci/supplements.py` to check the accompanying article directories. Use `python3 -B ci/index.py --download` to compare the PDFs with the SHA-256 digests in the index over HTTPS.
 
+To check all 41 saved PDFs offline, put [MANIFEST.sha256](MANIFEST.sha256) in the directory containing the 37 repository folders. Keep each PDF under its repository name, for example `erdos-719-active-points/paper.pdf` and `erdos-719-link-covers/nine.pdf`. From that directory run
+
+```sh
+sha256sum -c MANIFEST.sha256
+```
+
+Each file should report `OK`. The index check compares the manifest byte for byte with the entries in [papers.json](papers.json), in their original order. After updating the bibliography, run `python3 -B ci/index.py --write-manifest` from this repository's root to regenerate the manifest.
+
 The verification workflow records its commit. It validates each article's SHA256SUMS file before running `bash -euo pipefail verify.sh` from the article directory. The manifest uses paths relative to that directory, without a leading `./`, and covers all files except itself. The manifest includes README.md, paper.pdf, paper.tex and verify.sh. Passing these checks establishes only what the individual programs verify. The earlier repositories have their own verification runs.
 
 ## Attribution and licensing
