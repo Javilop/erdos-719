@@ -1,0 +1,18 @@
+Cycle length 4 labelled 1 types 1
+Cycle length 6 labelled 17 types 6
+Six-cycle types in A, B, C and without loops 3 1 1 1
+Cycle length 8 labelled 889 types 85
+Savings 4 forms 1 full 1 pairs 9 positive 9 edges checked 24
+Savings 6 forms 17 full 4 pairs 205 positive 31 edges checked 72
+Savings 8 forms 889 full 58 pairs 14133 positive 441 edges checked 1040
+Two pairs 4 choices 207 restricted 27 faces 192
+Two pairs 6 choices 1460 restricted 98 faces 1464
+Two pairs 8 choices 40103 restricted 193 faces 4212
+Matching sizes checked on 32768 graphs on 6 vertices
+New cover on all four-sets of six points plus common members [(8, 8), (11, 11), (15, 15), (18, 18), (30, 30)]
+Singleton covered and failed local certificate rejected
+Saturated simplices in ranks 2 through 12
+Odd example 27 tetrahedra, optimum (9, 0), 5 residual and 23 total faces
+Four chain lengths 1,2,3,8. Last size 88 tetrahedra and 64 faces
+Ten-cycle control with four pending members through 245, optimum (13, 0)
+Controls for augmentation, product improvement and paired contacts

@@ -1,0 +1,1154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A shadow bound and short contact cycles},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.14}
+\renewcommand{\ttdefault}{lmtt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\newcommand{\supp}{\href{https://github.com/Javilop/erdos-719/tree/main/supplements/contact-cycles}{\texttt{supplements/contact-cycles}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\dom}[3]{#1\!\mid\!#2\!\mid\!#3}
+\newcommand{\R}{\mathcal R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\st}{\mathbin{\triangle}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+A shadow bound and short contact cycles\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+We bound the covering number in any rank when each facet occurs
+at most twice, with a correction for certain odd components. For
+four-sets we apply this estimate after paying for contacts between
+two packings. When the contacts form short cycles, we save up to
+three initial purchases in the absence of private members. The argument uses changes
+of two matchings and a count on boundaries of four-sets.
+
+\sect{1}{The packing criterion}
+Let $\F$ be any finite family of distinct four-sets. Its members
+\emph{touch} if they share a triple, called a face, including when
+equal. Otherwise they \emph{avoid} one another. The contact graph
+joins distinct touching members. Let $\tau$ be the fewest faces
+covering $\F$ by inclusion, and $\nu$ the largest size of a packing,
+a subfamily of mutually avoiding members. A member outside a packing
+is \emph{private} if it touches exactly one packed member.
+
+\heading{Theorem 1}
+Assume $\F$ is nonempty and no maximum packing has a private
+member. Let $M,N$ be maximum packings with $h=|M\cap N|$.
+If the contact graph on their symmetric difference consists of
+cycles of lengths $4,6,8$, then
+\[
+     \tau\le 3\nu+h-g(h),\qquad
+     g(h)=
+     \begin{cases}
+       1& h=0,\\
+       2& h=1,2,\\
+       3& h\ge3.
+     \end{cases}
+\]
+In particular $\tau\le3\nu$ for $h\le3$, strictly for $h\le1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \x/\n in {0/4,3.15/6,6.3/8}{
+  \begin{scope}[xshift=\x cm]
+  \foreach \i in {1,...,\n}{
+     \draw[ink,thick] ({360*\i/\n+45}:0.88)--({360*(\i+1)/\n+45}:0.88);}
+  \foreach \i in {1,...,\n}{
+     \ifodd\i
+       \fill[sea] ({360*\i/\n+45}:0.88) circle(3pt);
+     \else
+       \draw[ink,thick,fill=white] ({360*\i/\n+45}:0.88) circle(3pt);
+     \fi}
+  \end{scope}}
+\fill[sea] (7.5,.31) circle(3pt) node[right=3pt] {$M\om N$};
+\draw[ink,thick,fill=white] (7.5,-.31) circle(3pt) node[right=3pt] {$N\om M$};
+\end{tikzpicture}
+\end{center}
+
+Only the contact graph matters here. For instance, writing sets by
+juxtaposition, the following eight members form one allowed cycle, with
+no point in all eight.
+\[
+                   0123,\ 1234,\ 2345,\ 0345,\ 0456,\ 0156,\ 0167,\ 0127 .
+\]
+Section~6 gives a local hypothesis and Section~15 a polynomial search.
+
+\newsec{2}{A bound in terms of the shadow}
+For a finite family $\G$ of distinct $k$-sets, let $\partial\G$ be
+the family of all their $(k-1)$-subsets, called \emph{facets}.
+The contact graph $G$ now joins distinct members with a common
+facet. Let $\tau_{k-1}$ denote the covering number by facets.
+Call a component \emph{saturated} if it is $k$-regular.
+
+\heading{Theorem 2}
+Let $k\ge2$ and suppose every facet occurs in at most two members
+of $\G$. Let $o$ be the number of saturated components of odd order.
+Then
+\[
+             \tau_{k-1}(\G)\le \frac{|\partial\G|}{k}+\frac{o}{2}.
+\]
+The correction vanishes in odd rank. The bound is attained by the
+family of all $k$-subsets of a $(k+1)$-set.
+
+\heading{Proof}
+Davis and contributors~\cite{davis} use matching pairs in the
+multiplicity-two case of Erd\H{o}s--Sauer. We estimate the
+cost in terms of the shadow. Write $n=|\G|$ and $e=|E(G)|$. Two members have at most one
+common facet, and each graph edge counts a facet occurring twice.
+Thus $|\partial\G|=kn-e$. Also $\tau_{k-1}(\G)=n-\mu(G)$,
+where $\mu$ is the graph matching number. Indeed a matching lets
+us cover each matched pair with one facet. Conversely, assigning
+each member to a chosen facet gives groups of size at most two.
+The groups of size two form a matching.
+
+For $S\subseteq V(G)$ let $b(S)$ count facets occurring exactly
+once among the members of $S$. We have
+\[
+                  b(S)=k|S|-2|E(G[S])|.
+\]
+If positive, $b(S)$ is at least $k$. Each $(k-2)$-set belongs to
+an even number of the counted facets, since each $k$-set containing
+it contributes two before cancellation modulo two. For any one
+counted facet, each of its $k-1$ subfacets thus requires another
+counted facet. These are distinct. If $b(S)=0$, then $S$ is a union
+of saturated components.
+
+Work in a connected component $H$ of order $v$. By Tutte--Berge
+\cite{matching}, choose $D\subseteq V(H)$ of size $d$ such that
+$2\mu(H)=v+d-q$, with $q$ the number of odd components of $H-D$.
+If each odd component $S$ is a proper subset of $H$, its edge count
+is at most $k(|S|-1)/2$ by the preceding paragraph. Bounding
+the edges incident with $D$ by $kd$ gives
+\[
+      |E(H)|\le kd+\frac{k}{2}(v-d-q)=k\mu(H).
+\]
+The same proof works when $D$ is empty and $H$ is odd but
+unsaturated. In the remaining case $|E(H)|/k=v/2=\mu(H)+1/2$.
+Sum over the components and use the two identities above.
+For odd $k$ a $k$-regular graph has even order. The stated example
+has contact graph $K_{k+1}$.\done
+
+\newsec{3}{Paying for contacts between two packings}
+The desired inequality $\tau\le 3\nu$ is the four-set case of a
+conjecture of Aharoni and Zerbib~\cite[Conjecture~1.10]{az}.
+For a triple system with $v$ vertices and $e$ edges, take $\F$ to
+consist of the vertex sets of its tetrahedra. Deleting a cover
+leaves at most $\ex_3(v,K_4^{(3)})$ edges. Thus $\tau\le3\nu$
+implies that grouping the four faces of each packed tetrahedron
+and leaving all other edges as singleton parts gives
+$e-3\nu\le \ex_3(v,K_4^{(3)})$ parts, as required in these cases of
+Erd\H{o}s--Sauer~\cite{er,bloom}.
+
+We first record a test without a cycle hypothesis. Let $M,N$ be
+packings of the same size $m$. Let $h=|M\cap N|$ and $s=m-h$.
+Take
+\[
+       A=\partial(M\om N),\qquad B=\partial(N\om M),\qquad
+       e=|A\cap B|.
+\]
+Buy all $4h$ faces of the common members and the $e$ faces of
+$A\cap B$. The $8s-2e$ faces in $A\st B$ are called \emph{free}.
+We allow buying in advance any further $b$ of the free faces.
+
+\heading{Proposition 3}
+Suppose every member still uncovered uses two faces in $A\om B$
+and two in $B\om A$, and each face occurs in at most two such
+members. For this remaining family $\R$ let $o$ be as in Theorem~2
+and let $\rho$ count all free faces absent from $\partial\R$,
+including the $b$ bought in advance. Then
+\[
+          \tau \le 3m+h+
+           \frac{2(e-2s)+4b+2o-\rho}{4}.
+\]
+Indeed $|\partial\R|=8s-2e-\rho$, so the bound follows on adding
+Theorem~2 to the initial cost $4h+e+b$.
+
+If both packings are maximum and neither has a private member,
+the two faces on each side are automatic. Every remaining member
+must touch at least two members of each packing, by maximality and
+absence of private members. The contacts use distinct faces, since
+shared faces were bought.
+
+\heading{How much slack is needed}
+With these assumptions the contact graph on the difference has
+minimum degree at least two when nonempty. It has $2s$ vertices
+and $e$ edges. Thus $e-2s$ measures the excess over a union of
+cycles. Whenever the multiplicity condition can be met, a
+sufficient numerical test for $\tau\le 3m$ is
+\[
+             \rho\ge 4h+2(e-2s)+4b+2o-3,
+\]
+using integrality. The tests after the initial purchases concern
+just the remaining members and require no proof of maximality.
+
+\heading{Short cycles}
+In Theorem~1 we have $e=2s$. We take $b=0$ and prove the other
+conditions of Proposition~3 with $\rho\ge 4o$. The independent
+choices on the cycles will be important. Earlier cycle and matching
+tests~\cite{cycle,domains} use a fixed pair of points throughout
+each domain. Here we permit the intersections to vary along a cycle.
+
+\newsec{4}{Candidates on a contact cycle}
+In the proof of Theorem~1 write the members of a cycle $C$ in
+order as $U_0,\dots,U_{n-1}$. Its options consist of the even or
+the odd positions. The contact graph is induced, so every member
+of the cycle has two bought and two free faces. A free face lies
+in just one cycle member. Any choice of an option on every cycle,
+together with $M\cap N$, gives a maximum packing.
+
+Fix $T\in\R$ and write $u_C,v_C$ for its contact counts in the
+two options. Choosing the fewer contacts on each cycle gives
+\[
+             2\le\sum_C\min(u_C,v_C)
+             \le\frac12\sum_C(u_C+v_C)\le 2 .
+\]
+The first inequality uses the assumption on private members.
+For the last one, each contact uses a different free face of $T$.
+Hence every $u_C=v_C$ and all four faces are used. The nonzero
+counts are $(1,1)$ at two cycles or $(2,2)$ at one.
+
+\heading{Local lists}
+In a single cycle enumerate all four-sets on its points containing
+no bought face of the cycle and with counts $(1,1)$ or $(2,2)$.
+Call these \emph{candidates}. Write $L_C(T)$ for the faces of a
+candidate $T$ giving contacts in this cycle. This lists every
+possibility needed above, since two different faces in $L_C(T)$
+already contain all four points between them.
+
+Form a graph $J_C$ on the $(1,1)$ candidates. Two are adjacent
+when their sets $L_C$ intersect. An \emph{outside face} of such
+a candidate is either face outside its $L_C$.
+
+\heading{Lemma 4}
+For $n=4,6,8$ the following statements hold.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Every free face of $C$ is used in the lists $L_C$ at most
+twice. Each $(2,2)$ candidate has a face used just once.
+\item The graph $J_C$ has maximum degree at most two.
+Each cycle component has length $n$, with length four also
+allowed for $n=8$.
+\item If $n=6$ and $J_C$ has a cycle component, one of the
+following holds.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item[A.] There is just one cycle component and at least four
+free faces are used by no candidate.
+\item[B.] In the unique cycle component three candidates have
+a common outside face.
+\item[C.] There are just two cycle components and no other
+candidates. Their candidates are paired across the components
+by sharing an outside face.
+\end{itemize}
+\end{enumerate}
+For instance $0237$ on the eight members in Section~1 has
+$L_C(0237)=\{023,027\}$. Its outside faces are $037,237$.
+Section~18 uses this candidate to join two cycles.
+
+\newsec{5}{Finite check and compensation}
+\heading{Proof of Lemma 4}
+We give a finite proof. The code and the complete table by point
+incidences accompany the paper. Begin with the ordered path
+$0123,1234,2345$. This normalization is possible since the
+outer members share exactly two points. At each step delete a
+point of the last member and add either a previously seen point
+outside it or the next unused symbol. Test that the new member
+avoids every earlier one except its predecessor and, at the last
+step, touches the first. We may prune an intermediate member
+$U_i$ if $|U_0\om U_i|>n-i$, since a step gains at most one
+point of $U_0$.
+
+For each cycle record the multiset of masks of its points, a mask
+giving all positions containing that point. With positions fixed
+this determines the cycle up to names. Compute all $L_C$ by testing
+the four-subsets of the union. Count occurrences of each face,
+form $J_C$ by intersecting the lists and inspect each connected
+component of degree two throughout. For length six, test A first,
+then B by counting outside faces and C by the cross incidences
+of outside faces. The results are as follows. The last column
+counts the types in cases A, B and C respectively.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & Fixed positions & Up to rotations and reflections & A, B, C\\
+\midrule
+4 & 1 & 1 & ---\\
+6 & 17 & 6 & $3,1,1$\\
+8 & 889 & 85 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+All tests pass. Section~20 describes a second complete enumeration.
+\done
+
+\heading{First estimate for Theorem 1}
+Lemma~4 gives multiplicity at most two in $\R$. Consider an odd
+saturated component $H$ of its contact graph. No $(2,2)$ candidate
+appears in $H$, by the face of multiplicity one. On each cycle $C$
+the members of $H$ with contacts there form a union of whole cycle
+components of $J_C$. Indeed both faces used by each such member
+must each be shared with another member of $H$.
+
+Summing the lengths of those cycle components over $C$ gives
+$2|V(H)|$, twice an odd number. Thus there are oddly many
+components of length six. Case B cannot contribute since its
+common outside face would occur three times. In C, if both
+contribute they contribute to the same $H$ by the pairing and
+cancel in parity. If just one contributes, no candidate of the
+other can be in $\R$, by the same pairing. Its faces in $L_C$
+are then unused, giving six unused faces. Thus $H$ accounts
+for at least four unused free
+faces in case A or C. Different odd saturated components cannot
+use the same such cycle $C$. This gives $\rho\ge 4o$.
+Substitution in Proposition~3 even gives
+\[
+                     \tau\le3\nu+h-\lceil \rho/8\rceil .
+\]
+In particular $8h$ unused free faces suffice in the presence of
+common members.\done
+
+\newsec{6}{Which initial purchases can be omitted?}
+We now sharpen the bound in Section~5. In fact, the argument needs
+only two packings of size $m>0$ with the stated cycles, provided
+every member outside their union touches at least two members in
+every choice of the cycle options together with the common members.
+This condition can be checked by adding the common contacts and
+the smaller count on each cycle. We will use $m$ in place of $\nu$.
+
+Write $P$ for the $2s+4h$ initial purchases. For $f\in P$, a
+\emph{witness} for $f$ is a member $T$ of $\F$ such that
+$\partial\{T\}\cap P=\{f\}$. An initial purchase with no witness
+is \emph{available}. We can drop any collection of available
+purchases whose triples intersect pairwise in at most one point.
+No member can contain two of them.
+
+\heading{Counting witnesses}
+Consider one cycle $C$ of length $n$. An \emph{external candidate}
+is a four-set on the points of $C$ containing no purchased contact
+of $C$, with at least one contact on each side and two or three
+contacts altogether. Write $a$ for their number and $t$ for the
+number of $(2,2)$ candidates. An \emph{internal candidate} for a
+purchased contact $f$ of $C$ is a four-set on its points with
+just this one purchased contact of $C$, touching at least two
+members on each side. Let $d$ count
+the purchased contacts with an internal candidate.
+
+Every witness occurs in one of these lists. If $f$ comes from a
+common member, it accounts for one contact in every choice. A
+purchase on a cycle also gives one contact in every choice, since
+its two incident members are on opposite sides. No witness is an
+offered member. By choosing independently, some cycle must supply
+another contact on both sides. If this is the cycle supplying $f$,
+we get an internal candidate. Otherwise we get an external one.
+Those two additional contacts use distinct free faces, which
+determine the four-set. Two cycles cannot both supply such
+additional contacts, since $T$ has only three faces besides $f$.
+
+\heading{Slots}
+Reserve one slot per external candidate absent from $\R$ and one
+per purchased contact with an internal candidate. Each slot can
+account for witnesses of at most one purchase. For counting, add
+two empty slots per $(2,2)$ candidate absent from $\R$. If $w$ is
+the sum over members of $\R$ of half the number of faces used on
+$C$, this makes $a+2t+d-w$ slots on $C$. A slot may be present even when its candidate is
+absent from $\F$.
+
+\heading{Example}
+In the six-cycle of Section~15, the internal candidate $0124$
+touches four consecutive members. The intersections are
+\[
+  \begin{array}{c|cccc}
+      \text{member}&0145&0125&0123&1234\\
+      \text{face}&014&012&012&124 .
+  \end{array}
+\]
+The two middle contacts use the single purchase $012$.
+The two others use free faces, one on each side.
+
+\newsec{7}{The cost of the residual family}
+Let $X$ be the contact graph of $\R$, $p=|\R|$ and $\mu$ the size
+of a maximum matching of $X$. By Sections~2 and~5 we have
+\[
+  \delta=s-p+\mu\ge0,\qquad
+  \rho-2o\le 4\delta,\qquad \rho\ge4o .
+\]
+In particular $\delta=0$ implies $\rho=o=0$. Covering paired
+members together and unpaired members individually costs $p-\mu$,
+giving $3m+h-\delta$ with $P$.
+
+\heading{Local counts}
+The enumeration in Section~5 gives
+\[
+                       a+2t+d\le2n.                  \tag{1}
+\]
+If all $2n$ free faces occur on the lists $L_C$ from Section~4,
+the external candidates all have counts $(1,1)$, and each
+purchased contact has at most two internal candidates. These
+tests just require running over the four-subsets of the support,
+sorting them by their purchased contacts and their counts on
+each side.
+
+Let $U$ be the set of available purchases. Summing the slot
+counts, using $\sum_C n=2s$ and $\sum_C w=2p$, gives
+\[
+          |U|\ge 2s+4h-(4s-2p)=4h+2\mu-2\delta.       \tag{2}
+\]
+
+\heading{Assignments}
+Fix a maximum matching of $X$. We may choose a face of each
+unpaired member freely. Match some of these members to distinct
+slots. An external slot can be served by buying a free face on
+its cycle shared with its candidate. An internal slot can be
+served in this way if it has exactly one internal candidate.
+Empty slots may be served using their $(2,2)$ candidate as well.
+Form a bipartite graph with these allowed assignments. A slot with
+two or more internal candidates has no edge.
+
+After such an assignment, call a purchase available also if
+\emph{every} slot accounting for one of its witnesses has been
+served. We only count this specified reason for availability,
+ignoring any other incidental coverage. Purchases in $U$ stay
+available. We may again drop any collection of available triples
+meeting pairwise in at most one point.
+
+\heading{Number of deletions required}
+After the residual matching, we seek $\max(0,g(h)-\delta)$
+deletions from $P$. The nontrivial cases are shown here.
+\begin{center}
+\begin{tabular}{@{}c rrr@{}}
+\toprule
+Common members & $\delta=0$ & $\delta=1$ & $\delta=2$\\
+\midrule
+$0$ &1&0&0\\
+$1,2$&2&1&0\\
+$3$ or more&3&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newsec{8}{Assignments outside a fixed pair}
+Fix a pair $K$ of points. Call a triple \emph{outside} $K$ if
+it does not contain $K$. Retain all external and empty slots,
+but only the internal slots for purchases outside $K$. We claim
+that \emph{every} maximum matching in this assignment graph gives
+at least $2h-5\delta$ available purchases outside $K$, for every
+fixed maximum matching of $X$.
+
+\heading{A local calculation}
+On a cycle $C$ let $q$ count its purchased contacts containing $K$,
+and let $d'$ count the internal slots retained. Put
+\[
+                b_C=q+d'+a+2t-2n .
+\]
+Use the candidates $V$ of Section~4 as vertices. Give a $(2,2)$
+candidate capacity two. Give a $(1,1)$ candidate capacity two, one
+or zero as the left side in the following comparison is larger,
+equal or smaller than the right side.
+\[
+           2\sum_{g\in L_C(V)}|K\cap g|
+                \quad\text{compared with}\quad 3|K\cap V|.
+\]
+For a member of $\R$ the total capacity over its cycles is two.
+Indeed each point occurs in three faces. When two cycles are
+used their comparisons are opposite.
+
+Join two candidates using the same free face, labelling the edge
+by that face. For each retained internal slot having a unique
+internal candidate $T$, add a vertex of capacity two. Join it to
+a candidate $V$ if a face of $T$ in $L_C(V)$ occurs on no other
+list $L_C$. Use this face as edge label.
+
+There is a list of $2\max(0,b_C)$ edges with distinct labels and
+degrees within the capacities. Moreover $b_C\le0$ in case A of
+Lemma~4. To check this, (1) deals with $q=0$. Otherwise take each
+pair in a purchased contact. Process free faces in order, either
+skipping the face or using one edge with its label and two positive
+remaining capacities. Stop at the required size. The verifier
+checks the returned list directly. Here are the totals over
+cycles with fixed positions, up to names of points.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Cycles & Choices of $K$ & Positive $b_C$ & Edges checked\\
+\midrule
+4 & 1 & 9 & 9 & 24\\
+6 & 17 & 205 & 31 & 72\\
+8 & 889 & 14\,133 & 441 & 1\,040\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newsec{9}{From the local lists to available purchases}
+\heading{Missing faces}
+From the selected edges first discard any whose label is missing
+from $\partial\R$. This discards at most $\rho$ edges since labels
+are distinct even across cycles. For a sharper count, assign each
+odd saturated component the distinct cycle used for it in
+Section~5. If $o_A,o_C$ count assignments of types A and C, then
+\[
+        4o_A+6o_C\le \rho\le 4\delta+2o_A+2o_C .
+\]
+In particular $o_C\le\delta$. Since case A supplies no list edges,
+at most $\rho-4o_A\le6\delta$ edges are discarded.
+
+Each remaining edge has an endpoint in $\R$. Its label occurs
+in $\R$ and Lemma~4 allows only the indicated candidates to use
+it. This also holds at an internal slot because of the uniqueness
+condition on the label. Delete any edge incident with a member
+paired in the chosen maximum matching of $X$. Total capacity two
+at each of its $2\mu$ endpoints costs at most $4\mu$ edges.
+
+Now each edge has exactly one endpoint in $\R$. Two unpaired
+members sharing a label would contradict maximality. The other
+endpoint gives a retained slot, using just the first empty slot
+at an absent $(2,2)$ candidate. This gives a bipartite multigraph
+of maximum degree two between unpaired members and slots. Each
+edge permits an assignment. Its paths and even cycles give a
+matching of at least half the edges. Thus every maximum assignment
+serves at least
+\[
+                     \sum_C b_C-3\delta-2\mu
+\]
+slots. The total number of retained slots is
+\[
+  \sum_C (d'+a+2t-w)=4s-\sum_C q+\sum_C b_C-2p .
+\]
+Subtracting shows that at most $2s-\sum_C q+5\delta$ slots remain
+unserved. The cycle purchases outside $K$ number $2s-\sum_C q$.
+The common members add at least $2h$ other purchases outside $K$.
+Every unavailable purchase outside $K$ requires an unserved slot
+of its own. This proves the claim of Section~8.
+
+\heading{Two deletions}
+Suppose $U$ contains at least four triples through $K$, and
+$2h>5\delta$. Take an available triple outside $K$ after a maximum
+assignment. It meets at most two of those original triples in two
+points. We can therefore drop it together with one of them.
+
+\newsec{10}{Choosing the first deletions}
+We need $g(h)$ savings from $3m+h$, of which $\delta$ have
+already been obtained. Suppose $\delta<g(h)$. For one further
+deletion we are done if $U$ is nonempty. For two, we are done
+if two triples of $U$ intersect in at most one point.
+
+A family of triples meeting pairwise in two points has a common
+pair or lies on four points. Indeed after $abc,abd$ the only
+possibilities missing the pair $ab$ are $acd,bcd$, and either
+one forces all the triples onto these four points. When two deletions are
+needed, either $h\ge1,\delta=0$ or $h\ge3,\delta=1$. Thus
+$|U|\ge4$ by (2). A common pair gives two deletions by Section~9.
+
+\heading{Two equality cases}
+By (2), when just one deletion is needed and $U$ is empty,
+necessarily $h=0$. When two are needed and $U$ lies on four
+points, (2) forces $h=1$ and $U$ consists of all four triples
+on those points. In both cases $\delta=\mu=0$ and $p=s$. If $s=0$, then $m=h=1$ and the
+local hypothesis forces $\F$ to have just one member, so one
+purchase suffices. Otherwise the number of unavailable purchases
+is $2s$, the upper bound on the number of slots. Each must
+therefore correspond to exactly one slot.
+
+We can drop any one of these purchases by a direct choice. For an external
+candidate use a free face on its cycle. Since $\rho=0$, some
+member of $\R$ uses that face. There are at most two candidates
+at an internal slot, each with at least two free faces on its
+cycle. Those two faces lie in different members of $\R$, as
+otherwise the witness itself would belong to $\R$. Thus we
+can cover up to two witnesses using distinct members of $\R$.
+All are unpaired. When $h=1$ the new triple avoids intersection
+in two points with at least one of the four original triples.
+
+\heading{Three deletions}
+Only $h\ge3,\delta=0$ remains, with $|U|\ge12$. Assume that
+we cannot drop three triples meeting pairwise in at most one
+point, even after the assignments of Sections~7--9 for any
+choice of $K$ and both maximum matchings. We show next that
+this forces two fixed pairs of points.
+
+The first pair is forced by the size of $U$, and the second by the
+number of available purchases outside the first pair. The key
+point is that these two pairs can be kept fixed while varying both
+matchings. We will then serve witnesses for individual purchases,
+one purchase at a time, to obtain a contradiction.
+
+\newsec{11}{Two fixed pairs}
+\heading{The first pair}
+Some pair $K$ occurs in at least five triples of $U$. Otherwise
+any clique of triples in $U$ meeting pairwise in two points has
+size at most four. Choose $A,B\in U$ meeting in at most one point.
+The triples of $U$ meeting $B$ in at most one point form a clique,
+or we could drop two of them with $B$. The same holds with
+$A$ in place of $B$.
+
+At least four other triples must meet both in two points. This
+forces $A=xab$, $B=xcd$, and the other four are $xac,xad,xbc,xbd$.
+Both cliques have size four. In the first clique a common pair
+$xa$ or $xb$ would now occur at least five times. A common pair
+$ab$ requires a triple $aby$ with $y$ outside $A\cup B$. So does
+the case of all four triples on four points, since the fourth
+point cannot be $c$ or $d$. But $aby,xac,xbd$ could be dropped
+together. This proves the assertion.
+
+\heading{The second pair}
+Fix $K$ and take any maximum matching of $X$ and then any maximum
+assignment of Section~8. The available triples outside $K$ number
+at least $2h\ge6$. They meet pairwise in two points, since
+otherwise two of them could be dropped with one of the five
+original triples through $K$. Thus they contain a common pair $L$.
+
+The pair $L$ is independent of both choices. With the unpaired
+members fixed, the sets of served slots in maximum assignments
+are connected by swaps of one slot at a time. Indeed the
+symmetric difference of two maximum matchings consists of
+alternating cycles and even paths. Switching a path changes at
+most one served slot on each side of the change. Thus at least
+five of the available triples outside $K$ remain available,
+forcing $L$ to stay the same.
+
+For the same reason the sets of unpaired members of $X$ are
+connected by exchanges of one member. Across such an exchange,
+first take a maximum assignment on the common set of unpaired
+members. Adding either of the two remaining members allows an
+increase of at most one. If it is possible, an augmenting path
+retains every previously served slot. Thus there are maximum
+assignments on the two sides differing by at most one slot
+each way. Again $L$ stays fixed.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.78cm]
+\foreach \x in {0,...,5}{
+    \ifodd\x
+      \draw[ink,thick,fill=white] (\x,0) circle(3pt);
+    \else
+      \fill[sea] (\x,0) circle(3pt);
+    \fi}
+\foreach \x in {0,2,4}{
+    \draw[sea,very thick,shorten <=3pt,shorten >=3pt] (\x,0)--(\x+1,0);}
+\foreach \x in {1,3}{
+    \draw[ink,thick,dashed,shorten <=3pt,shorten >=3pt] (\x,0)--(\x+1,0);}
+\node[below] at (0,-.16) {\small new member};
+\node[below] at (5,-.16) {\small new slot};
+\end{tikzpicture}
+\end{center}
+On an augmenting path the solid assignment replaces the dashed
+one. Both internal slots remain served.
+
+\newsec{12}{Serving up to five witnesses}
+Fix $f\in P$ outside both $K$ and $L$. If it has no internal
+witness, we claim it must have at least six witnesses. Suppose
+it has $z\le5$. They are $f+x$ for distinct $x$ outside $f$.
+Each uses two free faces on its cycle, since $\rho=0$. Each of
+the two faces occurs just once in $\R$, by Lemma~4 and the
+presence of the witness on the local candidate list. Across
+witnesses these faces are all distinct, since two witnesses
+share only $f$.
+
+\heading{Equality in the shadow estimate}
+We have $|E(X)|=4p-4s=4\mu$. Take a set $D$ of maximum size
+among those giving equality in Tutte--Berge. Each odd component
+of $X-D$ can be matched internally leaving any prescribed vertex
+unpaired. Otherwise delete that vertex. The resulting even graph
+has deficiency at least two, so by Tutte--Berge a further deletion
+leaves at least two more odd components than the size of that
+further deletion. Adding both deletions to $D$ keeps or increases
+the deficiency, contradicting maximality of the deficiency or
+the choice of $D$.
+
+There is no odd saturated component of $X$, since $\rho=0$.
+With $q_0$ odd components of $X-D$ the count of Section~2 gives
+\[
+  4\mu=|E(X)|\le 4|D|+2(p-|D|-q_0)=4\mu .
+\]
+Thus $D$ is independent and each of its vertices has degree four. In each odd component of
+$X-D$ exactly four faces occur only once within that component.
+In each even component there are none. Even components have
+perfect matchings, since otherwise a further deletion increases
+the deficiency.
+
+The four faces of an odd component form the boundary of a
+four-set. Indeed each pair occurs evenly often. Starting with
+$abc$, the other faces must be $abx,acy,bcz$. Even counts for
+pairs containing $x$ force $x=y=z$. Boundaries for distinct
+components are disjoint, and they contain all faces of members in
+$D$ as well as the designated faces of the witnesses.
+
+\heading{A matching problem}
+Match the members in $D$ and the $z$ witnesses to distinct
+odd components. A member of $D$ can use a component it touches.
+Each witness can use one with a designated face on the boundary.
+We prove Hall's condition on the next page.
+
+\newsec{13}{A boundary count for Hall's condition}
+If Hall's condition fails, let $S\subseteq D$ and $j$ of our
+witnesses have together fewer than $|S|+j$ neighbours. In the
+union of their neighbours' boundaries, remove the faces of the
+members of $S$. This removes $4|S|$ distinct triples, none of
+the designated faces, which have multiplicity one in $\R$.
+The remaining set $Z$ satisfies
+\[
+  |Z|\le 4(j-1),\qquad f\notin Z.
+\]
+Each pair occurs evenly often in $Z$ and each point occurs a
+multiple of three times, by subtraction of four-set boundaries.
+
+Distribute one unit from each triple of $Z$ equally among its
+points outside $f$. Each of the $j$ points $x$ from the witnesses
+$f+x$ receives at least two units, since both designated faces
+are present. If all three possible triples consisting of $x$ and
+a pair of $f$ occur, it receives at least three. Otherwise the two
+pairs in $f$ form a path. By parity of the pairs joining $x$ to
+the endpoints of that path, at least two more triples containing
+$x$ meet $f$ in a single point. The degree of $x$ is at least
+four and hence at least six. It receives at least
+\[
+                       2+2\cdot\tfrac12+2\cdot\tfrac13
+                        =3+\tfrac23 .
+\]
+Thus $3j\le4(j-1)$, giving $j\ge4$. For $j=4$ equality would
+give just the twelve triples on those points and pairs of $f$.
+Each point of $f$ would have degree eight. For $j=5$ at most one
+of the five points can be missing a pair of $f$. No other point
+can occur with such a pair, since even a single pair would give
+it at least two units by the endpoint parity argument. Some pair
+of $f$ now occurs exactly five times. Both cases are impossible.
+
+Use the resulting matching into the odd components. In each
+matched component, leave unpaired internally a vertex touching its
+assigned member of $D$ or bearing its assigned witness face. Match
+the former to $D$. Leave one vertex unpaired in each remaining
+odd component and use perfect matchings on the even components.
+The number of unpaired vertices is $q_0-|D|$, so this is a
+maximum matching of $X$. The $z$ witnesses can be
+assigned to distinct unpaired members. Augment to a maximum
+assignment while retaining their served slots. This makes $f$
+available outside $K$ without containing $L$, contradicting
+Section~11. The claim follows.
+
+\newsec{14}{Counting purchases outside both pairs}
+On each cycle let $q$ now count purchased contacts containing $K$
+or $L$, and $d'$ the internal slots outside both pairs. At most
+\[
+                            r=a+2t-n
+\]
+external candidates are absent from $\R$, since all $2n$ free
+faces are used and each $(2,2)$ candidate uses four. Reserve one
+unit for each of the $d'$ internal slots. Of our $n-q$ purchases
+outside both pairs this leaves $n-q-d'$ units.
+
+Give each absent external candidate half a unit if
+$2(n-q-d')\ge r$. Otherwise call the cycle \emph{restricted}
+and give the candidate nothing. This never exceeds the budget.
+
+\heading{The local bound}
+At a restricted cycle $C$, let $b(f)$ count the external
+candidates containing a triple $f$ outside both pairs that is
+not in the shadow of $C$. The same enumeration gives
+\[
+             b(f)\le
+       \sum_{A\in\{K,L\}}\frac{2}{|f\om A|}
+       \big|\{x\in f\om A:A\cup\{x\}\in\partial C\}\big|.       \tag{3}
+\]
+To check this, use only cycles on which the lists $L_C$ contain
+all free faces. At least one of $K,L$ must occur in a purchased
+contact, since $q=0$ would give $r+d'\le n$ by (1). For the
+other pair allow all cycle points and two additional points.
+Test (3) on the outside faces of the external candidates.
+The denominators are two or three. Over cycles with fixed
+positions, the counts of unordered pair choices, restricted
+choices and triples tested are
+\[
+ \begin{array}{c|rrr}
+     n&\text{pairs}&\text{restricted}&\text{triples}\\\hline
+     4&207&27&192\\
+     6&1\,460&98&1\,464\\
+     8&40\,103&193&4\,212
+ \end{array}
+\]
+
+Each $A\cup\{x\}$ belongs to at most one cycle shadow. Summing
+(3), a purchase outside both pairs can have at most four external
+witnesses on restricted cycles. If it has no internal witness,
+at least two of its six or more witnesses get half a unit each.
+Hence every purchase outside both pairs receives a unit. The
+budget counts only cycle purchases outside both pairs. Yet at
+least one common member has a face outside both pairs, since
+covering all four faces requires two disjoint pairs whose union
+is that member. This contradiction proves Theorem~1.\done
+
+\newsec{15}{Finding the cover}
+The argument yields a polynomial search from the two given
+packings. Check the contact condition of Section~6. Buy $P$
+and compute a maximum matching size $\mu$ on the $p$ remaining
+members. For $m=h=1$ the family has a single member. In all
+other cases test every choice of
+\[
+                       \max(0,g(h)-\delta)
+\]
+purchases to omit from $P$ that meet pairwise in at most one
+point. This number never exceeds three.
+
+For a proposed omission let $W$ be the members it uncovers,
+besides $\R$. Form a graph on $\R\cup W$ with edges for
+contacts having at least one endpoint in $\R$. Seek a matching
+of size $\mu+|W|$. This forces each member of $W$ to be paired
+with a distinct member of $\R$, leaving $\mu$ pairs internal to
+$\R$. Buying a shared face for each pair and one face for each
+remaining vertex costs $p-\mu$.
+
+At least one test succeeds. In the proof each omitted purchase
+has no witnesses or all its witnesses are assigned to distinct
+unpaired members of $\R$ using free faces. This includes the
+direct choices with up to two witnesses in Section~10. Since no
+member has two omitted faces, these witnesses constitute $W$.
+They extend the matching of $\R$ as required.
+
+\heading{An example needing a changed purchase}
+Take all four-sets of six points. Use the complements of the two
+alternating matchings of the cycle $0123450$ as the two packings.
+Their contact graph is a six-cycle. Every member outside their
+union has two contacts with each option, since its complementary
+pair meets two edges of each matching. Here $m=3$, $h=0$.
+The six initial purchases and the three residual members are
+\[
+\begin{gathered}
+ P=\{012,123,234,345,045,015\},\\
+ \R=\{0134,0235,1245\}.
+\end{gathered}
+\]
+Every initial purchase has a witness. The residual members are
+mutually avoiding, so that $\mu=\delta=0$. The sole witness for
+$012$ is $0124$. Buy $014$ in $0134$, then drop $012$.
+Together with $023$ and $124$ for the other residual members
+this gives a cover of size eight.
+
+Adding three common members on disjoint fresh point sets gives
+$m=6$, $h=3$ and $\delta=0$. The initial purchases and the
+residual matching then cost $21$. The search omits three
+purchases to reach the bound of $18$.
+
+\newsec{16}{Paired positions and a longer cycle}
+A \emph{product}~\cite{prod} consists of single members and pairs
+of distinct touching members called \emph{ends}. Each single or pair
+is one position. Members at different positions must avoid each
+other. Any choice at every position gives a packing.
+
+Offer independent groups, each a cycle as in Section~4 of length
+$4,6,8$, a single member or a pair as above. Members in different
+groups must avoid each other. Write $h,r$ for the numbers of
+singles and pairs, $s$ for half the total length of the cycles
+and $m=s+h+r$. Choosing one option per cycle gives a product
+of size $m$ with $r$ paired positions.
+
+Buy the $2s$ contacts on the cycles and the $4h$ faces of the singles.
+Buy also at most $3r$ faces covering all members touching both ends
+of any one pair. This is possible. At a pair $P=H+b$, $Q=H+z$
+with common triple $H$, buy $H,P-u,bzu$ for any $u\in H$.
+A member touching both ends and missing $H$ has form
+$(H-v)+b+z$ for some $v\in H$, so it is covered.
+
+\heading{Proposition 5}
+For each member $T$ left uncovered let $a(T)$ be the sum over
+cycles of the smaller number of contacts of $T$ with an option.
+Suppose no such $T$ with $a(T)=1$ touches a paired end.
+Then one can construct at least one of the following in polynomial
+time from the data.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item A packing of size $m+1$.
+\item A product of size $m$ with $r+1$ paired positions.
+\item A cover with at most $3m+h$ faces.
+\end{itemize}
+Indeed if $a(T)=0$, choose options and ends avoiding $T$, then
+add it. If $a(T)=1$, choose the minimizing options and pair $T$
+with its unique contact, keeping all old pairs. Otherwise each
+$a(T)\ge2$ and the argument of Sections~4--5 applies. The $4s$
+free faces allow at most $s$ further purchases by a maximum
+matching as in Theorem~2.\done
+
+\heading{Limit of the multiplicity argument}
+Consider the induced cycle
+\[
+  0123,\ 1234,\ 2345,\ 3456,\ 0356,\ 0357,\ 0578,\ 0258,\ 0289,\ 0239.
+\]
+Four candidates $0245,1245,2456,2458$ use $245$. For each of them
+write its two outside faces as $abx,aby$ and give it a separate
+four-cycle with members $azxb,azby,azyw,azwx$, using fresh $z,w$.
+These cycles are independent, since the only faces on old points
+are the outside faces, all distinct and absent from the ten-cycle. Take just the cycle members and the four candidates.
+
+The optimum product has size $13$ with no pairs. At most one
+candidate can be taken and it costs a unit on each of two cycles,
+since it touches a member in each option. Thus every maximum packing
+uses alternating options, with no private member. Lemma~4 fails,
+but prepaying $245$ in Proposition~3 gives a cover of size $27$.
+
+\newsec{17}{An odd saturated component among tetrahedra}
+Let $A=\{0,1,2\}$, $B=\{3,4,5\}$, with new points $p_0,p_1,p_2$.
+Partition the edges of $K_{3,3}$ on $A,B$ into the matchings $D_j$
+given by $i\mapsto 3+((i+j)\bmod 3)$, for $0\le j\le2$. For each
+$j$, use the six-cycle of points given by the edges outside $D_j$.
+Take $p_j$ together with each triple of consecutive points of this
+cycle. This gives an induced contact cycle $C_j$ of six members.
+
+Take these $18$ members and the nine \emph{targets} $T_e$, the
+complements in $A\cup B$ of the edges $e$ of $K_{3,3}$. Each
+triple meeting both parts occurs among the consecutive triples
+exactly once. Indeed for two points in $A$ and one in $B$, the
+omitted matching must link the point in $B$ to the third point
+in $A$, and conversely. This also proves independence of the $C_j$.
+
+The family consists of all tetrahedra in its shadow. No face
+contains two apices $p_j$, or lies in one part. Without an apex
+we must take two points of each part. With $p_j$, the three other
+points must be pairwise at distance at most two on its cycle of
+points. Such triples are consecutive or lie in one part.
+
+\heading{Residual cover}
+For $e\notin D_j$, deleting the endpoints of $e$ from the cycle
+of points leaves four consecutive points. Thus $T_e$ touches two
+consecutive members of $C_j$. This accounts for all four faces of
+$T_e$ on two contact cycles, and none was bought by the cycle
+payments. The nine targets form the graph on a $3\times3$ array
+joining cells in a common row or column. It is connected and
+four-regular. Their $18$ faces require five purchases by Theorem~2
+and the two-member limit at each face. This is the odd correction.
+The total cost is $18+5=23$.
+
+\heading{Maximum packings}
+The targets in a packing correspond to a matching of edges $e$.
+Each cycle containing at least one such edge loses at least
+one of its three positions. In a cycle the two excluded positions are the endpoints of
+$e$ shifted by a fixed offset in cyclic order. Thus disjoint edges
+exclude disjoint pairs. Two edges of the same $D_j$ belong to one
+alternating class in each cycle containing them, leaving just two
+consecutive positions in each. Three from $D_j$ leave none. Two from different
+matchings cost at least one unit in all three cycles.
+
+Consequently the maximum is nine. Besides the usual choices of
+alternating options, equality requires three targets from three
+different matchings. Indeed two edges of the same matching
+already determine the third in a perfect matching. On each cycle their two active edges are
+opposite, being disjoint and from alternating matchings. Both
+remaining positions must be used. Every omitted cycle member then
+touches a chosen target and a chosen neighbour, and every omitted
+target touches two chosen targets. In the usual options each omitted
+member has two contacts as well. Thus no maximum has private members.
+
+\newsec{18}{Comparison with square exchanges}
+A private square~\cite{sq,partners} in a packing needs two
+distinct members outside the packing, each touching just the
+same two packed members. None exists in the alternating options
+of Section~17. Within one cycle two selected members have only
+one common neighbour on the cycle. Between two cycles all targets
+meeting both come from a single $D_j$. Their excluded pairs of
+positions are disjoint, giving different pairs of selected members.
+
+Here is also an unbounded connected family of tetrahedra in which
+some packed members admit no private square in any maximum packing.
+One cycle has empty intersection.
+
+\heading{An ordinary block}
+Take seven points, namely $p$, $A=\{a_1,a_2,a_3\}$ and
+$B=\{b_1,b_2,b_3\}$. Take all nine members
+\[
+           U_{ij}=\{p\}\cup (A\om\{a_i\})\cup\{b_j\}.
+\]
+Contacts correspond to a common row or column in the array.
+Use as a contact cycle the six positions $i\ne j$. Each maximum
+packing within this block selects a permutation of the columns.
+
+A possible \emph{bridge} at $i$ is $T_i=p+a_i+(B\om\{b_i\})$.
+Its only faces found in the block are $pa_i b_j$ for $j\ne i$.
+It touches one selected member in each alternating option and
+at least one in any permutation. Indeed among the two selected
+cells in columns $j\ne i$, at least one is outside row $i$.
+The two faces of contact with the cycle are free.
+
+\begin{center}
+\begin{tikzpicture}[x=1.24cm,y=1cm]
+\draw[thick,sea] (0,2)--(1.3,2)--(2,1)--(1.3,0)--(0,0)--(-.7,1)--cycle;
+\foreach \x/\y/\i/\j in {0/2/1/2,1.3/2/1/3,2/1/2/3,1.3/0/2/1,0/0/3/1,-.7/1/3/2}{
+    \node[fill=white,text=sea] at (\x,\y) {\small $U_{\i\j}$};}
+\node[right] at (3,1.66) {\small The six off-diagonal cells form the cycle.};
+\node[right] at (3,1) {\small The bridge $T_1$ touches $U_{23},U_{32}$};
+\node[right] at (3,.34) {\small on it and also $U_{22},U_{33}$ off it.};
+\end{tikzpicture}
+\end{center}
+
+\heading{An end block}
+Take the eight members in Section~1 with no common point. Its
+possible bridge is $0237$, with exactly two faces in this block,
+$023$ and $027$, both free and one in each option.
+
+\heading{Construction}
+Start with the end block and attach $t\ge1$ ordinary blocks in
+order. Join consecutive blocks by identifying one possible
+bridge of each. Use two different possible bridges at an interior
+block. Identify the common pair of its two contact faces on one
+side with the remaining pair on the other side. Thus the four
+faces of a bridge are divided between the blocks. Introduce three
+fresh points for the rest of each new block. Include the $t$
+bridges along with all members of all blocks. For instance, on
+the first ordinary block use $p=3$, $a_1=7$, $b_2=0$, $b_3=2$,
+so that the first bridge is $T_1=0237$ and the new contact faces
+are $037$ and $237$.
+
+\newsec{19}{Verification of the chain}
+\heading{Intersections}
+Each point occurs on an interval of blocks. Consecutive blocks
+share exactly their four bridge points. In an ordinary block any
+two different bridges have just two common points, so blocks at
+distance two or more share at most two points. Members of different
+blocks, excluding bridges, avoid each other by the complementary
+choice of contact faces. The bridges themselves avoid one another.
+The contact graph is connected, since every block is connected and
+each bridge touches members of both its blocks.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\foreach \x/\lab in {0/0,1.9/1,3.8/2,5.7/3}{
+ \draw[ink,thick,rounded corners=3pt] (\x,0) rectangle ++(1.05,1);
+ \node at (\x+.525,.5) {$B_{\lab}$};}
+\foreach \x in {1.05,2.95,4.85}{
+  \draw[sea,thick] (\x,.5)--++(.85,0);
+  \fill[sea] (\x+.425,.5) circle(3pt);}
+\node[below] at (.525,0) {\small End};
+\node[below] at (4.325,0) {\small Ordinary blocks};
+\end{tikzpicture}
+\end{center}
+
+\heading{Tetrahedra}
+Any four-set whose faces are present must be contained in the
+support of some one block. The four intervals of occurrence
+intersect pairwise, so all four intersect. Within that block
+the only additional faces are from incident bridges, by the
+intersection bounds.
+
+In an ordinary block neither $A$ nor $B$ is a face. A tetrahedron
+without $p$ would require two triples with the same two points
+of $B$ and different points of $A$. Only bridges supply such
+triples, with different pairs of $B$. A tetrahedron with $p$
+must be one of the nine original members or a bridge. In the
+end block, checking the $70$ four-sets gives exactly the eight
+members displayed in Section~1 and $0237$. This proves closure.
+
+\heading{Packing and covering}
+A selection of $k>0$ bridges meets at least $k+1$ blocks, because
+the blocks are in a path. Each such block loses at least one
+available position. Thus every maximum packing takes four members
+in the end block, three in each ordinary block and no bridge. An omitted block
+member has two contacts within its block, and a bridge has a
+contact on each side. There are no private members. A pair of
+selected members in the end block has at most one common neighbour
+there and a bridge touching that pair must also touch the next
+block. Only the first bridge can touch both a selected member of the end
+block and one outside it.
+This excludes private squares involving the end block.
+
+We have $3t+8$ points, $10t+8$ members and $\nu=3t+4$.
+The two packings using even and odd cycle options are disjoint.
+Buying the $6t+8$ cycle contacts covers even the diagonal cells
+$U_{ii}$, since $p+(A\om\{a_i\})$ is a row contact. The remaining
+members are exactly the $t$ bridges. They take $t$ faces, giving
+$7t+8$ in total. For $t\ge5$ even the inequality $\tau\le3\nu$
+is stronger than buying one face per member.
+
+\newsec{20}{Verification and provenance}
+\heading{An independent enumeration}
+The second generation method for Lemma~4 uses point masks.
+For a nonconstant mask, record the positions at which its cyclic
+bit sequence changes from zero to one or from one to zero. A run
+of length one of either bit is excluded, since it gives a contact
+between positions two apart. Partition the changes by choosing
+masks so that each position has one entrance and one exit. At
+each step use the first position still lacking an entrance.
+
+These choices give the same number of points at each position.
+Add constant full masks to reach four points if possible. Test all
+nonadjacent positions for avoidance. The resulting lists agree with
+those of Section~5 before taking rotations and reflections. Both
+methods use the same local tests on the resulting cycles.
+
+\heading{Additional checks}
+The programs compare matching sizes on all $32\,768$ simple graphs
+on six vertices with a direct recurrence and verify the examples.
+For a small family the optimum product is computed by branching on
+one member. Omit it, take it alone or pair it with each distinct
+touching member. Delete contacts with a selected position. Maximize
+first the number of positions and then the number of pairs.
+
+\heading{Lean 4}
+The file \texttt{Bounds.lean} proves the boundary count given the
+subfacet incidences, the matching and shadow calculations in
+Theorem~2, balance in Section~4, the parity implication in Section~5
+and numerical steps in Sections~6--15, including the final
+contradiction for five witnesses. It uses Lean 4.34.1 with the
+default prelude. The graph and set arguments and finite
+enumerations are separate.
+
+\heading{Materials}
+See \supp\ in \repo.
+Run \texttt{bash verify.sh} with Python and no extra packages.
+
+\heading{Authorship}
+Javi Lopez directed this research and used OpenAI Codex (GPT-6)
+extensively in developing and checking the mathematical arguments,
+preparing the manuscript and writing the verification code.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erd\H{o}s Problems, problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9d67d41e9e3e54498f6e611d092bc4e3291a7856/docs/erdos-sauer-research.md}{Erd\H{o}s--Sauer conjecture}, section on multiplicity two, 2026.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{sq} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/f36b631d433a1bae0d7265d34756a7a2cb063ee9/supplements/private-squares/paper.pdf}{Private squares in packing and covering}.
+19 December 2026.
+\bibitem{prod} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/e73bb213d301d9bbc980db3cf5cbfb0d7bee8942/paper.pdf}{Products of maximum packings of four-sets}.
+18 December 2026.
+\bibitem{domains} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-matching-domains/blob/72b103b0295c77f5f6db0e1fc8a272d706b299f7/paper.pdf}{Matching domains for packing and covering four-sets}.
+18 December 2026.
+\bibitem{cycle} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-cycle-savings/blob/eb7a2f644fa45eabe186758b8d8af6de4bb7f09c/paper.pdf}{Simultaneous savings on cycles of four-sets}.
+18 December 2026.
+\bibitem{partners} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/blob/f9669435a6fc198806d3420b3a933464583536e9/supplements/square-products/paper.pdf}{Square exchanges in products of packings}.
+19 December 2026.
+\bibitem{matching} L. Lov\'asz and M. D. Plummer.
+\emph{Matching Theory}. North-Holland, 1986.
+\end{thebibliography}
+\endgroup
+\end{document}
