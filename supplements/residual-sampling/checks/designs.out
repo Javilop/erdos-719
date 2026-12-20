@@ -1,0 +1,8 @@
+q, blocks, ordered (B,b,j), min single, min common
+16 140 20160 8 8
+20 285 54720 10 8
+example B, b, excluded x for the three pairs ((0, 2, 4, 7), 0, ((), (14, 17), (15, 16)))
+22 385 83160 12 8
+26 650 171600 16 12
+28 819 235872 18 14
+Five deletions and the simultaneous restriction detected.

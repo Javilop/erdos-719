@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Residual sampling for packings of four-sets},pdfauthor={Javi Lopez},
+ pdfsubject={Erdos problem 719. Directed losses and their transfer between adjacent sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erd\H{o}s Problem 719}}
+\fancyhead[R]{\small\color{ink}Residual sampling for packings of four-sets}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 20 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.055}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\hd}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\parttitle}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{1mm}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\D}{\mathbf d}
+\newcommand{\rv}{\mathbf r}
+\newcommand{\sv}{\mathbf s}
+\newcommand{\E}{\mathbb E}
+\newcommand{\accept}{\hfill\(\square\)}
+\newcommand{\original}{https://github.com/Javilop/erdos-719-rotational-design/blob/55c47fb2daec7b7f2e7dce58b46f50e9426c5649/paper.pdf}
+\newcommand{\repos}{https://github.com/Javilop/erdos-719}
+\newcommand{\sourcecode}{\repos/tree/main/supplements/residual-sampling}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}Residual sampling for packings of four-sets\par}
+{\large Javi Lopez}\hfill 20 December 2026\par
+\medskip
+\hd{The estimate}
+For a finite family \(\F\) of distinct four-sets let \(\nu(\F)\) be the largest size of a subfamily in which no triple occurs twice. We give a criterion on a table \(W\) which guarantees
+\[
+                \nu(\F)\ \ge\ \sum_{B\in\F} W(\D(B)).
+\]
+Here \(\D(B)\) gives the four face degrees of \(B\), each reduced by one. The gain comes from counting neighbours lost by a surviving set. We prove the probability bound on pages 2--4 and the criterion on page 5. We retain equation numbers (3)--(7) from \href{\original}{\emph{Residual degrees in tetrahedron packings}}, Sections 4--7. The estimate applies to arbitrary families.
+
+\hd{Sampling}
+Fix \(12\le q\le N\) with \(|\bigcup\F|\le N\). Of \(N\) positions, \(q\) have labels from a Steiner quadruple system. Its blocks are four labels each, with each triple of labels in exactly one block. Pad the points with distinct dummies and place them by a uniform random bijection. Select a member of \(\F\) if its labels form a block. The selections \(\Pa\) form a packing. Keep in \(\R\) each member sharing no triple with any selection. In particular a selection never survives.
+
+Write \((z)_a=\prod_{i=0}^{a-1}(z-i)\) and \(t_+=\max(t,0)\). For fixed \(B\), the first three points must get labels and the fourth must complete their triple. Thus
+\[
+       p=\Pr(B\in\Pa)=\frac{(q)_3}{(N)_4}.
+\]
+Each entry \(d_i\) of \(\D=\D(B)\) counts other members through the face omitting \(i\in B\). For any vector \(\mathbf u\), first sort it in nonincreasing order, then put
+\[
+ R_M(\mathbf u)=\prod_{a=1}^{|\mathbf u|}\left(1-\frac{u_a}{M-3-a}\right)_+ .
+\]
+We have
+\begin{align}
+ \Pr(B\in\R)&\ge 1-p/w_0(\D),\notag\\
+ w_0(\D)^{-1}
+      &=q-3-(q-4)R_N(\D)+\frac{N-q}{N-4}\sum_{i\in B}d_i .\tag{3}
+\end{align}
+Indeed, with probability \((q-4)p\), \(B\) has four labels but is unselected. The four positions completing its faces are distinct and outside \(B\), by uniqueness of the block on every triple. Expose their occupants in decreasing order of \(d_i\). At each step at most \(d_i\) remaining points spoil survival, giving \(R_N(\D)\). With probability \((N-q)p\) only \(i\) lacks a label in \(B\), and the conditional loss is \(d_i/(N-4)\). With fewer than three labels survival is certain. Adding these losses and \(p\) gives (3).
+
+\smallskip
+\href{\repos}{Repository}\quad\textcolor{sea}{/}\quad
+\href{\sourcecode}{Article, source, exact checks and data}\quad\textcolor{sea}{/}\quad
+\href{\original}{Original paper}
+
+\newpage
+\parttitle{A directed loss at a shared face}
+
+Two distinct members are adjacent when they share a triple. Write an ordered adjacent pair as
+\[
+            B=H\cup\{b\},\qquad Z=H\cup\{x\}.
+\]
+The shared face \(H\) has entry \(d\ge1\) in both profiles. For \(j\in H\), let
+\[
+ \begin{split}
+ e_j&=\mathbf 1\{(H\setminus\{j\})\cup\{b,x\}\in\F\},\\
+ r_j&=d_j(B)-e_j,\qquad r'_j=d_j(Z)-e_j.
+ \end{split}
+\]
+The two reduced counts use only extensions outside the five points of \(B\cup Z\). In particular all their entries lie between zero and \(N-5\). For a three-vector \(\mathbf u\) sorted so \(u_1\ge u_2\ge u_3\) set
+\[
+ S(\mathbf u,v)=u_1+
+      \left(1-\frac{u_1}{v}\right)_+
+      \left[u_2+\left(1-\frac{u_2}{v-1}\right)_+u_3\right].
+\]
+The three functions that count possible successes are
+\[
+ T_0(\mathbf u)=S(\mathbf u,N-10),\quad
+ T_1(\mathbf u)=S(\mathbf u,N-7),\quad T_2(\mathbf u)=\sum_i u_i.
+\]
+Use \(g=q-10\). For the affine system on \(\mathbb F_2^4\), whose blocks are the four distinct labels of sum zero, we may use \(g=q-8\). Define
+\begin{align*}
+ \Psi_0(d,\rv)&=\frac{(q-4)g}{(N-4)_2}R_{N-2}(d-1,\rv),\\
+ \Psi_1(d,\rv)&=\frac{(N-q)(q-4)}{(N-4)_3}(N-5-d)_+,\\
+ \Psi_2(d,\rv)&=\frac{(N-q)(q-4)}{(N-4)_3}(N-6-\max_j r_j)_+
+                     +\frac{(N-q)_2}{(N-4)_2}.
+\end{align*}
+
+\hd{Directed loss lemma}
+For each ordered adjacent pair,
+\[
+ \Pr(B\in\R,\ Z\notin\R)\ \ge\
+        p\sum_{\ell=0}^2\Psi_\ell(d,\rv)\,T_\ell(\rv').\tag{4}
+\]
+The factors \(\Psi_\ell\) look at the set required to survive. The factors \(T_\ell\) count successes at faces of the other set.
+
+\hd{Plan of proof}
+First fix the positions of \(B\) and \(x\). The occupants of the remaining \(N-5\) positions are uniformly permuted. A success at a completing position for \(Z\) means its occupant extends that face to a member of \(\F\), which is then selected. We exhibit disjoint events in which we get a success for \(Z\) and avoid every loss of \(B\). We can ignore configurations not counted. Cases with zero probability contribute zero throughout.
+
+Each pair of labels induces a perfect matching of the remaining labels. Two labels are partners if they complete that pair to a block. The matching property follows by applying the unique completion rule to each triple containing the pair.
+
+\newpage
+\parttitle{Four labels on \(B\). Which success comes first?}
+
+Suppose \(B\) has four labels but is unselected, an event of probability \((q-4)p\). Write \(y_i\) for the position completing the face omitting \(i\in B\). Call the \(q-8\) labelled positions outside \(B\) and its four \(y_i\) \emph{ordinary}. Place \(x\) at an ordinary position. Then \(Z\) is unselected since \(x\) is not at \(y_b\). For \(j\in H\), let \(z_j\) complete the face of \(Z\) omitting \(j\). The three \(z_j\) are distinct and outside \(Z\).
+
+\hd{Count the choices for each \(j\)}
+Fix \(j\in H\) and put \(\{k,l\}=H\setminus\{j\}\). In the matching through \(\{k,l\}\), the partners of \(b,j\) are \(y_j,y_b\), respectively. Thus at most two ordinary choices of position for \(x\) have a nonordinary partner \(z_j\), namely those paired with \(y_k\) or \(y_l\). There are at least \(g=q-10\) choices with \(z_j\) ordinary. In the affine case let \(s\) be the sum of the four labels of \(B\), identifying a point with its label. Then \(y_i=s+i\), so \(y_k+y_l=k+l\). These two are paired together and all \(q-8\) choices work.
+
+\hd{Disjoint events}
+Order the three indices once by decreasing \(r'_j\), breaking ties arbitrarily. For each \(j\), require \(z_j\) to be ordinary and successful, every earlier \emph{ordinary} \(z_i\) to fail, and \(B\) to survive. At most one index can be first. This makes the events disjoint even when the sets of suitable positions for \(x\) overlap.
+
+\hd{Exposure order}
+For each of the at least \(g\) suitable positions for this \(j\), expose the proposed success at \(z_j\) \emph{first}. It succeeds with probability \(r'_j/(N-5)\). Next expose the four \(y_i\). There are at most \(d-1\) bad occupants at \(y_b\) because \(x\) has been placed, and at most \(r_i\) at \(y_i\) for \(i\in H\). Expose in decreasing order of these bounds, starting with \(N-6\) available occupants. The conditional probability of avoiding all losses of \(B\) is at least \(R_{N-2}(d-1,\rv)\).
+
+Only now impose the earlier failures. Five points, the proposed success and the four \(y_i\) have been exposed. The first earlier index, if ordinary, has at most \(r'_i\) successes among \(N-10\) occupants. For the second there are at least \(N-11\) occupants. A nonordinary earlier index requires no exposure and can only improve these lower bounds. More explicitly, number the indices \(1,2,3\) in the chosen order. For fixed \(B\)-positions in this case, and \(x\) fixed at any suitable position for \(j\), the conditional probability of the event for \(j\) is at least
+\[
+  \frac{r'_j}{N-5}\,R_{N-2}(d-1,\rv)\,
+    \prod_{i<j}\left(1-\frac{r'_i}{N-9-i}\right)_+ .
+\]
+Each factor is a bound after the preceding exposures, valid for every feasible history. If a factor is zero, the product bound is immediate. Summing first over the positions of \(x\) for each \(j\), then over \(j\), gives an unconditional contribution at least
+\[
+  (q-4)p\,\frac{g}{N-4}\,\frac{R_{N-2}(d-1,\rv)}{N-5}
+      S(\rv',N-10)=p\Psi_0(d,\rv)T_0(\rv').
+\]
+
+\hd{Separate counts matter}
+In the twenty-label design of \texttt{checks/designs.py}, take \(B=\{0,2,4,7\}\) and \(b=0\). Of the twelve ordinary positions for \(x\), the pairs \(\{2,4\},\{2,7\},\{4,7\}\) exclude respectively none, \(\{14,17\}\) and \(\{15,16\}\). Each index has at least ten choices. Only eight work for all three.
+
+\newpage
+\parttitle{Losses with missing labels}
+
+\hd{Only \(b\) unlabelled in \(B\)}
+This has probability \((N-q)p\). Place \(x\) in any of the \(q-4\) labelled positions outside \(B\) other than \(y_b\), the position completing \(H\). Thus \(Z\) is labelled and unselected. Its three positions \(z_j\) are distinct and outside the five points. None equals \(y_b\), since in the matching through \(H\setminus\{j\}\) the partner of \(y_b\) is \(j\).
+
+Again use the first success among the three indices in decreasing order of \(r'_j\). Expose the proposed success first, with probability \(r'_j/(N-5)\). Next keep \(B\) safe at \(y_b\). At most \(d-1\) of the \(N-6\) remaining occupants are bad. The two possible earlier failures now have denominators \(N-7\) and \(N-8\). The lower bound is
+\[
+  (N-q)p\,\frac{q-4}{N-4}\,
+  \frac{(N-5-d)_+}{N-6}\,
+  \frac{S(\rv',N-7)}{N-5}
+       =p\Psi_1(d,\rv)T_1(\rv').
+\]
+
+\hd{Only \(j\in H\) unlabelled in \(B\)}
+For each fixed \(j\) this has probability \((N-q)p\). The partner of \(b\) in the matching through \(H\setminus\{j\}\) is \(y_j\). Place \(x\) at any of the \(q-4\) labelled positions outside \(B\) other than \(y_j\). Its partner \(z_j\) differs from \(y_j\) and is outside the five points. Require success at \(z_j\), of probability \(r'_j/(N-5)\), then avoidance at \(y_j\), of probability at least \((N-6-r_j)_+/(N-6)\). Using the largest \(r_j\) in this last bound and summing over the disjoint choices of unlabelled point gives at least
+\[
+       p\,\frac{(N-q)(q-4)}{(N-4)_3}
+             (N-6-\max_j r_j)_+\, T_2(\rv').
+\]
+
+\hd{Both \(b\) and \(j\in H\) unlabelled}
+Require the other two points of \(H\) and \(x\) to be labelled. For each fixed \(j\) this has probability
+\[
+       \frac{(q)_3(N-q)_2}{(N)_5}=p\,\frac{(N-q)_2}{N-4}.
+\]
+Now \(B\) survives automatically. The face of \(Z\) omitting \(j\) has a completing position outside the five points. Its occupant gives a success with probability \(r'_j/(N-5)\). Summing over \(j\) yields
+\[
+                 p\,\frac{(N-q)_2}{(N-4)_2}T_2(\rv').
+\]
+The last two cases together contribute \(p\Psi_2(d,\rv)T_2(\rv')\). All cases used different sets of unlabelled points in \(B\). This proves (4).\accept
+
+\hd{Check on disjointness}
+In the affine case with \(N=q=16\), take \(B,Z\) and all sets obtained by replacing a point of \(H\) in \(Z\) by a point outside \(B\cup Z\). Then \(d=1\), \(\rv=0\) and \(\rv'=(11,11,11)\). All three ordinary completions succeed. Replacing \(T_0=11\) by \(33\) would give \(24/13\) as a probability lower bound. Counting the first success gives \(8/13\).
+
+\newpage
+\parttitle{From directed losses to a packing}
+
+Let \(W\ge0\) be symmetric on \(\{0,\ldots,N-4\}^4\). Let \(h(d,\sv)\ge0\) on the same domain with \(d>0\) be symmetric in its last three entries and nonincreasing in every entry. For \(d_i>0\) put \(h_i=h(d_i,\D_{-i})\), omitting entry \(i\) in the second argument. With \(\mathbf e_i\) the \(i\)th unit vector require
+\[
+           W(\D-\mathbf e_i)\ge W(\D)+h_i .\tag{5}
+\]
+For each positive \(d\) and each \(\ell=0,1,2\), choose a continuous piecewise affine function \(F_{d,\ell}\) on a closed bounded interval containing all values of \(T_\ell\) on \(\{0,\ldots,N-5\}^3\). For any such function let \(F^\star(A)=\max_y(F(y)-Ay)\), computed at its nodes including endpoints. Define
+\[
+ L_i(\D)=\min_{\rv}\sum_{\ell=0}^2
+  \left[F_{d_i,\ell}(T_\ell(\rv))-
+     F_{d_i,\ell}^{\star}\big(h_i\Psi_\ell(d_i,\rv)\big)\right].\tag{6}
+\]
+In this minimum decrease each entry of \(\D_{-i}\) by zero or one, retaining all outcomes with entries in \([0,N-5]\).
+
+\hd{Residual packing theorem}
+If (5) holds and for every profile
+\[
+    W(\D)\le w_0(\D)\left(1+\sum_{i:d_i>0} d_i L_i(\D)\right),\tag{7}
+\]
+then \(\nu(\F)\ge\sum_{B\in\F} W(\D(B))\).
+
+\hd{Proof}
+When \(B\) survives, each lost neighbour through face \(i\) increases its weight by at least the initial \(h_i\). Apply (5) one loss at a time. Decreasing entries only increases the available marginal.
+
+For \(B,Z\) as in (4) let \(i\) denote the shared face in \(B\). Divide the expected gain for survival of \(B\) and loss of \(Z\) by \(p\). By (4) and \(h_i\ge0\), for each \(\ell\) the corresponding summand is bounded below using \(F=F_{d,\ell}\) by
+\[
+     h_i\Psi_\ell(d,\rv)\,T_\ell(\rv')\ \ge\
+           F(T_\ell(\rv'))-F^\star(h_i\Psi_\ell(d,\rv)).
+\]
+Give the first term on the right to \(Z\) and the negative term to \(B\). The reverse direction gives \(B\) the term \(F(T_\ell(\rv))\), since the common face has the same \(d\) on both sides. Thus the total credited to \(B\) for this pair after summing in \(\ell\) is at least \(L_i(\D(B))\). There are \(d_i\) such neighbours. This addition uses linearity of expectation alone.
+
+Write \(W_B=W(\D(B))\) and \(w_B=w_0(\D(B))\). By (3), (7) and the credits,
+\[
+\begin{aligned}
+ \E\left[|\Pa|+\sum_{B\in\R} W(\D_{\R}(B))\right]
+ &\ge\sum_{B\in\F}\left[p+(1-p/w_B)W_B+
+                    p\sum_{i:d_i>0}d_iL_i(\D(B))\right]\\
+ &\ge\sum_{B\in\F} W_B .
+\end{aligned}
+\]
+Induct on \(|\F|\), starting with the empty family. When \(\Pa\) is empty the random quantity equals the target. Otherwise \(\R\) is smaller. For nonempty \(\F\) this latter event has positive probability, so some such outcome attains the target or more. Apply induction to \(\R\) with the same \(N,q,W\) and adjoin \(\Pa\). No triple is repeated.\accept
+
+\newpage
+\parttitle{Reproducing the integer weights}
+
+For each of the nine pairs on the following page, use \(K=10^{14}\). The entries of \(W\) and \(h\) are integer multiples of \(1/K\). Store profiles in nondecreasing order for enumeration, reordering as specified in \(R_M\) and \(S\) for evaluation. Begin with \(W=\lfloor K w_0\rfloor/K\) and perform six rounds of the following three steps.
+
+\hd{1\quad Choose the marginals}
+For a positive distinguished coordinate \(d\) and the other three entries \(\sv\), start with
+\[
+  \frac1K\left\lfloor \frac{19K}{20}
+               \big[W(d-1,\sv)-W(d,\sv)\big]\right\rfloor.
+\]
+Use as \(h(d,\sv)\) the minimum of these values on arguments componentwise at most \((d,\sv)\), keeping the distinguished coordinate positive. This minimum can be taken recursively over all immediate predecessors and the value at the argument itself. It gives the required monotonicity.
+
+\hd{2\quad Choose the functions}
+For fixed \(d,\ell\) and \(0\le u\le N-5\), write \(\bar u=(u,u,u)\). Form the pairs
+\[
+ \left(T_\ell(\bar u),\
+            h(d,\overline{u+1})\,\Psi_\ell(d,\bar u)\right).
+\]
+Sort by the first coordinate, retaining the smallest second coordinate at a tie. Replace the second coordinates by their running minima. Set \(F_{d,\ell}\) equal to zero at the first abscissa and take as slope on each interval the mean of the two consecutive second coordinates. These slopes are nonincreasing. The tests verify that every required argument lies in the resulting interval. The bound on page 5 needs only the definition of \(F^\star\), irrespective of the slopes.
+
+\hd{3\quad Replace the weights}
+In increasing lexicographic order, choose the largest multiple of \(1/K\) allowed by \(W\le1\), (5) and (7). Use the current round's \(h,F\) and the already replaced weights of predecessors. Decreasing a positive coordinate and then sorting gives a lexicographically earlier profile. The generator checks nonnegativity. Only the inequalities for the final round are needed for validity.
+
+\hd{Exact units}
+Let
+\[
+ D=(N-4)_8,\qquad
+ D_0=(N-10)_2,\qquad D_1=(N-7)_2,\qquad D_2=1.
+\]
+Store \(D_\ell T_\ell\) and \(D\Psi_\ell/D_\ell\) as integers. For example \(D/D_0=(N-4)_6\) clears the two initial factors in the denominator of \(\Psi_0\) and the four in \(R_{N-2}\). For \(\Psi_1\) the factors of \(D_1\) are disjoint from the three in \((N-4)_3\). A product \(h_i\Psi_\ell T_\ell\) is then in units of \(1/(KD)\). Storing \(2KD F\) absorbs the two in the slope average. At a scaled abscissa \(X=D_\ell y\), the quantity subtracted from the stored ordinate for a conjugate is
+\[
+              2(Kh_i)(D\Psi_\ell/D_\ell)X.
+\]
+The cross-check tests every node directly, tries all eight ways of lowering the three entries in (6) and checks (5) and (7) by integer comparisons.
+
+\newpage
+\parttitle{Scope and exact checks}
+
+The numerical checks are separate from the proof of the criterion. Each row of the table uses the indicated system, with the affine system at \(q=16\). There are \(\binom N4\) sorted profiles in \(\{0,\ldots,N-4\}^4\). The right column is the minimum over all of them after the six rounds.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rrrr}
+\toprule
+\(N\)&\(q\)&Profiles&Minimum \(KW\)\\
+\midrule
+16&16&1\,820&7\,692\,307\,692\,307\\
+17&16&2\,380&5\,882\,352\,941\,176\\
+18&16&3\,060&4\,794\,901\,816\,806\\
+20&20&4\,845&5\,882\,352\,941\,176\\
+22&22&7\,315&5\,263\,157\,894\,736\\
+23&22&8\,855&4\,347\,826\,086\,956\\
+24&22&10\,626&3\,714\,284\,980\,646\\
+26&26&14\,950&4\,347\,826\,086\,956\\
+28&28&20\,475&4\,000\,000\,000\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+From the \href{\sourcecode}{article directory} run \texttt{bash -euo pipefail verify.sh}. The only computational dependencies beyond Bash and standard Unix utilities are Python 3.10 or later and its standard library.
+
+\hd{Designs}
+The file \texttt{checks/designs.py} constructs each system and checks every pair matching. For every labelled four-set \(B\) that is not a block and each choice of \(b,j\), it counts the suitable positions in the fully labelled case. The five respective minima are \(8,10,12,16,18\). Imposing all three indices simultaneously instead would give \(8,8,8,12,14\). The script also tests removal of a block from each design.
+
+\hd{Profiles}
+The generator \texttt{checks/residual.py} is unchanged from the original article. The second calculation in \texttt{checks/profiles.py} uses its fifth and sixth tables as inputs and checks the final marginals and transfers directly. The two scripts use different evaluations of the node maximum. The output includes a digest of every table. All \(74\,326\) profiles are checked. Controls delete a profile, increase one final weight by \(1/K\) and perturb a marginal through its input.
+
+\hd{Use in earlier work}
+The order below counts points in the original triple system. It may differ from the ambient sample size \(N\).
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item J.~Lopez, \href{\original}{\emph{Residual degrees in tetrahedron packings}}, 19 December 2026. Section 3 treats order 22 by the earlier sampling estimate, including a partial design for 18 active points. Sections 4--7 introduce the residual improvement for orders 23 and 24.
+\item J.~Lopez, \href{https://github.com/Javilop/erdos-719-johnson-potential/blob/0a849427d29d18425df1b0ac68ebd485563cf8d2/paper.pdf}{\emph{A neighbourhood potential for tetrahedron packings}}, Section 6, and \href{https://github.com/Javilop/erdos-719-active-points/blob/85f60db9339614b4ae4e3e0ee00d597688df08da/paper.pdf}{\emph{Persistence of active points in tetrahedron packings}}, Section 9, both 19 December 2026. These use the residual weights as one of two estimates for orders 25--26 and 27 respectively.
+\end{itemize}
+This supplement isolates the sampling argument. The order bounds also require the incidence certificates and other arguments of those papers.
+
+\hd{Authorship}
+Javi Lopez directed the work and used OpenAI Codex (GPT-6) extensively in proof development, coding, verification and writing.
+\end{document}
