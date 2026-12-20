@@ -1,0 +1,1916 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={One private step and face covers from rank five},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 719. Covers and packings of finite set families}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Javi Lopez}
+\rhead{\small One private step and face covers from rank five}
+\lfoot{\small\textsc{Face covers and packings}}
+\rfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sm}{\setminus}
+\newcommand{\delet}[2]{(#1\sm\{#2\})}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\threshold}{5}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\owners}{\mathcal O}
+\newcommand{\dif}[1]{D(#1)}
+\newcommand{\ad}[1]{C(#1)}
+\newcommand{\sz}[1]{\delta(#1)}
+\title{\textbf{One private step and face covers from rank five}}
+\author{Javi Lopez\\[3pt]\small Research and drafting assistance from OpenAI Codex (GPT-6)}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite family of \(k\)-sets, a packing is a subfamily in
+which each \((k-1)\)-set occurs at most once. A step replaces
+a member of the packing while preserving this condition.
+Call a packing positive if it admits a step at every position.
+For \(k\ge5\), suppose some maximum packing is positive and
+remains positive after every step. We prove that the family
+can be covered by at most \(k-1\) faces per packed member,
+where a face is a \((k-1)\)-set. We also give a local version
+allowing failed tests on triples of positions. The proof uses
+deterministic purchases of faces and simultaneous exchanges.
+A finite calculation with two incidences at a time is independent
+of the rank.
+\end{abstract}
+
+\noindent\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}
+\hfill\href{https://github.com/Javilop/erdos-719/tree/main/supplements/deterministic-step}{\small Source and checks}
+
+\section{The covering theorem}\label{c-w-start}
+
+Let \(\F\) be a finite family of distinct \(k\)-sets, called rows.
+A face is a \((k-1)\)-set. Two rows \emph{touch} if they share
+a face, including equality, and \emph{avoid} each other otherwise.
+A packing consists of mutually avoiding rows. Let \(\nu\) be
+the largest size of a packing, and \(\tau\) the least number
+of faces needed to cover every row by inclusion.
+
+A private row at a position of a packing is a row outside
+the packing touching just the member at that position.
+A position is empty, single or rich according as it has zero,
+one or at least two private rows. A packing is positive when
+no position is empty. A \emph{step} replaces one member by
+a private row at its position. In a maximum packing this
+allows every one-member change, since no row avoids the entire packing.
+
+\begin{theorem}\label{c-w-main}
+Suppose \(k\ge\threshold\) and \(\F\) has a positive maximum
+packing \(M\) such that every packing one step from \(M\)
+is positive. Then \(\tau\le(k-1)\nu\).
+\end{theorem}
+
+This is a sufficient condition for the covering bound needed
+for the Erd\H{o}s--Sauer problem~\cite{er,bloom}. If \(\F\)
+is the family of all \(k\)-point simplices of a \((k-1)\)-graph
+with \(h\) edges, deleting a cover leaves \(h-\tau\) edges
+when the cover is minimum. No simplex remains. Taking \(\nu\)
+simplices and the remaining single edges gives a decomposition
+into \(h-(k-1)\nu\le h-\tau\) parts.
+
+Together with the results for \(k=3,4\) in~\cite{one}, this gives
+the one-step criterion in every rank at least three. In particular
+it fills the range \(5\le k\le14\) left open there. Our proof
+is self-contained. It uses the private-row method
+of~\cite{two,positive,steps,one}. The estimate
+of~\cite{marked} is stronger and unconditional for \(k\ge16\,384\).
+For \(k>4\) the bound \(\lceil(k+1)/2\rceil\nu\) conjectured in
+\cite{az} is smaller. We impose no bound on how many rows may
+contain a face, or on how many positions a row may touch.
+
+\subsection{Local hypotheses}
+
+Write \(M=\{U_i\}\), its members being the representatives.
+The family induced on a set of positions consists of all rows
+avoiding the representatives at all other positions. Its packing
+number is the number of these positions, as we can keep all
+outside representatives. The private rows are unchanged inside,
+and so are the private lists at the inside positions after any
+step made there with the outside representatives fixed.
+
+Make a graph on the positions by joining a pair whenever
+a private row at one touches a private row at the other.
+Call an edge \emph{tested} if it belongs to a connected triple
+of this graph containing a single. A tested edge fails if
+one step in the induced family on this pair can leave an empty
+position there. A connected triple containing a single is called
+failing if one of its edges fails.
+
+\begin{theorem}\label{c-w-local}
+Let \(k\ge5\), take any maximum packing \(M\) and let
+\(D_0\) be a set of positions containing the empty positions
+and meeting every failing triple. Then
+\[
+                            \tau\le(k-1)\nu+|D_0|.
+\]
+\end{theorem}
+
+In particular one may meet every failing tested edge. Buy all \(k\)
+faces of each representative at a position in \(D_0\) and use the
+induced family on the remaining positions. Every tested edge now
+belongs to a connected triple with a single disjoint from \(D_0\).
+This was true of the same triple originally, and its pair families are
+unchanged. Thus every such edge passes. It suffices to prove
+Theorem~\ref{c-w-local} for \(D_0=\varnothing\).
+This will also prove Theorem~\ref{c-w-main}, since a failure
+on a pair extends to a failure in the entire packing.
+From now on \(M\) is positive and all tested edges pass.
+
+\paragraph{Gains.}
+Private rows at the same position touch pairwise or they could both
+replace the representative and increase the packing. If on a tested
+edge \(i,j\) a step at \(i\) to \(P\) destroys all private rows
+at \(j\), then \(j\) gains a new private row in the pair family.
+This \emph{gain} touched exactly \(U_i,U_j\) in \(M\) and avoids \(P\).
+
+\paragraph{Strategy.}
+A bought face pays for every row containing it. We specify purchases
+of at most \((k-1)\nu\) faces in all. If a row is unpaid, we try to
+insert it and replace each representative it touches by a private
+row. Disjoint pairs of conflicting private rows may remain. At each
+pair we use an auxiliary position to build a two-row substitution.
+We charge lost substitutions to distinct positions. If a pair has
+none left, moving the conflict to the other end of a short path
+contradicts the charge count. When all pairs have substitutions,
+a tree argument gives simultaneous choices and a larger packing.
+
+\section{Owners and options}\label{c-w-owners}
+
+Use \(U-x+y\) for the corresponding deletion and insertion.
+Letters juxtaposed in a set stand for the points they name.
+The \emph{owners} of a row \(T\) outside \(M\) are the positions
+whose representatives touch it. At an owner an \emph{option}
+is a private row avoiding \(T\). Call an option isolated if it
+touches no option at another owner. Write
+\[
+ U_i=T-a_i+b_i,\qquad P_i=\delet{T}{a_i,d_i}+b_i+e_i
+\]
+for a representative and one of its options. The holes \(a_i\)
+are distinct in \(T\) and the tips \(b_i\) distinct outside \(T\),
+by packing. In particular there are at most \(k\) owners.
+An option must retain \(b_i\) and add a new outside point
+to avoid \(T\). Thus \(d_i\in T-a_i\) and \(e_i\notin T+b_i\).
+
+\begin{lemma}\label{c-w-contact}
+Two options at different owners \(i,j\) touch precisely in the
+following cases.
+\[
+ \begin{array}{c|l}
+ \mathrm A & e_i=b_j,\ e_j=b_i,\ d_i=d_j\\
+ \mathrm B & d_i=a_j,\ d_j=a_i,\ e_i=e_j
+ \end{array}
+\]
+Each option can have at most one opponent of either given type.
+\end{lemma}
+\begin{proof}
+With both outside points common the omitted pairs must intersect.
+Neither second omission can be the other owner's hole, since
+that would violate privacy. This gives A. With just one common
+outside point the omitted pairs must agree, and privacy again
+forces the common point to be the two added tips, giving B.
+No contact is possible without a common outside point.
+The converse and uniqueness follow from the formulas.
+\end{proof}
+
+Give \(a_j\) inside \(T\) and \(b_j\) outside \(T\) the same
+symbol \(j\), with distinct fresh symbols for all remaining
+points. Code \(P_i\) by its owner symbol followed by the symbols
+of \(e_i,d_i\), in this order. The three symbols are distinct
+by privacy. The contacts in Lemma~\ref{c-w-contact} exchange
+the first entry with the second or the third. Two different
+options at one position agree in exactly one of their last
+two entries, since they touch.
+
+\section{Purchases at rich positions}\label{c-w-rich}
+
+At every position record three arbitrary private rows or all
+of them if fewer. These lists are fixed before making any purchases.
+The purchases will ensure that every unpaid row has two recorded
+options or an isolated recorded option at each rich owner.
+
+At \(U\) mark every point deleted in forming a private row.
+If there are at least two marks, all private rows add the same point
+\(e\). Two distinct deletions force equal additions by contact,
+and comparing with either of those rows forces the same addition
+for any further row. The \(k+1\) rows on \(U+e\) form a top.
+If there are exactly two marks, reserve the two faces obtained
+by deleting them, meaning that these faces must be bought. Choose
+two distinct points from the unreserved points of \(U\).
+Buy all faces of \(U\) except those obtained by deleting the
+two chosen points. Buy also the common face of the two top rows
+formed by deleting those points from \(U+e\). This costs \(k-1\)
+and covers the whole top. A neighbor of \(U\) outside the top can
+touch a private row only if both use the same face of \(U\).
+With two marks both such faces are paid. Otherwise at most one
+of the three recorded rows can be lost. Two options remain.
+
+With one mark write \(U=H+d\) and its private rows as \(H+z\)
+for different tips \(z\). This is a book. Always buy \(H\).
+In a long book with at least three tips provisionally buy
+all faces of \(U\) but one, omitting a face obtained by deleting
+an arbitrary point of \(H\). A pending \(T=U-b+w\),
+\(b\in H\), can lose only \(H+w\) among the private rows.
+The provisional purchase may later be increased to all \(k\) faces.
+
+\subsection{Double books and donors}
+
+In a double book with tips \(e,f\), consider \(T=U-b+e\).
+Its only option is \(H+f\). No other owner can omit \(d\)
+from \(T\), since that owner would touch \(H+e\).
+By Lemma~\ref{c-w-contact} a contact with that option must have
+type A. The other owner adds \(f\) to \(T\) and omits neither
+\(e\) nor \(d\). Thus necessarily
+\[
+           V=\delet{U}{b,c}+e+f,\quad c\in H-b,\qquad
+           V-d+b\ \text{private at }V.
+\]
+The same necessary condition holds with the tips interchanged.
+Call \(b\) safe if there is no such \(c\).
+
+Put \(J=H+e+f\). Consider every pair \(P\) in \(J\) such that
+\[
+ R_P=(J\sm P)+d\in M,\qquad
+ (J\sm P)+z\ \text{private at }R_P\quad(z\in P).
+\]
+These books include \(U\), with \(P=ef\). The pairs are disjoint
+by packing. A double book determines its own \(J,d\), so the groups
+of double books so obtained are disjoint.
+
+Write \(m\) for the number of doubles and \(l\) for the number of
+long books in this group. Put
+\[
+      N=\floor{k/2},\qquad S=N-(m+l-1),\qquad
+      m+l\le\floor{(k+1)/2}\le N+1.
+\]
+We have \(m\ge1\). Each double has at least \(S\) safe directions.
+Indeed the distinct pairs \(bc\) that yield a representative \(V\)
+in the necessary condition above are disjoint by packing.
+There are at most \(\floor{(k-1)/2}\) of these pairs. For both
+endpoints to be unsafe the book at \(V\) needs both of the specified
+private rows, which can occur only for the \(m+l-1\) other books
+of the group. Conversely every pair of another book in the group
+has both its directions unsafe. This leaves at least
+\(k-1-\floor{(k-1)/2}-(m+l-1)=S\) safe directions.
+
+Choose the omissions at the doubles as follows. Buy every face
+except the specified omissions.
+\begin{itemize}
+\item For \(m\ge2\), choose one double as a donor. It buys all
+its faces. Another double omits the two directions of the donor's
+pair. Each remaining double omits one direction of that pair.
+\item For \(m=1\) and \(l\ge1\), use a long book as donor, increasing
+its purchase to all faces. The double omits both directions of the
+donor's pair. Several groups using the same long book can share
+the same increase.
+\item For \(m=1\) and \(l=0\), omit a single safe direction. There
+are at least \(N\ge2\) available.
+\end{itemize}
+
+The saving at a double omitting two directions pays for the excess
+of one at the donor. Thus all rich representatives and their private
+rows are covered at total cost at most \(k-1\) times the number of rich
+positions. If \(R_P\) omits a direction from a donor pair \(Q\),
+a row dropping that point and adding a point of \(P\) contains a
+purchased donor face. For a safe omission the single remaining option
+has no possible contact with other options. Consequently any unpaid
+row still has two recorded options or an isolated recorded option at
+each rich owner.
+
+\section{Incidences at a single position}\label{c-w-localforms}
+
+At a single position \(i\) write
+\[
+                        U=H+d,\qquad P=H+e
+\]
+for the representative and its private row. A direction is a point
+of \(H\). An ordinary purchase omits two directions and buys all other faces of
+\(U\), including \(H\). Buy also the common face of the two rows
+obtained by removing those two points from \(U+e\). This costs
+\(k-1\) and pays for all rows touching both \(U\) and \(P\), since
+each contains \(H\) or lies in the top on \(U+e\).
+
+Before deciding on omissions at singles, form incidences of the following
+two kinds. Use the actual private lists here.
+\begin{itemize}
+\item At a second single with representative \(V\) and private
+row \(Q\), take an incidence whenever \(P,Q\) touch and
+\(|U\cap V|=k-2\).
+\item At a rich position with representative \(V\), take an incidence
+for each row \(T\in\F\) with at least three owners including \(U,V\)
+such that \(P\) is an option touching an option \(Q\) at \(V\),
+where \(V\) has at least one further option \(R\).
+\end{itemize}
+When a rich incidence has several possible \(R\), it counts just once.
+In both kinds of incidence \(T\) is uniquely determined by the
+four rows \(U,V,P,Q\), as the common neighbor of \(U,V\)
+avoiding \(P,Q\). Call it the request, whether or not present in
+\(\F\) for the first kind of incidence.
+
+Indeed, two distinct representatives with a common neighbor share
+exactly \(k-2\) points. Their four possible common neighbors are
+the intersection plus one further point from each representative.
+Here \(Q\) touches \(P\) and avoids \(U\), so
+\(Q=H-h+e+c\) with \(h\in H\), \(c\notin H+d+e\).
+To get \(V\) from \(Q\), privacy of \(P\) requires dropping
+a point of \(P\cap Q\) and adding a point outside \(P\cup Q\).
+Requiring \(|U\cap V|=k-2\) and checking the four common
+neighbors gives the following table, renaming \(h\) as \(f\)
+in type B. Letters in the table are relative to the incidence.
+\begin{equation}\label{c-w-inc}
+\begin{array}{c|c|c|c|c|c}
+ &V&Q&T&G& L\\ \hline
+ \mathrm B&H-f+c+z&H-f+c+e&U-f+z&H+z&U-f+c\\
+ \mathrm A&\delet{H}{h,f}+d+e+c&H-h+e+c&U-f+c&U-f+e&U-h+c
+\end{array}
+\end{equation}
+Here \(h,f\) are different points of \(H\) when both used, and
+\(c,z\) are distinct points outside \(H+d+e\).
+The types agree with Lemma~\ref{c-w-contact}. The direction is \(f\),
+so buying \(U-f\) pays the request. Call \(z\) the color in type B.
+In the pair, a gain at \(U\) after a step to \(Q\) must be \(T\)
+or \(G\). A gain at \(V\) after a step to \(P\) must be \(T\)
+or \(L\). For a rich incidence the additional option \(R\)
+has one of the following forms by contact with \(Q\), avoidance
+of \(T\), and privacy.
+\begin{equation}\label{c-w-extra}
+\begin{array}{c|cc}
+     &\text{top}&\text{book}\\ \hline
+ \mathrm B&V-r+e&V-z+r\\
+ \mathrm A&V-r+f&V-d+r
+\end{array}
+\end{equation}
+In a top \(r\in H\) differs from \(f\) and from \(h\) when used.
+In a book \(r\) is a new point outside \(H+d+e+c\) and different
+from \(z\) when used.
+
+With at least two distinct neighboring positions, every incidence
+gives a tested pair. In particular every rich incidence forces \(G\)
+in the pair family, since its request has at least three owners.
+There cannot be two requests from the same rich neighbor in this
+case, as the other request would have to be \(G\). Even before
+this observation, only two common neighbors of a given pair can
+avoid \(P\). Thus a single using at least three directions has
+at least two neighbors.
+
+\subsection{Two incidences}\label{c-w-two}
+
+Use subscripts \(x,y\) for two incidences in different directions.
+They have distinct neighbors in the situations considered below.
+Call them comparable if both are A with the same \(h\), or both
+B with different colors.
+
+\begin{lemma}\label{c-w-table}
+The following restrictions hold.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Between A incidences neither \(h\) equals the other direction.
+Between B incidences with at least one rich neighbor the colors differ.
+\item In a mixed pair the A neighbor is single, its \(h\) differs
+from the B direction and its \(c\) equals the B color.
+\item For comparable incidences with \(x\) single, \(T_x\)
+does not occur in the family of the pair \(i,x\).
+\item For comparable incidences, if \(G_x\) is present in
+the family of \(i,x\), then \(G_y\) is present in the family
+of \(i,y\) and avoids \(T_x,Q_x\). Also \(V_y\) avoids \(T_x\).
+When \(y\) is single, \(L_y\) is present in the family of \(i,y\).
+In type B, \(c_y\ne z_x\) and \(z_y\ne c_x\).
+\item Under the hypotheses of (iv), to accompany \(G_y\)
+one can choose a row \(Y\) avoiding \(T_x,Q_x,G_y\) by using
+\(Q_y\) if possible, otherwise \(L_y\) at a single or an additional
+option \(R_y\) at a rich position. The first choice works exactly
+in type B with \(c_y\ne c_x\). The only possible exceptions to
+existence have \(x\) rich and
+\[
+              r_x=f_y\ \text{in B},\qquad
+              r_x=c_y\ \text{in A}.
+\]
+Here any additional option at \(x\) may be fixed first.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Finite proof]
+We give the search spaces, filters and counts. The implementation
+is in \texttt{checks/local.cpp}. It enumerates subsets of shared
+rows and recomputes private lists after actual steps.
+
+\paragraph{Projection.}
+At most six points of \(H\) are named by the two incidences,
+using \(f,h,r\) for each. Outside \(H+d+e\) at most six more
+names are used. Allow one further point in each set of names
+for a possible additional private row. We may therefore take
+\(|H|=7\) and seven outside points, giving rank eight on sixteen
+points in all. Indeed the other points of \(H\) are common to
+all specified rows and every possible shared row, since a common
+neighbor contains the intersection of its two owners. Deleting
+common points preserves all contacts and packings. Conversely
+one may pad with common points or unused outside points. A further
+private row differs from its representative by a single change,
+so the reserved names suffice even if a point previously common
+to all specified rows is dropped.
+
+\paragraph{Ordered incidences.}
+Take \(U,P\) on fixed labels. Generate \(Q\) by one deletion
+and insertion from \(P\) and \(V\) by another such change from
+\(Q\). Require \(|U\cap V|=6\) and privacy against the other
+representative for \(P,Q\). Recover \(T,G,L\) from the four
+common neighbors. For each incidence either declare \(V\)
+single, or list one further private option \(R\) by changing one
+point of \(V\) and requiring contact with \(Q\) and avoidance
+of \(U,T\). This gives \(7056\) labelled incidences. Up to renaming
+there are six initial kinds, according to A or B and a single,
+top or book. Use one of each for \(x\) and all possibilities for
+\(y\). Require \(V_x\ne V_y\) and \(f_x\ne f_y\). Identify duplicates
+by the sorted list of the sixteen point-incidence columns on
+\[
+             U,P,V_x,Q_x,R_x,V_y,Q_y,R_y ,
+\]
+using an empty slot for a missing \(R\). Equal columns can be
+matched by a bijection of points. This gives \(710\) ordered forms.
+
+\paragraph{Local completions.}
+Take the ordered representatives \(U,V_x,V_y\) and the displayed
+private lists. Require packing, privacy and pairwise contact within
+each list. List all further possible shared rows by changing one
+point of any representative and requiring at least two owners.
+There are at most twelve. Try every subset, imposing these tests.
+\begin{enumerate}
+\item There is no packing of size four among the representatives,
+listed private rows and chosen shared rows. Equivalently mark every
+four-tuple of mutually avoiding rows and reject every subset
+containing its shared rows.
+\item For every substitution to a displayed private row, each
+other original single has a private row with respect to the new
+three representatives. The test scans all fixed and chosen rows.
+\item For every rich incidence its \(G\) is chosen with exactly
+the two indicated owners.
+\end{enumerate}
+These are necessary tests. Indeed the displayed positions form
+a connected triple with a single. Any gain needed at an original
+single must be among the shared rows of the two relevant positions,
+and the list of each original single is complete. At a rich position
+there may be private rows not yet displayed. No loss at such a
+position is assumed merely from its short list.
+
+There are \(132\) surviving forms. They satisfy (i) and the two
+coordinate restrictions in (ii) when the A neighbor is single.
+In the four ordered mixed forms with a rich A neighbor, both neighbors
+are rich, every private row displayed at either touches both private
+rows displayed at the other, and the representatives share just
+five points. They cannot have a common neighbor. Both lists would
+therefore need a third private row, since the pair between them
+is tested. For two tops try adding a private row at the A position,
+and for two books at the B position. Try every substitution from
+that representative excluding its two listed private rows, imposing
+the same completion tests. None passes. This proves (ii).
+
+There are \(70\) comparable forms among the \(132\).
+No accepted subset at a comparable form includes the request
+of a single \(x\) with precisely its two indicated owners.
+This proves (iii). Restricting to subsets with \(G_x\) present
+on its pair gives \(628\) accepted subsets in these \(70\) forms.
+Each satisfies (iv) and the stated criterion for \(Q_y\) in (v).
+
+\paragraph{Incomplete lists.}
+In six of these forms neither the first choice nor the displayed
+alternative serves in (v). In each of the six, \(y\) is rich and
+\(Q_x\) touches both its displayed private rows. Try each further
+private row at \(y\) avoiding \(Q_x\), again by one substitution
+and the completion tests, retaining the requirement on \(G_x\).
+In all \(120\) surviving completions the new row avoids \(T_y\)
+and serves as the option \(R_y\) in (v).
+
+Otherwise \(Q_x\) touches the entire private list at \(y\) in the
+original family. A step at \(x\) to \(Q_x\) must then leave a
+private row at \(y\). Test this on the original six forms by
+requiring an actual shared row in the chosen subset with that
+property. All \(24\) accepted completions have one of the two
+exceptional equalities of (v). This is exhaustive since in an
+actual occurrence at least one of the two preceding cases applies.
+In total the finite proof tries \(608\) additional private rows
+and \(321\,024\) subsets of shared rows, including the trials
+on the initial forms.
+\end{proof}
+
+\section{Purchases at single positions}\label{c-w-buy}
+
+Call a single \emph{wide} if it uses at least \(k-2\) different
+directions of incidence, counting all incidences of
+Section~\ref{c-w-localforms}. Thus the tests in
+Section~\ref{c-w-two} apply. Each \(h\) of an A incidence is outside
+the set of directions by Lemma~\ref{c-w-table}(i),(ii).
+There is at most one such \(h\).
+For a fixed \(h\) neither \(f\) nor \(c\) can be repeated among
+these incidences. In either case the two representatives would
+touch, and a given representative can occur at most once.
+
+\begin{lemma}\label{c-w-repeat}
+If a B color is repeated at a wide single then all the B neighbors
+are singles of this color. Their requests lie in \(\F\) and have
+precisely two owners.
+\end{lemma}
+\begin{proof}
+Two distinct incidences with the same direction and color would
+give representatives containing \(H-f+z\), impossible.
+Thus the two occurrences have different directions and are singles
+by Lemma~\ref{c-w-table}(i). A step to either of their private rows
+forces a gain at \(U\). The choice \(H+z\) touches the other
+representative, so the request itself belongs to the pair family.
+Any B incidence of another color has direction different from at
+least one of the repeated directions, contradicting
+Lemma~\ref{c-w-table}(iii). Any rich B incidence of that same color
+contradicts part (i).
+\end{proof}
+
+\subsection{The three kinds of wide single}\label{c-w-central}
+
+Write \(D\) for the number of directions of incidence. A wide
+single has \(D\ge k-2\ge3\), so there are at least two neighbors.
+If all incidences are A then \(D=k-2\) and there is exactly
+one \(h\) in use. The other possibilities are as follows.
+
+\begin{itemize}
+\item With a repeated B color, each A neighbor is single, with its
+\(c\) equal to that color, by comparing with a B incidence in another
+direction in Lemma~\ref{c-w-table}(ii). No A can use a B direction.
+Otherwise its request would be the same as the request of that B,
+giving a third owner in contradiction to Lemma~\ref{c-w-repeat}.
+Since the B directions are distinct and the A directions are
+distinct, there are at most \(k-1\) incidences in all.
+\item With B present and no B color repeated, all incidences are B.
+Indeed each A could see at most one B with a different direction
+from its own, by Lemma~\ref{c-w-table}(ii). With at least two B
+directions this forces all directions into just two if any A occurs.
+With only one B direction all A of other directions have the same
+\(c\), the color of a fixed B. There is at most one such A.
+Again we would have at most two directions.
+Call a wide single of this last kind, using only B without repeated
+color, \emph{central}.
+\end{itemize}
+
+\subsection{Covering the requests}
+
+Reserving a direction \(f\) means committing to buy \(U-f\).
+An ordinary purchase permits \(k-3\) reservations. At singles
+that are not wide reserve every direction of incidence.
+
+\paragraph{Only A, with a rich neighbor.}
+Here \(D=k-2\). Choose any one rich incidence. By~\eqref{c-w-inc},
+\[
+        V=\delet{U}{f,h}+e+c,\qquad Q=V-d+f .
+\]
+If \(V\) is a top or the face \(V-c\) was bought, then
+\(U-h+e=V-c+f\) is paid. Buy all faces of \(U\) except \(U-h\).
+This costs \(k-1\). Together the purchases pay the base \(H\),
+every top row on \(U+e\) and every request, since \(h\) is not
+a direction of incidence.
+
+Otherwise \(V\) is a book missing \(V-c\), and it bought \(V-e\).
+Indeed a long book omits at most one face. A double omitting
+both would have a donor of pair \(\{c,e\}\). For the second
+tip \(r\) of the double, that donor would have representative
+\[
+                 \delet{V}{c,e}+f+r=U-h+r.
+\]
+It would touch \(U\) and cannot equal \(U\) since \(U\) is single.
+This proves the assertion. Now \(V-e\) pays the request \(U-f+c\).
+Use the ordinary purchase at \(U\) with omissions \(f,h\).
+The remaining requests all use other directions.
+
+\paragraph{Orientation at other noncentral wide singles.}
+Each of these singles has only single neighbors. Consider requests
+that occur in \(\F\) and are still unpaid under the preceding rules.
+None from these positions can go to a central single. The two
+types agree at the ends of the incidence by Lemma~\ref{c-w-contact}
+at its request. For A the assertion is immediate. For B such a
+request has just two owners by Lemma~\ref{c-w-repeat}. At a central
+single this is excluded by Lemma~\ref{c-w-table}(iii), using
+another direction. The remaining requests thus define a graph
+on these noncentral wide singles with maximum degree at most \(k-1\).
+Orient it with indegree at most half the degree rounded up. This
+is possible by adjoining one vertex joined to all odd-degree vertices,
+orienting Euler circuits in components with edges and deleting the
+new vertex. Reserve the direction of each incoming request.
+This uses at most \(\lceil(k-1)/2\rceil\le k-3\) reservations.
+
+\paragraph{Priority at central singles.}
+Count the distinct directions with at least one incidence to a single,
+including requests absent from \(\F\). If at most \(k-3\), reserve
+them all. Otherwise impose no reservations. At every single where
+the purchase has yet to be completed use the ordinary purchase
+with two arbitrary unreserved omissions. The total cost at all
+positions is now at most \((k-1)\nu\).
+
+\section{Choosing options with disjoint conflicts}\label{c-w-choices}
+
+Fix an unpaid row \(T\). It has at least two owners
+since all representatives and private rows are paid, and the
+maximum packing meets every row. At each single owner the private
+row avoids \(T\), by the purchase at that single.
+
+If there are just two owners and at least one is rich we can use
+an isolated option or a choice of two there to avoid any one
+option at the other owner. This follows from
+Lemma~\ref{c-w-contact}, as for this one opponent only one
+of the two contact types could occur. Indeed its second and
+third symbols in the code are distinct. Using the two chosen
+options together with \(T\) would give an increase. For two
+single owners their options must therefore touch, and the
+request is \(T\). All relevant A requests were paid.
+A remaining B request requires a central single and hence cannot
+have precisely two owners by Lemma~\ref{c-w-table}(iii).
+Thus \(T\) has at least three owners.
+
+At each rich owner having two or more recorded options, fix two
+of them, and at each single take its unique option. At every
+remaining rich owner there is an isolated recorded option. Fix
+it, and leave this owner out of the selection below. Any contact
+in these lists at a single is one of its incidences requesting
+\(T\). By the purchases, this single is central. The only possible
+contact there is of type B, so the single has at most one opponent
+in all the lists. When two singles touch, each of them has at least
+\(k-2\) directions with an incidence to a single, by the priority
+rule.
+
+\begin{lemma}\label{c-w-match}
+One can select an option at each remaining rich owner so that
+the contacts between chosen options form a matching and each
+contact has an endpoint at a single. There is at most one contact
+in each component of the multigraph defined in the proof.
+\end{lemma}
+\begin{proof}
+Use the codes of Section~\ref{c-w-owners}. Make a multigraph with
+one vertex for each unordered triple underlying a code. Each rich
+list is an edge between its two triples, labelled by its owner.
+Its ends are distinct and have exactly two common symbols,
+including the label. Each single designates the vertex of its
+option with the same labelling convention. All labels are distinct,
+so at a vertex there are at most three incidences counting
+designations. Orienting an edge chooses the option at its head.
+Only options at the same vertex can touch. If two there have the
+same parity as permutations of that triple, they avoid each other,
+since a contact exchanges two entries.
+
+In a connected component let \(v,r,s_0\) count vertices, edges
+and designations. The symbols at the vertices number at most
+\(v+2\), by exploring a spanning tree. Consequently
+\[
+                        v-1\le r,\qquad r+s_0\le v+2.
+\]
+Also \(r\le v+1\). With \(r=v+2\), the tree exploration must
+add one new symbol at each vertex after the first. The last symbol
+would occur at only one vertex and could not label an edge.
+Here \(v\ge2\) whenever the component has an edge.
+
+\paragraph{No designations.}
+In a tree orient outwards from a root. With one cycle orient the
+cycle coherently and all branches away from it. Both choices
+have indegree at most one. For \(r=v+1\) there cannot be a bridge
+separating two parts each containing a cycle. The ends of such
+a bridge share the bridge label and another symbol. In at least
+one of the two parts neither is an internal edge label.
+That part with \(v'\) vertices has at least \(v'\) edges, so its
+symbol count saturates \(v'+2\). Starting a tree exploration
+at its bridge endpoint, the last new symbol would be neither
+of the two reserved symbols nor a possible internal edge label,
+a contradiction.
+
+Remove leaves successively, directing each deleted edge toward
+the leaf. The remaining graph has minimum degree two, maximum
+degree three and exactly two vertices of degree three by the
+degree sum. Following the degree-two paths shows it consists of
+three internally disjoint paths joining the two degree-three
+vertices, since the alternative of two cycles joined by a path
+has the excluded bridge. At one degree-three vertex choose two
+incidences of equal parity. Orient their paths into it and the
+third path in the opposite direction. No conflict remains.
+
+\paragraph{Components with designations.}
+One designation gives at most one contact after the preceding
+orientation of the edges. With two designations in a tree orient
+away from the first. Only the second could create a contact.
+With three designations the component must be a tree.
+At the median of the three designated vertices consider the three
+possible incoming choices. For a designation at the median use
+the designation itself. Otherwise use the edge toward it.
+These incidences are distinct even when vertices repeat.
+Two have equal parity. Orient their paths from the corresponding
+designations into the median and all remaining branches away
+from this path system. Only the third designation can create a
+contact.
+
+It remains to consider \(s_0=2,\ r=v\). The count \(v+2\) of
+symbols is attained, so on any spanning tree the vertices
+containing a given symbol form a connected subtree. Indeed each
+vertex after the first introduces one new symbol, and the two
+old symbols come from its parent. In a cycle of length at least
+three, both symbols common to the endpoints of any edge would
+consequently occur throughout the cycle, by taking a spanning
+tree containing the complementary path. The labels of the cycle
+edges would have to be among these two symbols, impossible.
+Hence the cycle consists of two parallel edges between triples
+sharing their two labels.
+
+Orient from the first designation along the path to the nearest
+cycle vertex. At that vertex there is one incoming choice,
+possibly the designation itself. If a parallel edge has the
+same parity there as this choice, orient that edge inwards
+and the other outwards. Otherwise the parallel edges agree in
+parity at this vertex and hence also at the other, since the
+same symbol substitution takes both codes to the other end.
+Orient both to the other end. Orient remaining branches outwards.
+Here too only the other designation can create a contact.
+
+In every component at most one contact remains, and any such
+contact involves a single. This proves the lemma.
+\end{proof}
+
+\section{Two-row substitutions}\label{c-w-B}
+
+Among selections from the lists in Lemma~\ref{c-w-match}
+satisfying its conclusion choose one minimizing the number of
+contacts. The isolated options fixed earlier are retained.
+If no contacts remain, the selected options and \(T\) increase
+the packing in the positions of its owners. Otherwise call the
+remaining contacting pairs \emph{active}.
+Write \(O_p\) for the selected option at an owner \(p\), using
+the same notation for its code. When the fixed list has two
+options write \(Z_p\) for its alternative.
+
+Call an active pair of two singles a pair of type \(\mathsf S\),
+and a pair of a single and a rich owner a pair of type \(\mathsf G\).
+Orient a pair by naming a single \(i\) to be released, meaning its
+option will be set aside, and writing \(j\) for the other end.
+The two orientations of an \(\mathsf S\) pair will be treated
+separately. Every contact is B, so the two codes are
+\[
+           O_i=(i,\kappa,j),\qquad O_j=(j,\kappa,i)
+\]
+for the symbol \(\kappa\) of their common addition \(e\).
+
+\paragraph{Preparation.}
+A rich owner \(p\) outside all active pairs is a target if
+\(O_p=(p,i,j)\) for some \(\mathsf G\) pair \(i,j\).
+Whenever a target has an alternative \(Z_p\) avoiding all other
+selected options, switch to that alternative. This leaves the
+active pairs unchanged and preserves minimality. The new option
+changes exactly one of its last two entries. It is no longer a
+target, since the two entries prescribed by another active pair
+are both different. Repeat until no switch is possible.
+All blocking tests below use the resulting selection, including
+the selected options at both ends of all other active pairs.
+Consequently reversing the orientation at an \(\mathsf S\) pair
+will leave all tests at other pairs unchanged.
+
+\subsection{Auxiliary positions}
+
+Fix an active pair and its incidence \(x\) requesting \(T=T_x\)
+at the single \(i\). Use~\eqref{c-w-inc} in type B and, if \(j\)
+is rich, take the other option in its fixed two-element list
+as \(R_x\). We have
+\[
+ a=a_i=z_x,\qquad A=a_j=d,\qquad b=b_i=f_x,\qquad B=b_j=c_x.
+\]
+We distinguish lower and upper case for the two ends of the pair.
+For a pair of type \(\mathsf G\) use one incidence \(y\) in
+each direction other than \(b\) among the \(D\) directions of
+incidence at \(i\). This gives \(D-1\ge k-3\) auxiliaries.
+For a pair of type \(\mathsf S\), in each orientation take exactly
+\(k-3\) auxiliaries at single neighbors in different directions
+other than \(b\). This is possible by the priority rule.
+All auxiliaries in the given orientation are of type B with
+distinct colors different from \(a\).
+
+For each such incidence \(y\), denote its neighboring position by \(q\) and put
+\[
+              v=f_y,\qquad w=z_y,\qquad g=c_y.
+\]
+Both \(v\) and \(w\) separately identify the auxiliary within
+the pair. Since \(T\) has at least three owners, the tested
+step to \(Q_x\) forces \(G_x\) in the family of \(i,j\).
+Lemma~\ref{c-w-table}(iv) now gives \(G_y=H+w\) in the family of
+\(i,q\), as well as \(g\ne a,\ w\ne B\).
+Within the given orientation we also have \(g_y\ne w_{y'}\) for
+any two auxiliaries. The points are distinct for the same auxiliary
+by definition. For different auxiliaries the gain \(H+w_{y'}\)
+would otherwise touch \(U_q=H-v_y+g_y+w_y\), outside its pair.
+
+Set aside for Section~\ref{c-w-reciprocal} any auxiliary with
+no suitable companion in Lemma~\ref{c-w-table}(v). For each
+remaining auxiliary take \(K=G_y\) and its companion \(Y\)
+from that lemma. Call these two rows a substitution. They avoid
+each other, \(T\) and \(Q_x\), and can touch representatives
+only at \(i,q\). We will allow some adjustments below.
+
+\paragraph{Difference lists.}
+
+Write
+\[
+            \dif{Z}=T\sm Z,\qquad \ad{Z}=Z\sm T,\qquad
+            \sz{Z}=|\dif{Z}|=|\ad{Z}|.
+\]
+For \(U_q=H-v+g+w\) the two lists are \(\{a,A,v\}\) and
+\(\{b,g,w\}\). Thus \(q\) is not an owner of \(T\). The same
+position cannot assist two different active pairs, since four
+different holes of \(T\) would then have to be absent in \(U_q\).
+
+By~\eqref{c-w-inc} and~\eqref{c-w-extra} the initial substitutions
+have the following lists. In the last three rows \(g=B\).
+\begin{equation}\label{c-w-primary}
+\begin{array}{l|c|c}
+ Z & \dif{Z} & \ad{Z}\\ \hline
+ K                        & a,A       & b,w\\
+ Y=Q_y\quad(g\ne B)        & a,A,v     & b,g,e\\
+ Y=L_y\quad(q\text{ single}) & a,v      & b,B\\
+ Y=R_y\quad(\text{book})  & a,A,v     & b,B,r\\
+ Y=R_y\quad(\text{top})   & a,A,v,r   & b,B,w,e
+\end{array}
+\end{equation}
+In the book row \(r=a\) would make \(Y\) touch \(U_j\), breaking
+privacy. In the top row \(r=b\) would make \(Y\) touch \(Q_x\),
+which was excluded in choosing \(Y\).
+
+For a selected option \(O_p\) at another owner \(p\),
+\[
+          \dif{O_p}=\{a_p,d_p\},\qquad \ad{O_p}=\{b_p,e_p\}.
+\]
+Here \(a_p\) is neither \(a\) nor \(A\), and \(b_p\) is neither
+\(b\) nor \(B\). The identity
+\begin{equation}\label{c-w-diff}
+ |W\sm Z|=|\dif{Z}\sm\dif{W}|+|\ad{W}\sm\ad{Z}|
+\end{equation}
+gives the following contact rule. For equal values of \(\delta\),
+at least one of the lists must agree and the other differ by
+at most one substitution. For consecutive values both smaller
+lists must be contained in the larger ones. Larger differences
+preclude contact.
+
+\subsection{Blocks before repairs}\label{c-w-early}
+
+A row of a substitution is \emph{blocked} when touched by a
+selected \(O_p\) with \(p\ne i,j\). The following necessary
+conditions follow directly from the lists.
+\begin{itemize}
+\item For \(K\), the exterior lists must agree. Then \(b_p=w\)
+and \(e_p=b\). The second hole must be \(A\), since \(d_p=a\)
+would make \(O_p\) touch \(U_i\).
+\item For \(L_y\), the interior lists must agree and the exterior
+ones must meet. Thus \(a_p=v,\ d_p=a,\ e_p=B\), again by privacy
+against \(U_i\).
+\item For the primary book row the two smaller lists must be
+contained in the larger. Thus \(a_p=v,\ b_p=r\) and
+\((e_p,d_p)=(b,A)\) or \((B,a)\) by privacy against \(U_i,U_j\).
+\item The primary top row cannot be blocked. For \(Y=Q_y\) with
+\(g\ne B\), inclusion forces
+\[
+  a_p=v,\qquad d_p\in\{a,A\},\qquad
+  \{b_p,e_p\}\subseteq\{b,g,e\},\qquad b_p\in\{g,e\}.
+\]
+In fact \(e_p\ne b\). With \(b_p=g\) this would give contact
+with \(U_q\). With \(b_p=e\) it would require \(d_p=A\) and
+give contact with \(O_i\). Hence the only cases are
+\begin{equation}\label{c-w-trigger}
+       a_p=v,\qquad d_p\in\{a,A\},\qquad
+         (b_p,e_p)=(g,e)\ \text{or}\ (e,g).
+\end{equation}
+\end{itemize}
+
+Each such blocking position is outside every active pair.
+Its second hole is one of \(a,A\). At an end of an active
+pair that second hole would belong to its own opposite end,
+already impossible since \(i,j\) are paired to each other.
+In particular a position in~\eqref{c-w-trigger} is uniquely
+determined for its auxiliary by \(v\). Conversely \(d_p\)
+determines the active pair and \(a_p\) the auxiliary.
+
+\subsection{Pairs of singles}\label{c-w-singles}
+
+At a pair of type \(\mathsf S\), all the chosen auxiliaries
+have single neighbors. Neither case of~\eqref{c-w-trigger}
+can occur. For \(b_p=g\), Lemma~\ref{c-w-table}(iv) gives
+\(L_y\) in the family of \(i,q\), although it would touch
+\(U_p\). For \(b_p=e\) the step to \(O_p\) would destroy
+the sole private row at \(q\). The pair \(p,q\) is tested,
+since \(O_p\) touches \(Q_y\) and \(Q_y\) touches \(O_i\).
+But \(U_p,U_q\) differ by three point changes, excluding a gain.
+
+If \(g=B\), put \(R=\delet{T}{a,A}\). In this case
+\[
+                   L_y=R-v+b+B+A .
+\]
+We have also the reciprocal row
+\[
+                   L'_y=R-v+b+B+a
+\]
+in the family of \(j,q\). Indeed, at \(j\) the private row
+\(Q_y\) touches \(Q_x\), and \(q\) is a B neighbor in direction
+\(v\) with the same color \(w\). The incidence asking for \(T\)
+at \(j\) is in direction \(B\) with color \(A\). Thus the forced
+gain from the step at \(i\) to \(O_i\), followed by
+Lemma~\ref{c-w-table}(iv) at \(j\), gives \(L'_y\).
+Both rows avoid \(K,T,Q_x\). A block at \(L'_y\) requires
+\(a_p=v,\ d_p=A,\ e_p=b\). The unique owner with hole \(v\),
+if present, cannot block both \(L_y,L'_y\). Take an unblocked
+one as \(Y\).
+
+In either orientation only \(K\) can now be blocked. Charge
+a lost substitution to its blocking owner \(p\). Its code
+is \((p,i,j)\), with \(b_p=w\). The charges are distinct for
+different auxiliaries since the colors differ, and are distinct
+even across the two orientations since their codes differ.
+Thus if \(s_i,s_j\) substitutions remain in the two orientations,
+there are \(2(k-3)-s_i-s_j\) distinct charged owners. All such
+charges identify the active pair by their second hole.
+
+\section{Repairs for a pair with a rich end}\label{c-w-repair}
+
+We turn to pairs of type \(\mathsf G\). In the second case of
+\eqref{c-w-trigger}, with \(b_p=e,\ e_p=g\), there is one
+exception to performing a repair. If \(g\) is the tip of an
+owner \(m\) with \(e_m=b\) in its selected option, charge the
+loss directly to \(p\). All other occurrences of
+\eqref{c-w-trigger} are repaired below.
+
+\subsection{First repair}
+
+Assume~\eqref{c-w-trigger} with \(b_p=g\), \(e_p=e\).
+Put \(R=\delet{T}{a,A}\), so \(H=R+b\), and \(S=R-v+g\).
+For a suitable \(\alpha\in\{a,A\}\) we have
+\[
+\begin{array}{lll}
+ U_q=S+b+w, & Q_y=S+b+e, & K=H+w,\\
+ U_p=S+a+A, & O_p=S+\alpha+e, & Q_x=R+B+e.
+\end{array}
+\]
+The auxiliary \(q\) is rich. Otherwise
+Lemma~\ref{c-w-table}(iv) would force \(L_y=S+b+A\)
+in the family of \(i,q\), although this row touches \(U_p\).
+We replace \(Y\) as follows.
+
+\paragraph{A private row survives.}
+If any private row at \(q\) avoids \(O_p\), use one as \(Y\).
+It touches \(Q_y\). Since both are private at \(q\), it has
+one of two forms.
+\begin{itemize}
+\item In a book, \(Y=S+b+r\) with \(r\ne w,e\). Neither
+\(A\) nor \(v\) can serve as \(r\), since \(Y\) would touch
+\(U_i\). Also \(r=a\) would give contact with \(U_p\).
+\item In a top, \(Y=U_q-r+e\) with \(r\ne w\). The choice
+\(r=b\) would give contact with \(O_p\), so \(r\in R-v\)
+or \(r=g\).
+\end{itemize}
+In the last case \(r=g\), the row \(Y=H-v+w+e\) touches
+\(P=H+e\). After a step to this \(Y\), positivity at \(i\)
+requires a gain in the family of \(i,q\). Their common neighbors
+avoiding \(Y\) are \(H+g\) and \(S+b+A\). The second touches
+\(U_p\), so replace \(K\) by \(H+g\).
+
+\paragraph{No private row survives.}
+A step at \(p\) to \(O_p\) then forces a gain \(Y\) at \(q\)
+in their pair family. Indeed the private contacts of \(p,q\)
+and \(q,i\) give a connected triple with the single \(i\), so
+this pair is tested. The common neighbors of \(U_p,U_q\) avoiding
+\(O_p\) have form
+\[
+        S+\beta+\gamma,\qquad
+        \{\alpha,\beta\}=\{a,A\},\qquad \gamma\in\{b,w\}.
+\]
+The combination \(\beta=A,\ \gamma=b\) would touch \(U_i\)
+and is excluded. Keep the original \(K\).
+
+\paragraph{Result of the repair.}
+The resulting possibilities are listed below. Use the original
+\(K\) except when the top drops \(g\).
+\begin{equation}\label{c-w-secondary}
+\begin{array}{l|c|c}
+ Z & \dif{Z} & \ad{Z}\\\hline
+ Y\ \text{in a book}                    &a,A,v       &b,g,r\\
+ Y\ \text{in a top},\ r\in R-v          &a,A,v,r     &b,g,w,e\\
+ Y\ \text{in a top},\ r=g               &a,A,v       &b,w,e\\
+ K\ \text{when replaced}                &a,A         &b,g\\
+ Y\ \text{a gain}                       &\alpha,v    &g,\gamma
+\end{array}
+\end{equation}
+These rows avoid \(T\), \(Q_x\) and \(O_p\), and the two
+chosen rows avoid each other, by~\eqref{c-w-diff}. Indeed
+\(\dif{Q_x}=\{a,A\}\), \(\ad{Q_x}=\{B,e\}\), and
+\(\dif{O_p}=\{v,\beta\}\), \(\ad{O_p}=\{g,e\}\).
+In the gain row \(\gamma=b\) is allowed only with \(\beta=a\).
+The only other representatives that either row may touch beyond
+\(U_i,U_q\) are at \(p\), whose option is retained.
+
+\subsection{Second repair}
+
+Now suppose \(b_p=e,\ e_p=g\), and no owner with tip \(g\)
+adds \(b\) in its selected option. Keep \(R,H,S\) as in the
+first repair. We have
+\[
+\begin{array}{lll}
+ U_q=S+b+w, & Q_y=S+b+e, & K=H+w,\\
+ U_p=R-v+a+A+e, & O_p=S+\alpha+e, & Q_x=R+B+e
+\end{array}
+\]
+for \(\alpha\in\{a,A\}\). The pair \(p,q\) is again tested by
+the contacts between \(O_p,Q_y,O_i\) in this order. A step
+to \(O_p\) cannot give a gain at \(q\), as \(U_p,U_q\) differ
+by three point changes. Hence some private row \(Y\) there
+avoids \(O_p\), and \(q\) is rich. As \(Y\) touches \(Q_y\),
+there are the following possibilities.
+\begin{itemize}
+\item In a book, \(Y=S+b+r\) with \(r\ne w,e\). Neither \(A\)
+nor \(v\) can be used, by privacy against \(U_i\).
+Here \(r=a\) is allowed, but only with \(\alpha=A\).
+Then \(D(Y)=\{A,v\}\) and \(C(Y)=\{b,g\}\).
+In all other cases use the book line of~\eqref{c-w-secondary}.
+\item In a top, \(Y=U_q-r+e\) with \(r\ne w\). Taking \(r=b\)
+would give contact with \(O_p\). If a choice with \(r\in R-v\)
+is available take it, as in~\eqref{c-w-secondary}.
+\end{itemize}
+
+This leaves a top with only \(r=g\) available. Here
+\(Y=H-v+w+e\). Because \(q\) is rich, incidence \(y\) has at
+least one additional private option for its request \(T_y\).
+In this top such an option has form \(U_q-r'+e\) for
+\(r'\in H-v\) by~\eqref{c-w-extra}. A choice \(r'\in R-v\)
+would avoid \(O_p\) and be available above. So
+\(R'_y=U_q-b+e=S+w+e\) is a private row at \(q\).
+A step to \(Y\) destroys the sole private row at \(i\), forcing
+a gain there of \(H+g\) or \(L_y=S+b+A\) on the pair \(i,q\).
+The latter is impossible, since \(R'_y,K,L_y\) would form
+a packing of size three on that pair. Therefore use \(H+g\)
+in place of \(K\), as in the first repair.
+
+In each case~\eqref{c-w-diff} shows that the resulting two rows
+avoid one another and \(T,Q_x,O_p\). They can only touch
+representatives at \(i,q\).
+
+\subsection{Blocks after the two repairs}
+
+Use \(m\) in place of \(p\) for the owner in~\eqref{c-w-trigger}
+that caused a repair. Consider a block by some other \(O_p\)
+with \(p\notin\{i,j,m\}\). A row of size \(\delta=4\) cannot
+be blocked. A row of size three in a repair has its three holes
+at \(i,j,m\), leaving no place for \(a_p\). An unchanged \(K\)
+is treated as before. Every other row of size two in a repair
+has both holes at \(i,j,m\), so a block requires equality of
+the exterior lists.
+For \(\{b,g\}\) this is impossible in the first repair as \(g=b_m\).
+In the second repair it requires \(b_p=g,\ e_p=b\), excluded
+by the condition for using the repair. Thus the only additional
+case of a block is at a gain of the first repair with exterior
+list \(\{g,w\}\). Then \(b_p=w,\ e_p=g\), and \(d_p=\alpha\),
+the principal hole opposite to \(d_m=\beta\). Indeed \(d_p=v\)
+would make \(O_p\) touch \(U_m\).
+
+\subsection{The exceptional auxiliary}\label{c-w-reciprocal}
+
+Call an auxiliary exceptional only if none of the ordinary companions
+in Lemma~\ref{c-w-table}(v) serves. There is at most one, since this
+requires that \(j\) be rich and \(r_x=v\). Moreover \(g=B\),
+\(R_x\) is a top option since \(v\in H\), and the auxiliary
+position \(q\) is rich. In this case \(Q_x\) touches the entire
+private list at \(q\). Indeed in the six delayed forms in the finite
+proof both displayed private rows are touched, and a further one
+avoiding \(Q_x\) would give a suitable companion by the test of
+the \(120\) completions.
+
+Put \(R=T\sm\{a,A\}\). The coordinates in the exceptional case give
+\[
+\begin{array}{lll}
+ U_j=R+a+B,& Q_x=R+B+e,& R_x=R-v+B+a+e,\\
+ U_q=R-v+B+b+w,& Q_y=R-v+B+b+e,& K=R+b+w .
+\end{array}
+\]
+The alternative \(R_x=Z_j\) in the two-element list at \(j\) avoids
+\(P_i=R+b+e\). If it touched no other selected option, changing
+\(Q_x\) to \(R_x\) would reduce the number of contacts, contradicting
+the minimal choice. When no selected option opposes \(R_x\) by B, discard this
+auxiliary and put \(\epsilon=1\) for the pair. In particular
+this requires an opponent by A. In all other cases, including
+absence of an exceptional auxiliary, put \(\epsilon=0\).
+To recover the exceptional auxiliary when there is a B
+opponent, use that opponent as a witness. Its selected option
+\(O_u\) satisfies
+\begin{equation}\label{c-w-witness}
+                      a_u=v,\qquad d_u=A,\qquad e_u=e.
+\end{equation}
+This position is outside every active pair. Otherwise its second
+hole \(A\) would be that of its opposite end, although \(A\)
+is already the hole of \(j\).
+
+A step at \(j\)
+to \(Q_x\) forces a gain at \(q\) in the family of \(j,q\),
+since \(Q_x\) also touches \(P_i\) and this triple is tested.
+The two representatives have intersection \(R-v+B\).
+The gain, avoiding \(Q_x\), gives a companion to \(K\) of
+one of the following forms.
+\begin{equation}\label{c-w-reciptable}
+\begin{array}{c|c|c}
+       &D&C\\ \hline
+   Y_1=R-v+B+a+b & A,v & B,b\\
+   Y_2=R-v+B+a+w & A,v & B,w
+\end{array}
+\end{equation}
+Both avoid \(T,Q_x,K\), and the gain can touch representatives
+only at \(j,q\), which will both be removed.
+
+Here \(D(O_u)=\{v,A\}\) and \(C(O_u)=\{b_u,e\}\).
+It avoids \(K\) and the chosen gain. In particular with \(Y_2\)
+one must have \(b_u\ne w\), since otherwise \(Y_2\) would touch
+\(U_u\). For any other selected option \(O_p\) outside the pair,
+its hole \(a_p\) is neither \(A\) nor \(v\). Thus contact with
+the gain requires equality of the outside lists. This is impossible
+for \(Y_1\), and for \(Y_2\) requires
+\begin{equation}\label{c-w-recipblock}
+                b_p=w,\qquad e_p=B,\qquad d_p=v.
+\end{equation}
+Indeed \(d_p=A\) would make \(O_p\) touch \(U_j\).
+
+\section{Charging losses}\label{c-w-block}
+
+For an active pair the holes \(a,A\) and tips \(b,B\) are
+\emph{principal}. Its \emph{own points} are those four points
+together with the hole and tip of the owner in each repair
+and the hole \(v\) of each exceptional witness. These sets of own
+points are disjoint between pairs. Indeed the additional owners
+are outside all active pairs, and their second hole always
+identifies the pair. Within that pair their first hole specifies
+the auxiliary. Repairs and exceptional recoveries involve
+different auxiliaries.
+
+We summarize the blocking rules for a pair of type \(\mathsf G\).
+Except in~\eqref{c-w-recipblock}, the second hole of a blocker
+is principal and identifies this pair. In~\eqref{c-w-recipblock}
+it is the hole of an exceptional witness, whose own second hole
+identifies the pair. Thus any blocker is outside the active
+pairs and can block only in one pair. This includes the charges
+in Section~\ref{c-w-singles} for both orientations of each
+\(\mathsf S\) pair.
+
+Every block requires \(a_p=v\) or \(b_p=w\). For the first
+equality the primary rows \(L_y\), the book and \(Q_y\) are
+possible. For the second equality an unchanged \(K\), a gain
+of the first repair and \(Y_2\) are possible. Owners used in a
+repair avoid their repaired substitution and cannot block
+any other. Their first hole identifies their own auxiliary and
+their tip is \(g\) or \(e\), neither a color in this pair.
+An exceptional witness also cannot block. Its first hole is
+used for the exceptional auxiliary, and its addition \(e\)
+is neither \(b\) nor any \(g\), excluding blocks by color at
+a \(K\) or a repaired gain. The witness was checked directly
+against its own substitution.
+
+For two different losses, a blocking option needs \(a_p=v_y\)
+and \(b_p=w_{y'}\) for distinct auxiliaries, since the directions
+and colors are separately distinct. A block at \(Y_2\) cannot
+occur in this situation, as its second hole is not principal.
+
+\paragraph{The case of two losses.}
+Suppose two different auxiliaries \(y,y'\) are blocked, with
+\(v_y=a_p\), \(w_{y'}=b_p\). At \(y'\) a contact by \(w_{y'}\)
+can only be with an unchanged \(K\), requiring \(e_p=b\), or
+a repaired gain, requiring \(e_p=g_{y'}\), the tip of a third
+owner distinct from \(b,B\).
+At \(y\) the row \(L_y\) would require \(d_p=a\) and
+\(e_p=B\), since \(e_p=b\) would make \(O_p\) touch \(U_i\).
+This is incompatible with the contact at \(y'\). The rows with
+\(\delta=3\) in a repair have all three holes own, so the
+contact at \(y\) must be with a private row \(Y\) at \(q\)
+in~\eqref{c-w-primary} of size three.
+
+Since \(\ad{O_p}\subseteq\ad{Y}\), the latter contains \(w_{y'}\).
+This excludes \(Q_y\) because \(w_{y'}\) differs from
+\(b,g_y,e\). Thus \(Y\) is the book row with \(g_y=B\),
+\(r_y=w_{y'}\) and \(e_p\in\{b,B\}\). The contact at \(y'\)
+is with an unchanged \(K\), so \(e_p=b\) and \(d_p=A\),
+the latter since \(d_p=a\) would violate privacy. In summary,
+\begin{equation}\label{c-w-chargeform}
+   a_p=v_y,\qquad b_p=w_{y'},\qquad d_p=A,\qquad e_p=b .
+\end{equation}
+If \(p\) were single, a step at \(q\) to \(Y\) would force a gain
+between \(p,q\). The pair is tested because the contacts with \(q\)
+give the connected triple \(p,q,i\) containing a single.
+Thus \(U_p,U_q\) differ by at most two point changes.
+Since \(C(U_q)=\{b,g_y,w_y\}\), its outside points must include
+\(b_p\). This contradicts \(b_p=w_{y'}\), different from all three.
+
+\paragraph{Certifying a second loss.}
+For a rich \(p\) with two losses write \(v=v_y,\ w'=w_{y'}\).
+Every private row at \(p\) is an option. Indeed \(O_p=U_p-A+b\).
+Every other private row there touches \(O_p\) and thus either
+deletes the same \(A\) or adds the same \(b\). In the former
+case it could fail to be an option only by adding \(v\), giving
+\(T-A+w'\) which touches \(U_j\). In the latter it would have
+to delete \(w'\), giving \(T-v+b\) which touches \(U_i\).
+
+In particular there are at least two recorded options and
+\(p\) has a fixed alternative. The code in~\eqref{c-w-chargeform}
+is a target in the preparation of Section~\ref{c-w-B}.
+Thus its alternative touches another selected option \(O_u\).
+We show that this owner can pay for the second loss.
+\begin{itemize}
+\item In a book, the alternative keeps \(d_p=A\) and changes
+the addition. A B contact would need \(u=j\) with \(d_j=v\),
+although \(d_j=a\). Hence the contact is A and
+\[
+           d_u=A,\qquad e_u=b_p=w',\qquad O_u=(u,p,j).
+\]
+Here \(u\) is outside the pairs by its second hole. This hole
+allows a block only in the present pair, and excludes \(Y_2\).
+A block at \(K,L_y\) or a primary book requires addition \(b\)
+or \(B\). A block at a gain of a first repair needs an addition
+\(g\), and a block remaining at \(Q_y\) also needs \(g\).
+The color \(w'\) equals none of these. Thus \(u\) blocks nothing.
+\item In a top, the alternative keeps \(e_p=b\) and changes the
+second hole. An A contact would have to be with \(O_i\), whose
+second hole \(A\) is different from the new one. The contact is
+therefore B and
+\[
+           d_u=v=a_p,\qquad e_u=b,\qquad O_u=(u,i,p).
+\]
+Since \(p\) blocks two substitutions, it is neither an end of an
+active pair nor an exceptional witness. Thus \(u\) is outside
+all active pairs and cannot block anything.
+\end{itemize}
+
+Such certificates \(u\) are distinct for different double
+losses. In a book the second hole is principal and the addition
+identifies \(p\). In a top the second hole is nonprincipal and
+itself identifies \(p\). Charge one loss to each blocking owner
+and a second loss, when present, to the corresponding \(u\).
+If several owners block the same substitution keep just one charge.
+Together with the charges for pairs of type \(\mathsf S\), this
+gives distinct charged owners for every lost substitution,
+apart from the discard counted by \(\epsilon\).
+
+\paragraph{Charge table.}
+The following are necessary conditions for a charge at \(p\)
+in the \(\mathsf G\) pair \(i,j\). All codes refer to the
+selection after preparation. In each line that uses \(m\),
+it denotes an owner other than \(p,i,j\), and when \(d,d'\)
+occur we have \(\{d,d'\}=\{i,j\}\).
+\begin{equation}\label{c-w-codes}
+\begin{array}{l|c|l}
+ \text{Source} & O_p & \text{Extra conditions}\\ \hline
+ K\text{ or primary book} &(p,i,j)&\\
+ L_y\text{ or primary book} &(p,j,i)&\\
+ Q_y\text{ without second repair} &(\kappa,m,d)&
+                         O_m\text{ adds } i\\
+ \text{Gain of first repair}&(p,m,d)&
+                         p\ne\kappa,\ O_m=(m,\kappa,d')\\
+ \text{Book certificate}&(p,m,j)&m\ne\kappa,\ O_m=(m,i,j)\\
+ \text{Top certificate}&(p,i,m)&m\ne\kappa,\ O_m=(m,i,j)\\
+ Y_2 &(p,j,m)& p\ne\kappa,\ O_m=(m,\kappa,j),\\[-1pt]
+ && Z_j=(j,\kappa,m)
+\end{array}
+\end{equation}
+An addition with symbol \(i\) is the tip \(b_i\).
+The inequalities with \(\kappa\) hold because a color \(w\)
+differs from \(e\). At an \(\mathsf S\) pair only the first
+code is used in each orientation.
+
+\section{Extra owners at pairs with a rich end}\label{c-w-extraowners}
+
+An active pair gives a \emph{class} of choices, one for each
+unblocked substitution of the given orientation. Write \(s_i\)
+for its size when releasing \(i\). In type \(\mathsf G\) there are
+\(D-1-s_i-\epsilon\) distinct charged owners. In type \(\mathsf S\)
+there are \(k-3-s_i\) for this orientation and the other orientation
+gives disjoint charges.
+
+\begin{lemma}\label{c-w-surplus}
+For each pair of type \(\mathsf G\) there are at least
+\(1+\epsilon\) further owners outside all active pairs, disjoint
+from all charges and from the further owners for different pairs.
+\end{lemma}
+
+\begin{proof}
+Number \(i,j\) by \(0,1\), respectively. Thus
+\[
+           O_0=(0,\kappa,1),\qquad O_1=(1,\kappa,0).
+\]
+Every owner reached from this pair by following contacts between
+options of the fixed lists belongs to its component of the
+multigraph in Lemma~\ref{c-w-match}. Thus no other active pair
+is reached. The rich owner 1 has a fixed alternative \(Z_1\).
+It avoids \(O_0\) by uniqueness at the single. It must touch
+some selected option, else switching to \(Z_1\) eliminates
+this pair and contradicts minimality. Throughout this proof
+we apply~\eqref{c-w-codes} to the original selected options.
+
+\paragraph{A B opponent of the alternative.}
+Name that opponent 2. Necessarily
+\[
+           Z_1=(1,\kappa,2),\qquad O_2=(2,\kappa,1).
+\]
+Here \(\epsilon=0\) since any exceptional auxiliary is recovered
+using 2. This owner gives no charge. In~\eqref{c-w-codes} a
+first repair gain would require the symbol \(\kappa\) to be an
+owner adding its own tip, and a book certificate requires a
+symbol different from \(\kappa\). No other line fits. The
+second hole 1 precludes a charge in any other class, since 1
+belongs to the present pair.
+
+If \(Z_1\) also has an A opponent, its code is \((\kappa,1,2)\).
+This is a second uncharged owner. For this class the only possible
+line would be \(Y_2\), requiring an owner different from \(\kappa\).
+In another class the second hole 2 cannot identify an end of an
+active pair. Nor can it identify an exceptional witness or a
+double loss there, since \(O_2\) has second hole 1.
+
+\paragraph{Only an A opponent.}
+Call this opponent 2. It is rich since no single is involved
+in an A contact in the lists. We have
+\begin{equation}\label{c-w-onlyA}
+  Z_1=(1,2,m),\qquad O_2=(2,1,m),\qquad
+  \begin{cases}
+     m=0,\quad\kappa\ne2,\quad\text{or}\\
+     \kappa=2,\quad m\notin\{0,1,2\}.
+  \end{cases}
+\end{equation}
+For \(m=0\) the alternative changes the addition and
+\(\epsilon=0\), since a discard requires the alternative to
+change the second hole. For \(m\ne0\), owner 2 gives no charge in
+this class by~\eqref{c-w-codes}, as \(m\) is nonprincipal and
+there is no B opponent for \(Y_2\). Nor can 2 be charged in
+another class. Its addition 1 is not principal there. If \(m\)
+were principal there, a charge would require \(O_1\) either
+to add the released tip of that class or to have a second hole
+principal there. In fact \(O_1=(1,2,0)\), and 2 is in no active
+pair. Thus we already have one further owner for \(m\ne0\).
+
+Consider switching 1 and 2 simultaneously to \(Z_1,Z_2\).
+The alternative \(Z_2\) must have some new opponent 3. It cannot
+touch \(O_0\) by uniqueness at the single. Nor can it touch
+\(Z_1\), which already touches \(O_2\) and has at most one
+opponent at position 2. Otherwise the contact disappears.
+The possibilities are
+\begin{equation}\label{c-w-three}
+\begin{array}{c|c|c}
+ Z_2 & O_3 & \text{condition}\\ \hline
+ (2,3,m)&(3,2,m)&\\
+ (2,t,3)&(3,t,2)&m=3\ \text{or}\ t=1 .
+\end{array}
+\end{equation}
+
+Owner 3 gives no charge. For the present class, \(Y_2\)
+is unavailable. In the first line with \(m=0\) the \(Q_y\)
+case requires \(O_2\) to add 0, and a gain requires
+\(O_2=(2,\kappa,1)\). Neither holds. For nonprincipal \(m\)
+the addition 2 cannot give a top certificate. In the second
+line a top certificate would need \(O_2=(2,0,1)\), also false.
+
+For any other class in the first line the addition 2 is
+nonprincipal. If \(m\) were principal there, a charge would
+require \(O_2\) to add the released tip there or to have second
+hole principal there opposite to \(m\). Indeed the book certificate
+also requires that addition. But \(O_2=(2,1,m)\).
+In the second line the hole 2 is nonprincipal for all pairs.
+For \(t=1\) the addition is from the present pair, so cannot serve
+elsewhere. For \(m=3\) the hole 2 cannot identify a witness or
+a double loss elsewhere, since \(O_2\) has second hole 3,
+outside all active pairs.
+
+The argument applies to each new opponent 3 if there are two.
+Thus we obtain at least one further owner for \(m=0\) and at
+least two for \(m\ne0\), as required. All these owners belong
+to this component, proving disjointness.
+\end{proof}
+
+\section{An empty class}\label{c-w-vacant}
+
+In this section we use the following observation repeatedly.
+With just one active pair, any one unblocked substitution gives
+a larger packing. Remove all the owner representatives and the
+chosen auxiliary representative. Insert \(T\), all the selected
+options except the one at the released single, and the two
+rows of the substitution. Their avoidance of each other and
+of the remaining representatives was checked in
+Sections~\ref{c-w-B}--\ref{c-w-block}. The increase is one.
+
+Suppose first that a pair of type \(\mathsf S\) has an empty
+class in some orientation. The two ends and \(k-3\) charges
+already use \(k-1\) owners, leaving no room for another pair.
+Thus both orientations have empty classes. This requires
+\(2(k-3)>k-2\) distinct charges outside the pair, impossible.
+
+Suppose next that a pair of type \(\mathsf G\) has an empty
+class. The two ends, the charges and the further owners in
+Lemma~\ref{c-w-surplus} give
+\begin{equation}\label{c-w-equality}
+      k\ \ge\ 2+(D-1-\epsilon)+(1+\epsilon)=D+2\ \ge\ k .
+\end{equation}
+Hence there are exactly \(k\) owners, \(D=k-2\) and no other
+active pair. Every second hole of every option is an owner's
+hole. Equality forces all owners outside the pair except the
+specified \(1+\epsilon\) further owners to carry a charge.
+Use the numbering starting at 0 and 1 of
+Lemma~\ref{c-w-surplus}.
+
+\subsection{Moving the contact}\label{c-w-movement}
+
+\paragraph{The alternative \(Z_1\) has a B opponent.}
+It has no A opponent, which would give a second uncharged owner
+even though \(\epsilon=0\). We have
+\[
+ O_0=(0,\kappa,1),\quad O_1=(1,\kappa,0),\quad
+ Z_1=(1,\kappa,2),\quad O_2=(2,\kappa,1).
+\]
+Every owner outside \(0,1,2\) must carry a charge. Suppose 2 is
+rich. Since it has an opponent among the options of the fixed
+lists, its option is not isolated and it has an alternative \(Z_2\).
+Switching 1 and 2 would eliminate the contact unless \(Z_2\)
+has an opponent 3 outside these positions, as \(Z_2\) cannot
+touch \(O_0\) or \(Z_1\). Such an opponent cannot carry a charge.
+\begin{itemize}
+\item Changing the addition at 2 can only lead to
+\(O_3=(3,2,1)\). A charge from \(Q_y\) or a book certificate
+would need 2 to add 0, and a gain would need its second hole
+to be 0.
+\item Changing the second hole can give \(O_3=(3,\kappa,2)\)
+by B, with the addition excluding both a top certificate
+and \(Y_2\). By A it gives \(3=\kappa\) and \(O_3=(3,2,h)\)
+with \(h\ne1\). If \(h=0\), the addition at 2 excludes \(Q_y\),
+and a gain requires \(3\ne\kappa\). For nonprincipal \(h\)
+there is no charge with addition 2.
+\end{itemize}
+Thus 2 is single. Switching just 1 moves the contact to the
+pair \(2,1\).
+
+\paragraph{The alternative \(Z_1\) has only an A opponent.}
+Keep the notation of~\eqref{c-w-onlyA} and~\eqref{c-w-three}.
+For \(m=0\) the unique additional uncharged owner is 3.
+For \(m\ne0\) we must have \(\epsilon=1\), and 2,3 are the two
+additional uncharged owners. Thus in either case the opponent
+3 of \(Z_2\) is unique and every owner outside \(0,1,2,3\) must
+carry a charge. In this case \(Y_2\) cannot be used.
+
+Suppose 3 is rich, hence again with a fixed alternative \(Z_3\).
+Try switching \(1,2,3\) to \(Z_1,Z_2,Z_3\). A return to \(O_0\)
+is excluded by uniqueness at the single. A return to \(Z_2\)
+is excluded by its contact with \(O_3\). A return to \(Z_1\)
+would require \(m=3,\ Z_3=(3,2,1)\). Then
+\(O_3=(3,t,2)\) with \(t\ne2\), requiring a change in both
+entries, impossible. Therefore \(Z_3\) has a new opponent 4.
+We exclude a charge at 4 in each case.
+\begin{itemize}
+\item For \(O_3=(3,2,m)\), where \(m\ne3\), changing the
+addition gives \(O_4=(4,3,m)\) by A or \(O_4=(4,x,3)\)
+by B with \(m=4\). In the former, addition 3 excludes a
+charge for nonprincipal \(m\). With \(m=0\) a charge would
+need 3 to add 0 or have second hole 1. In the latter the only
+possibility is a top certificate, requiring \(O_3=(3,0,1)\).
+Changing the second hole gives \(O_4=(4,2,3)\) by B, with
+no charge. By A it could reach only 2.
+\item For \(O_3=(3,t,2)\), changing the addition gives
+\(O_4=(4,3,2)\), with no charge. Changing the second hole
+gives \(O_4=(4,t,3)\) by B, with a top certificate excluded
+since 3 does not have second hole 1. By A we would have
+\(4=t\) and \(O_4=(4,3,x)\). Addition 3 cannot work with a
+nonprincipal \(x\). For principal \(x\) the possible charges
+require \(O_3\) to have a principal second hole or, for \(Q_y\),
+to add 0. This last case also needs \(4=\kappa\), although
+either \(t=1\) or \(\kappa=2\).
+\end{itemize}
+Consequently 3 is single. Its contact must be B, so the end
+of the path is
+\begin{equation}\label{c-w-end3}
+         Z_2=(2,t,3),\quad O_3=(3,t,2),
+         \qquad t=1\ \text{or}\ m=3 .
+\end{equation}
+Switching 1 and 2 moves the contact to the pair \(3,2\).
+
+\subsection{The charges in the reverse direction}
+
+In both cases there is a new selection with just one contact,
+again incident with a single. All options off the path are
+unchanged. The selection still has the minimum number of
+contacts, and no switches are needed in the preparation of
+Section~\ref{c-w-B}.
+For a path ending at 2 the new target code \((p,2,1)\)
+cannot carry a charge in the original direction, as seen above,
+and 0 is single. For a path ending at 3 the new target code
+\((p,3,2)\) likewise gives no original charge, and cannot occur
+at 1 since \(Z_1\) adds 2. Again 0 is single.
+
+The new pair must still have an empty class, since otherwise
+one substitution would suffice. Thus~\eqref{c-w-equality}
+holds again, with the charge table now read in the reverse
+direction.
+
+\paragraph{A path ending at 3.}
+In the pair \(3,2\), the alternative at 2 is the old \(O_2\),
+which touches \(Z_1\) by A. There cannot also be a B opponent,
+as that would give two uncharged owners without a discard.
+The next alternative is the original \(O_1\), opposed by
+\(O_0\) by B. Hence every owner off the path must be charged
+in both directions and \(Y_2\) is unavailable in either.
+
+No such owner can exist. For a second hole outside \(0,1,2,3\),
+two top certificates would be needed, with different additions.
+For second hole 0 or 1, a top certificate for the pair \(3,2\)
+would require that owner to have last two entries \((3,2)\)
+after the switches. But the entries at \(0,1\) are
+\((\kappa,1),(2,m)\). For second hole 2 or 3 a top certificate
+for \(0,1\) requires entries \((0,1)\) there before the switches,
+whereas they were \((1,m),(t,2)\). This contradicts \(k\ge5\).
+
+\paragraph{A path ending at 2 with \(\kappa\) an owner.}
+The alternative at 1 on reversal is \(O_1\) and again has a
+B opponent, namely 0. Hence each owner off the path has a
+charge in both directions. In particular \(\kappa\) is outside
+\(0,1,2\), and cannot be charged for \(Y_2\) by~\eqref{c-w-codes}.
+A second hole outside \(0,1,2\) needs two incompatible top
+certificates. For second hole 0 or 2 the top certificate
+in the opposite direction requires the corresponding single
+to have an addition different from \(\kappa\).
+
+Thus the second hole is 1. Owner \(\kappa\) cannot add 0 or 2,
+as that gives a forbidden A contact with the respective single.
+Only \(Q_y\) and book certificates remain. Each would require
+the owner of the tip added by \(\kappa\) to add 0 in one direction
+and 2 in the other, although this is an unchanged owner off the
+path. This is impossible.
+
+\paragraph{A path ending at 2 with \(\kappa\) a fresh symbol.}
+Again all \(k-3\) owners off the path are charged in both
+directions. If the second hole is different from 1, an owner
+with neither charge from \(Y_2\) is excluded by the preceding
+top certificate argument. For second hole 1, adding 0 or 2
+cannot give a charge in the opposite direction. With any other
+addition \(m\), a gain or a book certificate is required. Then
+\(m\) must be an owner off the path and its selected option must
+have last entries \((\kappa,0)\) or \((0,1)\) in one direction
+and \((\kappa,2)\) or \((2,1)\) in the other. The option did
+not change, so this is impossible.
+
+Each such owner must therefore be charged for \(Y_2\) in
+one direction. There is at most one such charge per direction.
+This forces \(k=5\), and both exceptional charges occur.
+Writing \(p,u\) for the owners off the path gives exactly
+\begin{equation}\label{c-w-last}
+                   O_p=(p,1,2),\qquad O_u=(u,1,0).
+\end{equation}
+Indeed the exceptional witness in one direction is 2 and in
+the other it is 0. In the other direction each code in
+\eqref{c-w-last} requires a block at \(L_y\) or a primary book.
+
+\subsection{The remaining case of rank five}
+
+We claim that \(p\) is single. For a rich \(p\), every private
+row at \(p\) is an option. To see this, \(O_p=U_p-a_2+b_1\).
+A private row touching \(O_p\) uses the same deletion or addition.
+It could touch \(T\) only by adding \(a_p\) in the former case
+or by deleting \(b_p\) in the latter. This would give contact
+with \(U_2\) or \(U_1\), respectively. Thus there would be a
+fixed alternative \(Z_p\). It avoids all other selected options
+in both directions. Indeed an opponent must add \(p\) or have
+second hole \(p\), and no such code occurs on the path or at \(u\).
+The alternative cannot be a new target in either direction,
+since both target codes differ from \(O_p\) in two entries.
+Make this switch in both directions. Each selection is still
+prepared and has just one contact. Both classes must be empty
+and all the preceding charge arguments apply again with the same
+path, since its options have not changed. The option at \(u\)
+has not changed either, so~\eqref{c-w-last} would still require
+the original option at \(p\), a contradiction. This proves the claim.
+
+Use the orientation \(2,1\) and its charge at \(p\). A primary
+book block is impossible. Indeed the representative of that
+auxiliary \(q\) is at distance three from \(U_p\), since its holes
+are \(a_2,a_1,a_p\), and its tips do not include \(b_p\), the
+new point \(r\) of the book row. A step at \(q\) to the book
+row would destroy the sole private row at \(p\) with no possible
+gain. The pair is tested by the private contacts from \(p\)
+to \(q\) and from \(q\) to the single 2.
+
+Thus \(p\) blocks the \(L_y\) of a single auxiliary \(q\) with
+\(g=B\) and \(v=a_p\). Write \(c=a_2,\ d=b_2,\ A=a_1,\ B=b_1\)
+and use \(w\) for the auxiliary color. With \(C_0=\delet{T}{A,c,v}+B\),
+we have
+\[
+  U_1=C_0+c+v,\quad U_q=C_0+d+w,\quad
+  Z_1=C_0+v+e,\quad Q_y=C_0+d+e .
+\]
+The pair \(1,q\) is tested because \(Z_1\) touches \(Q_y\)
+and \(O_2\). The step to \(Z_1\) forces a gain there avoiding
+\(Z_1\), necessarily \(C_0+c+d\) or \(C_0+c+w\). Use this gain
+in place of \(L_y\). Its difference lists are
+\[
+           \{A,v\},\{B,d\}\qquad\text{or}\qquad
+           \{A,v\},\{B,w\}.
+\]
+It avoids \(T,Z_1\) and \(K=\delet{T}{A,c}+d+w\).
+It avoids \(O_p\), since \(b_p\ne w\) by privacy of \(O_p\)
+against \(U_q\). The remaining options are \(O_0,O_u\).
+Their first holes are neither \(A\) nor \(v\), so a block
+requires equality of exterior lists. This is impossible for
+\(\{B,d\}\). For \(\{B,w\}\) it requires addition \(B\)
+and second hole \(v\), since second hole \(A\) is ruled out
+by privacy against \(U_1\). Neither remaining option has these
+entries. The row \(K\) cannot be blocked either, as no owner
+outside the pair has entries \((2,1)\). Hence the substitution
+increases the packing. This finishes the exclusion of empty classes.
+
+\section{Conflicts between nonempty classes}\label{c-w-conflicts}
+
+In each pair of type \(\mathsf S\), choose the orientation with
+more unblocked substitutions, breaking ties arbitrarily. We now
+have a nonempty class of choices for each active pair. Two choices
+from different classes conflict if a row of one touches a row
+of the other. The following properties hold in all our tables,
+including both repairs, the reciprocal \(L'_y\) and both
+exceptional gains. Here own points are as in
+Section~\ref{c-w-block}.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item Each list \(D,C\) contains at least one own point, and
+at least one of the lists contains at least two own points.
+\item With \(\delta=2\), if \(D\) has just one own point, this
+is a principal hole and the other point is \(v\).
+Every \(K\), including a replacement, has both principal holes.
+\item With \(\delta=3\) we have \(D=\{a,A,v\}\).
+With \(\delta=4\) we have \(D=\{a,A,v,r\}\) and
+\(C=\{b,g,w,e\}\), where at least two points of \(C\) are
+own. They include \(b,g\) in a primary top or first repair,
+and \(b,e\) in a second repair. In either repair \(D\) contains
+at least three own holes.
+\end{enumerate}
+Within a class the size-four exterior lists are all different.
+Each contains its own auxiliary's color \(w\), different from
+all other colors in the class, from \(b,e\), and from all the
+\(g\)'s as proved in Section~\ref{c-w-B}.
+
+\begin{lemma}\label{c-w-degree}
+Each choice conflicts with at most three choices in other classes.
+All its conflicting choices lie in a single other class.
+\end{lemma}
+\begin{proof}
+Use the properties (a)--(c) of this section and the
+contact rule~\eqref{c-w-diff}. Fix a row \(W\) in one choice and
+consider rows \(Z\) it touches in other classes. Their respective
+sets of own points are disjoint. Subscripts \(W,Z\) refer to
+the parameters of the two substitutions.
+
+\paragraph{Case \(\delta(W)=2\).}
+A row \(Z\) with \(\delta(Z)=2\) cannot work. A coincident list
+would need one own point from each class, so the two opposite
+lists would each consist of two own points and be disjoint.
+For \(\delta(Z)=3\), the two principal holes in \(D(Z)\) force
+\(D(W)\) to have just one own point. Its other point \(v_W\)
+is then a principal hole of the class of \(Z\), determining it.
+The third point \(v_Z\) of \(D(Z)\) is the own point of \(D(W)\).
+This allows only one auxiliary. In particular neither an original
+nor a replaced \(K\) can be involved in any conflict, as both
+holes in \(D(K)\) are own points.
+
+\paragraph{Case \(\delta(W)=3\).}
+In every contact \(v_W\) is a principal hole of the other class.
+For a row \(Z\) of size two this was just proved with roles
+reversed. For size three the \(D\)'s share at least two points
+and their principal pairs are disjoint. For size four the two
+principal holes of \(W\) occupy the only places in \(D(Z)\)
+outside the principal pair of \(Z\). This determines the class.
+In all three cases \(v_Z\) must be one of the two principal holes
+of \(W\), giving at most two auxiliaries.
+
+\paragraph{Case \(\delta(W)=4\).}
+Only sizes three and four are possible for \(Z\). At least
+one principal hole of \(Z\) must lie in \(D(W)\) by the required
+overlap. If \(D(W)\) contains both principal holes of any other
+class, that class is the only one possible. Whenever \(Z\) has
+size three, or the \(D\)'s agree, \(v_Z\) is one of the two
+principal holes of \(W\). This accounts for at most two choices.
+
+For size four with different \(D\)'s the \(C\)'s must agree.
+Their four points consist of two own points of each of the
+two classes. In particular these points determine the other
+class, even if \(D(W)\) contains no complete principal pair
+of another class. In that case equality of the \(C\)'s is the
+only possibility. Equality determines at most one more choice
+by the distinct exterior lists of size four in that class.
+
+The row \(K\) of each substitution has no conflicts. Applying
+the preceding bounds to its companion \(Y\) proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{c-w-rect}
+Two choices of one class cannot each conflict with the same
+three choices of another class.
+\end{lemma}
+\begin{proof}
+By the preceding proof both of the first two companions would
+need size four and all four principal holes of the two classes
+in their interior lists. Among the three opposite companions
+at least one has \(v\) outside these four holes, since the
+directions are distinct and avoid its own principal pair.
+Contact with both first companions then requires size four and
+equality of exterior lists with both. This contradicts the
+distinctness of those two lists.
+\end{proof}
+
+\subsection{The tree of incompatible choices}
+
+For each choice direct an arc from its class to the unique class
+containing its conflicts. Use a loop for a choice with no conflict.
+Suppose no selection of one choice per class avoids all conflicts.
+Some terminal strongly connected component then has none of the
+following three configurations.
+\begin{itemize}
+\item A loop.
+\item A directed cycle of length at least three.
+\item Opposite arcs given by two compatible choices.
+\end{itemize}
+Indeed if every terminal component admits one of these, select
+the indicated choices there. These are mutually compatible since
+a conflict requires opposite arcs. Every other class can reach
+a class already chosen. Proceed in order of increasing directed
+distance to the initial selection, taking a choice pointing one
+step closer. The class it points to has already chosen a different
+destination or a loop. This completes a compatible selection.
+
+In a terminal component with none of the three configurations
+each arc lies on a cycle of length two, since it lies on a simple
+cycle. Every adjacency is thus bidirectional, and the underlying
+simple graph is a tree, as a longer cycle could be oriented
+coherently. It has \(t\ge2\) vertices. For each of its edges
+the choices corresponding to the arcs in the two directions
+are completely incompatible with each other. If there are \(x,y\)
+such choices in the two directions, then \(1\le x,y\le3\)
+and \(x+y\le4\) by Lemmas~\ref{c-w-degree} and~\ref{c-w-rect}.
+Thus the class sizes \(s_i\) in the tree satisfy
+\begin{equation}\label{c-w-tree}
+                       \sum_i s_i\le4(t-1).
+\end{equation}
+
+Each class contributes its two ends and at least \(k-3-s_i\)
+additional owners, counting charges in the chosen orientation.
+For each \(\mathsf G\) class we obtain one more, since any
+discard is offset by Lemma~\ref{c-w-surplus}. More precisely
+the count for such a class is at least
+\[
+           2+(D-1-s_i-\epsilon)+(1+\epsilon)
+                = D+2-s_i\ge k-s_i.
+\]
+These contributions are disjoint. Writing \(r\) for the number
+of \(\mathsf G\) classes of the tree gives
+\[
+         k\ge\sum_i(k-1-s_i)+r\ge t(k-5)+4+r .
+\]
+This is already impossible for \(k\ge7\).
+
+\paragraph{Rank six.}
+Here \(t=2,\ r=0\). The two \(\mathsf S\) pairs have at most
+two owners available for charges in all four orientations
+combined. Since each chosen orientation has at most half the
+losses of its two orientations together, at most one substitution
+is lost from the initial six in the two chosen orientations.
+This contradicts~\eqref{c-w-tree}.
+
+\paragraph{Rank five.}
+There are at most two pairs, so \(t=2\) and these are all
+the pairs. Also \(r\le1\). If both pairs have type \(\mathsf S\),
+only one owner is available for charges across the four
+orientations. One pair has no loss in either orientation, and
+the other has an orientation with no loss. If one pair has type
+\(\mathsf G\), its extra owner in Lemma~\ref{c-w-surplus} and the
+four ends leave no room for any charges or a discard in either
+pair. Thus we can name a pair \(W\) of type \(\mathsf S\) with
+two choices in each orientation. The other pair \(Z\) has at
+least two choices in its selected orientation.
+
+Keep \(Z\) fixed. If a compatible selection exists with either
+orientation of \(W\) we are done, since reversing \(W\) leaves
+\(Z\) unchanged. Otherwise both choices of \(W\) in each
+orientation must conflict with every choice of \(Z\). This
+conflict involves only the companions \(Y\) by the proof of
+Lemma~\ref{c-w-degree}. No companion can have size two, as
+it would then conflict with at most one other choice. At \(W\)
+this leaves only the companions \(Q_y\) of size three with
+\(g\ne B\), since all auxiliary positions chosen there are single.
+In one orientation their exterior lists contain \(b\) but not
+\(B\), and in the other they contain \(B\) but not \(b\), where
+\(b,B\) denote the two fixed principal tips of \(W\).
+
+No companion at \(Z\) can have size three. To touch a size-three
+companion at \(W\) it would need equality of exterior lists,
+since the principal hole pairs are disjoint. This cannot hold
+against both orientations. Hence all companions at \(Z\) have
+size four. Their interior lists contain both principal holes
+of \(W\) by inclusion. This excludes repairs, which would have
+at least three own holes of \(Z\). Thus every such companion
+is a primary top with both principal tips of \(Z\). To meet both
+orientations at \(W\), it must include \(b\) and \(B\) as well.
+This gives a single possible exterior list of size four,
+contradicting distinctness at \(Z\).
+
+We have therefore found a compatible choice from every class,
+using the reverse orientation of \(W\) if needed in rank five.
+
+\paragraph{Increase.}
+Let \(m\) be the number of owners of \(T\) and \(u\) the number
+of active pairs. Remove their \(m\) owner representatives and
+the \(u\) chosen auxiliary representatives, all distinct.
+Use \(T\), the \(m-u\) retained options, and the two rows of
+each chosen substitution. No remaining representative is
+touched, including in the repairs since their additional positions
+are among the owners. All inserted rows avoid each other by the
+selection and the preceding checks. The increase from \(m+u\)
+to \(m+u+1\) contradicts maximality of the packing size.
+Thus all rows were paid, completing the proof of
+Theorems~\ref{c-w-local} and~\ref{c-w-main}.
+
+\section{Verification}\label{c-verification}
+
+The finite proof of Lemma~\ref{c-w-table} is implemented in
+\texttt{checks/local.cpp}. The companion script \texttt{verify.sh}
+builds the C++20 program and compares its counts against the
+recorded output. The optional Lean file \texttt{lean/Repair.lean}
+checks the finite coordinates of the first repair in Section~\ref{c-w-repair}.
+It keeps \(R\) of size three with \(v\) fixed, so the projected
+rank is five. The other names are \(a,A,b,B,e,g,w\) and a fresh
+point. One more private row can use at most one new point, and
+any dropped point of \(R-v\) can be named in this projection.
+The check tries all thirty one-point changes of each relevant
+representative in this projection, for both values of \(\alpha\).
+It verifies the shapes of the surviving alternatives, the changed
+gain and the possibilities after total loss. These checks cover
+only the local calculations specified here.
+
+A second implementation in \texttt{checks/large\_review.py}
+generates the incidences in coordinates. It explicitly searches for
+an increase in each local family and repeats the tests with selected
+conditions omitted as controls. The scripts for reciprocal options,
+charges and geometry check the coordinates of the exchanges.
+Additional direct checks in \texttt{checks/deterministic\_rows.py}
+test both repairs on actual sets of ranks five, six and eight.
+The script \texttt{checks/deterministic\_paths.py} tests the charge
+table and path reversals on a finite alphabet of nine owner
+symbols with two extra addition symbols and one extra hole symbol.
+It also tests the last rank-five gain on sets. These are supplementary
+checks of the direct proofs. Only Lemma~\ref{c-w-table} depends
+on finite enumeration.
+
+\section*{Attribution and scope}
+Javi Lopez directed the research with assistance from
+OpenAI Codex (GPT-6) in mathematical development, computation,
+checking and drafting. For earlier exchanges at distinct faces
+in the decomposition problem see Davis and contributors~\cite{davis}.
+This article adapts text and verification code from Part C
+of~\cite{one}, including the local incidence calculation,
+the matching of contacts, the first repair and parts of the
+blocking and degree arguments. The deterministic purchases,
+the use of both orientations, the second repair, the charges
+along short paths and the tree argument give a proof from
+rank five. The positivity hypothesis remains essential to
+the argument. The
+\href{https://github.com/Javilop/erdos-719}{research collection}
+includes source, code and instructions for verification.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497v1}{\(m\)-matchings and \(m\)-covers}.
+arXiv:1611.07497v1, Conjecture 1.4.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erd\H{o}s Problems, problem 719}.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/tree/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa}{Two private replacements in every rank}.
+18 December 2026.
+\bibitem{positive} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/tree/59882ebc84394a590408de77368f2be0e862907a/supplements/positive-radius}{Positive and unique private replacements in packings of four-sets}.
+Research collection, supplement \texttt{positive-radius}.
+\bibitem{steps} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/tree/71448ccb450afc36711b3a05348d785cbe43eb39/supplements/private-steps}{Two private steps and covers in ranks at least three}.
+Research collection, supplement \texttt{private-steps}.
+\bibitem{one} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/tree/93612232b744dc1684d37f6dc3fb32db51d204dc/supplements/one-step}{One private step and face covers}.
+Research collection, supplement \texttt{one-step}.
+
+\bibitem{marked} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/tree/71448ccb450afc36711b3a05348d785cbe43eb39/supplements/marked-pairs}{The Erd\H{o}s--Sauer bound from rank 16,383}.
+Research collection, supplement \texttt{marked-pairs}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H{o}s--Sauer problem}.
+12 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

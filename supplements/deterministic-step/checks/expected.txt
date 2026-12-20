@@ -1,0 +1,35 @@
+arms 7056, base scenes 710, passed 132, mixed rich 4, comparable 70
+primary gain 70 / 628, delayed 6, alternative private 120, exceptions 24
+extra private trials 608, all subsets 321024, passing 2772
+AB AB 12
+AB AS 4
+AB AT 9
+AB BB 1
+AS AB 4
+AS AS 3
+AS AT 5
+AS BB 1
+AS BS 1
+AS BT 2
+AT AB 9
+AT AS 5
+AT AT 14
+AT BT 1
+BB AB 1
+BB AS 1
+BB BB 12
+BB BS 4
+BB BT 8
+BS AS 1
+BS BB 4
+BS BS 3
+BS BT 3
+BT AS 2
+BT AT 1
+BT BB 8
+BT BS 3
+BT BT 10
+difference shapes 885 885 owner contacts 2250
+cross contacts 2-3=36 3-2=36 3-3=144 3-4=198 4-3=198 4-4=513
+rank 6 double tests 12857 hits 3 alternatives 10 certificates 21 21
+rank 8 double tests 22875 hits 3 alternatives 12 certificates 35 35

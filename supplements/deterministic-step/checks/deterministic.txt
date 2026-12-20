@@ -1,0 +1,50 @@
+exceptional intersections 24
+extensions 2 23
+extensions 3 56
+extensions 4 78
+exterior rows 10962
+other exclusions 11610
+own exclusions 155
+rank five changes 6
+rank five gains 6
+terminal 2 8
+terminal 3 21
+rank 5
+exception to second K 4
+exception to second Y 4
+first repair 2
+gain 3
+gain contact 4
+new K 4
+primary K 4
+primary book 8
+second repair 2
+single L 4
+single reverse 4
+surviving private 25
+rank 6
+exception to second K 6
+exception to second Y 6
+first repair 2
+gain 3
+gain contact 6
+new K 4
+primary K 6
+primary book 8
+second repair 2
+single L 4
+single reverse 4
+surviving private 29
+rank 8
+exception to second K 10
+exception to second Y 10
+first repair 2
+gain 3
+gain contact 10
+new K 4
+primary K 10
+primary book 8
+second repair 2
+single L 4
+single reverse 4
+surviving private 37
