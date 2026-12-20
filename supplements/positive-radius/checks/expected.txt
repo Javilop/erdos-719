@@ -1,0 +1,34 @@
+Neighbors 60, normal forms 2+14, rejected 7
+B exact 3, radius two 4
+A exact 3, radius two 4
+B-star exact 8, radius two 39
+B-top exact 2, radius two 2
+mixed exact 1, radius two 2
+A-triangle exact 2, radius two 2
+mixed2 exact 0, radius two 6
+mixed3 exact 0, radius two 6
+B-path exact 0, radius two 4
+Choices 3 positions, 1 singletons, 0 failures, 0 private lists
+Choices 4 positions, 1 singletons, 0 failures, 0 private lists
+Special request book
+Special request top
+Choices 3 positions, 2 singletons, 4 failures, 6 private lists
+Choices 4 positions, 2 singletons, 9 failures, 13 private lists
+Choices 4 positions, 3 singletons, 2 failures, 3 private lists
+Neighbor (book, trials, survivors, gains, left): 0 204 4 4 0
+Shared (books, trials, merged, owner test, survivors, gains, left): 0 0 80 74 49 0 0 0
+Shared (books, trials, merged, owner test, survivors, gains, left): 0 1 240 228 168 0 0 0
+Neighbor (book, trials, survivors, gains, left): 1 300 6 6 0
+Shared (books, trials, merged, owner test, survivors, gains, left): 1 0 120 115 90 0 0 0
+Shared (books, trials, merged, owner test, survivors, gains, left): 1 1 480 460 420 3 3 0
+Two edges: 213696 maps, 127548 valid, 25714 locally excluded, 101834 augmented
+Additional owners B-top: 123957, augmented 123957, local exclusions 0, forced owner 0, local retests 0, full lists 0
+Additional owners mixed3: 153, augmented 151, local exclusions 0, forced owner 2, local retests 0, full lists 0
+Additional owners B-path: 246347, augmented 245035, local exclusions 970, forced owner 342, local retests 13, full lists 16
+Block A-C5: 5 packings, 0 two-face requests
+Block B-C5: 5 packings, 5 two-face requests
+Block A-K23: 6 packings, 3 two-face requests
+Block B-K23: 6 packings, 3 two-face requests
+Block mixed: 24 packings, 0 two-face requests
+Long book obstruction: absent on the pair, present on the triple
+Negative controls passed
