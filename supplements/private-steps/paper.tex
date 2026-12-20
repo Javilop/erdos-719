@@ -1,0 +1,2100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Two private steps and covers in ranks at least three},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 719. Covers and packings of finite set families}}
+\usepackage{fancyhdr,tikz}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Javi Lopez}
+\rhead{\small Two private steps and covers in ranks at least three}
+\lfoot{\small\href{https://github.com/Javilop/erdos-719}{\texttt{github.com/Javilop/erdos-719}}}
+\rfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sm}{\setminus}
+\newcommand{\delet}[2]{(#1\sm\{#2\})}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{\textbf{Two private steps and covers\\in ranks at least three}}
+\author{Javi Lopez\\[3pt]\small Research and drafting assistance from OpenAI Codex (GPT-6)}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\F$ be any finite family of $k$-sets, $k\ge3$. A packing
+uses each $(k-1)$-set at most once. A private step replaces a member of
+a packing with a row touching it in a $(k-1)$-set and touching
+no other member. Suppose that from some maximum packing, both
+initially and after any sequence of one or two private steps,
+each member admits a private replacement. Then $(k-1)$ times
+the packing number suffices to cover $\F$ by $(k-1)$-sets. There
+is no bound on the number of replacements per member. The proof
+selects among the available private rows simultaneously and constructs
+exchanges on several disjoint pairs. A local version tests only
+connected triples in the contact graph of the original private rows.
+For triples the proof uses a separate assignment that covers
+the internal rows left by those choices. In rank four the condition
+weakens a previous hypothesis on arbitrary changes of two members.
+We separate these two hypotheses in all ranks considered, even for
+complete simplex families in ranks at least four. They coincide for
+the full triangle family of a graph.
+\end{abstract}
+
+\section{The covering theorem}
+
+Let $\F$ be a finite family of distinct $k$-element sets, called
+rows. Throughout, $k\ge3$. A face is a $(k-1)$-set. Two rows
+\emph{touch} if they share a face, including equality, and
+\emph{avoid} one another otherwise. A packing consists of mutually
+avoiding rows. Let $\nu$ be the maximum size of a packing and
+$\tau$ the fewest faces needed to cover every row by inclusion.
+
+At a position in a packing, a \emph{private row} is a row outside
+the packing touching just the member at that position. A position
+is empty, single or rich according as it has zero, one or at least
+two private rows. The packing is \emph{positive} if it has no empty
+position. A \emph{step} changes one member to a private row at
+its position. Both packing and size are preserved. At the second
+step we use the private rows in the new packing.
+
+\begin{theorem}\label{main}
+Suppose $\F$ has a maximum packing $M$ such that every packing
+reachable from $M$ in zero, one or two steps is positive. Then
+\[
+                            \tau\le(k-1)\nu .
+\]
+\end{theorem}
+
+On the full triangle family of a graph this gives a case of
+Tuza's conjecture~\cite{tuza}. For $k=3,4$ the bound agrees with the conjecture of Aharoni and
+Zerbib~\cite{az}. For $k>4$ their conjectured factor
+$\lceil(k+1)/2\rceil$ is smaller. In every rank considered,
+Theorem~\ref{main} gives a sufficient condition for the
+Erd\H{o}s--Sauer decomposition bound~\cite{er,bloom}. Indeed let
+the rows be the vertex sets of the complete subgraphs on $k$
+vertices of a $(k-1)$-uniform hypergraph with $a$ edges on $n$
+vertices. Deleting a cover of the rows destroys all those complete
+subgraphs. Thus $a-\tau$ is at most the extremal number. Taking
+the $\nu$ packed complete subgraphs and the remaining single
+edges gives $a-(k-1)\nu$ complete pieces, also at most the
+extremal number under our hypothesis.
+
+If every position of the initial maximum packing has at least two
+private rows, the bound is known without further tests~\cite{two}.
+The rank-four result of~\cite[Theorem 1]{positive} uses positivity
+of every maximum packing $N$ with $|M\sm N|\le2$. Two members can
+sometimes be changed simultaneously with no way to perform the
+change in two steps. Section~\ref{example} gives examples in every
+rank here satisfying Theorem~\ref{main} in which \emph{no} maximum
+packing satisfies that stronger hypothesis. The examples have no
+universal point and have connected contact graphs. For $k\ge4$
+they comprise all complete simplices of their shadows. For $k=3$
+the last property would preclude this separation.
+
+Write $M=\{U_1,\ldots,U_m\}$. For a set $I$ of positions, let
+$\F[I]$ consist of all rows avoiding the representatives $U_j$
+for $j\notin I$. Its packing number is $|I|$ by adjoining those
+outside representatives. Any sequence of steps in $\F[I]$
+extends to one in $\F$. The private rows of the inside positions
+are unchanged by the extension.
+
+Let $G$ be the graph on the positions of $M$ joining two when
+some private row of one touches some private row of the other.
+
+\begin{theorem}\label{local}
+In any maximum packing $M$ take a set $D$ including every empty
+position. Require it to meet each set $I$ of three positions
+that contains an original single, induces a connected subgraph
+of $G$ and admits a packing with an empty position reachable
+in $\F[I]$ from the representatives of $I$ in at most two steps.
+Then
+\[
+                      \tau\le(k-1)m+|D|.
+\]
+\end{theorem}
+
+Theorem~\ref{local} implies Theorem~\ref{main} by taking $D$ empty.
+In particular, for a positive $M$ in which each component of $G$
+containing a single has at most two vertices, no step tests are
+needed to obtain the bound of Theorem~\ref{main}.
+
+To prove Theorem~\ref{local}, buy all $k$ faces of each representative
+in $D$ and pass to the rows avoiding these representatives.
+The remaining representatives form a maximum packing there, their
+private lists are unchanged, and the induced families for sets of
+remaining positions are the original ones. We can therefore assume
+that $D$ is empty and use throughout the following two facts.
+
+\begin{enumerate}
+\item Every position of $M$ has a private row.
+\item In $\F[I]$ on any connected triple of $G$ containing an
+original single, the packings reached from the representatives
+in at most two steps are positive.
+\end{enumerate}
+
+We call the latter the \emph{local hypothesis}. It holds also on
+any pair contained in such a triple by leaving the third representative
+unchanged. Section~\ref{savings} gives additional savings.
+
+\paragraph{Outline.}
+A face we buy pays for every row containing it. We first specify
+the purchases at rich positions and the choices left to make at
+single positions. For a row $T$ that could escape, its \emph{owners}
+are the representatives touching it. We show that, except for two
+explicit configurations, one can choose a private row at each rich
+owner, simultaneously avoiding $T$, each other and the private
+rows of all single owners. This is the main selection argument.
+Consequently if $T$ still needs payment, two single owners must have
+private rows touching one another. We next study these contacts
+using the local hypothesis. Some are paid by orienting graphs of
+small degree. The rest lead to an augmentation using several
+disjoint groups of three positions. We treat the additional
+direction constraints in rank four separately. In rank three
+we use pairs of positions to share the payment for an internal row.
+Two further positions can also be handled by the same pair.
+
+\section{Purchases and the contact rule}\label{payments}
+
+We use the coordinates and the purchases of~\cite{two,positive}.
+We give the details to specify exactly what is used. Write $U+x$
+and $U-x$ for insertion and deletion of a point. Juxtaposed letters
+or digits may denote a set of points. Private rows at any one
+position touch pairwise since two avoiding rows could replace its
+representative.
+
+At a single position write
+\[
+               U_i=H_i+d_i,\qquad P_i=H_i+e_i,
+\]
+where $P_i$ is its private row. Buy $H_i$, called the base. A
+row touching both $U_i$ and $P_i$ either contains $H_i$ or is
+one of the \emph{internal} rows
+\[
+                       U_i-b+e_i,\qquad b\in H_i.
+\]
+For $k\ge4$ we can prescribe up to $k-3$ points $b$ of $H_i$, called directions,
+and buy $U_i-b$ for each. This also covers the corresponding
+internal row. Complete the list to $k-3$ directions and buy the
+common face of the other two internal rows. This costs $k-1$
+including the base. Until the directions have been specified,
+we count only the base and the internal rows as paid here.
+For $k=3$ we initially credit just these same payments. A separate
+argument in Section~\ref{triples} pays the internal rows and
+remaining requests together.
+
+\subsection{Options at an owner}
+
+For $T\in\F\sm M$, an \emph{option} at an owner is a private row
+there avoiding $T$. An option is \emph{isolated} if it touches no
+option at another owner. Index the owners so that
+\[
+                     U_i=T-a_i+b_i.
+\]
+The $a_i$ are distinct points in $T$ and the $b_i$ are distinct
+points outside $T$, by packing. An option must keep $b_i$ and
+add a new outside point. Give $a_i$ inside $T$ and $b_i$ outside
+$T$ the same symbol $i$. Use distinct fresh symbols for all
+remaining points, keeping the inside and outside alphabets separate
+except for the owner symbols. With $a_h,b_j$ denoting the points
+with the indicated symbols, an option has code
+\[
+                        (i,j,h)
+       \quad\text{for}\quad \delet{T}{a_i,a_h}+b_i+b_j.
+\]
+The three symbols are distinct. In particular $j=h$ would make
+the option touch another representative. Two distinct options at
+one owner agree in exactly one of their last two slots, since
+they touch.
+
+\begin{lemma}[Contact rule]\label{contact}
+Two options at different owners touch exactly when their codes
+are related by exchanging the first and second entries (type A),
+or the first and third entries (type B).
+\end{lemma}
+\begin{proof}
+With no common point outside $T$, contact is impossible. With
+one, the omitted pairs in $T$ must coincide. Privacy then rules
+out either outside tip being the point $b$ of the other owner,
+so the added tips agree and we have type B. With both outside
+points common, each option uses the other owner's $b$. Privacy
+forbids omitting that owner's $a$ as well. The omitted pairs
+must intersect, so their second omissions agree and we have
+type A. The stated exchanges suffice by counting intersections.
+\end{proof}
+
+Each option has at most one contact at any fixed different owner.
+Also, a list of at least two options at one owner has a common
+second entry, a \emph{top}, or a common third entry, a \emph{book}.
+Indeed any further option has to agree with the first two in
+one of their last two slots. A contact exchanging the first entry
+with the varying entry is called variable, and one using the common
+entry is called fixed. Thus type B is variable in a top and type A
+is variable in a book.
+
+\subsection{Rich positions}
+
+\begin{lemma}\label{rich}
+At the rich positions one can cover their representatives and private
+rows for a total of at most $k-1$ faces per rich position on average.
+For each remaining unpaid row, at every rich owner there are at
+least two options or an isolated option.
+\end{lemma}
+\begin{proof}
+At $U$ mark the points $x$ for which $U-x+y$ is private for
+some $y$. With two or more marks all private rows use the same
+added point $y$, since different deletions force equal additions
+by contact. The $k$-subsets of $U+y$ form the top there. With
+three or more marks pay for the whole top by pairing rows,
+using the common face of each pair and any face of a last row
+if needed. With exactly two marks and $k\ge4$ buy the two marked faces of
+$U$ and similarly pair the remaining $k-2$ rows of the top.
+For $k\ge4$ the costs are $\lceil(k+1)/2\rceil$ and
+$2+\lceil(k-2)/2\rceil$, respectively, both at most $k-1$.
+For $k=3$ a full top costs two faces. With just two marks in rank
+three, the fourth triple of the top is absent. Its three pairs
+are shared with the representative and the two private rows, so
+it cannot touch any other representative. If present it would
+be a third private row. Thus the two marked pairs suffice. An unpaid row touching $U$
+lies outside the top and touches a private row only if both use
+the same face of $U$. At least two options remain.
+
+With one mark $U=H+d$ and the private rows are $H+z$ for distinct
+tips $z$. This is a book. Buy $H$. An unpaid neighbor has the
+form $T=U-b+w$ with $b\in H$, so at most one private row,
+$H+w$, fails to be an option. A long book, with at least three
+private rows, needs no further local purchase.
+
+At a double book with tips $e,f$ consider $T=U-b+e$.
+Its only option is $H+f$. No other owner can omit $d$ from $T$,
+since that owner would touch $H+e$. Thus a contact of the
+option at another owner must be of type A by Lemma~\ref{contact}.
+The other owner and its conflicting option must be
+\begin{equation}\label{partner}
+ V=\delet{U}{b,c}+e+f,\qquad V-d+b,\quad c\in H-b.
+\end{equation}
+Indeed this owner adds $f$ to $T$ and omits neither $e$ nor $d$.
+The condition is unchanged if $e,f$ are interchanged.
+If for some $b$ there is no such $c$ with $V\in M$ and $V-d+b$
+private at $V$, buy all faces of $U$ except $U-b$. This costs
+$k-1$ including $H$. Any sole option still needed here is isolated.
+
+It remains to pay for double books where every $b$ has a partner.
+The distinct unordered pairs $bc$ in~\eqref{partner} are disjoint
+by packing, so they partition $H$. Both $V-d+b$ and $V-d+c$ are
+private at the corresponding $V$. Put $J=H+e+f$ and append
+the pair $ef$ to this partition. For each pair $P$ of the partition
+the row $R_P=(J\sm P)+d$ belongs to $M$, with private rows
+$(J\sm P)+z$ for both $z\in P$. All are rich books.
+The partition is determined by $M,J,d$, since any two distinct
+pairs giving representatives must be disjoint.
+
+In this group choose a long book as donor if one exists, otherwise
+any member. Buy all faces of the donor $R_Q$. For each other double
+book $R_P$ in the group buy all faces except those obtained by
+dropping a point of $Q$. An unpaid row at $R_P$ therefore drops
+a point of $Q$, and if it adds a point of $P$ it contains a
+purchased donor face. Hence it avoids both private rows.
+Each double in the group has a partner at every point of its base
+and determines the same $J,d$. It thus belongs to just this
+group. A long book chosen more than once as donor is paid for
+in full just once. Each group contains at least one double paying
+$k-2$, covering the excess of the donor above $k-1$. The total
+cost satisfies the claim.
+\end{proof}
+
+\section{Restrictions on the option lists}\label{lists}
+
+Consider a row $T$ left after the purchases of Lemma~\ref{rich}
+and the payments of bases and internal rows at singles. Each single
+owner has its sole private row as an option. There are at least
+two owners, since every private row is paid. Our aim is to select
+one option per rich owner avoiding all single options and all other
+rich choices. We allow contacts among the singles themselves.
+
+We will use two elementary facts. If $U_i,U_j$ have a common
+neighbor then $|U_i\cap U_j|=k-2$ by packing, and their four
+possible common neighbors are
+\[
+           (U_i\cap U_j)+x+y,\qquad
+           x\in U_i\sm U_j,\quad y\in U_j\sm U_i .
+\]
+For owners of $T$, the four are
+\begin{equation}\label{four}
+       T,\quad T-a_i+b_j,\quad T-a_j+b_i,\quad
+                       \delet{T}{a_i,a_j}+b_i+b_j .
+\end{equation}
+Only $T$ can touch three given owners, since it is the union of
+the three pairwise intersections of their representatives.
+
+\begin{lemma}\label{variable}
+In a rich list with at least two options, at most one option has a
+variable contact with a single owner's option.
+\end{lemma}
+\begin{proof}
+Suppose two options $Q_i,Q_j$ of a rich owner $r$ have variable
+contacts with the single options $P_i,P_j$. The latter are at
+different owners, and avoid one another since their underlying
+triples of symbols differ. The triple $r,i,j$ is connected in $G$.
+
+In a top write $y$ for the common outside tip. Then
+\[
+ Q_i=\delet{T}{a_i,a_r}+b_r+y,\qquad
+ P_i=\delet{T}{a_i,a_r}+b_i+y,
+\]
+and similarly for $j$. In $\F[\{r,i\}]$ change $U_r$ to $Q_i$.
+Position $i$ loses its only private row and must gain another by
+the local hypothesis. The gain previously touched $U_i,U_r$.
+Of the four possibilities in~\eqref{four}, just $T$ and
+$B_i=T-a_r+b_i$ avoid $Q_i$. The row $T$ touches $U_j$,
+so $B_i$ is forced in the pair family. Likewise $B_j=T-a_r+b_j$
+is forced for $r,j$.
+
+Now in the triple $r,i,j$ change $U_r$ to $Q_i$ and $U_j$ to
+$B_j$. These are two steps since $B_j$ avoids $Q_i$.
+Position $i$ has lost $P_i$. No gain originally touching $U_r$
+can work, as both $T$ and $B_i$ touch $B_j$. Any remaining
+gain must have originally touched $U_i,U_j$ and avoid $U_r$.
+Each of the last three rows of~\eqref{four} for $i,j$ avoids
+$P_i,P_j$, by intersection size and $y\notin\{b_i,b_j\}$.
+Such a gain, together with $P_i,P_j$, would augment the original
+packing on $i,j$. This contradicts the local hypothesis.
+
+In a book write $c$ for the common omitted point in $T$. Then
+\[
+ Q_i=\delet{T}{a_r,c}+b_r+b_i,\qquad
+ P_i=\delet{T}{a_i,c}+b_i+b_r,
+\]
+and similarly for $j$. This time the two candidates in the first
+pair avoiding $Q_i$ are $T$ and $B_i=T-a_i+b_r$. Thus both
+$B_i$ and $B_j=T-a_j+b_r$ are forced. Again $B_j$ avoids $Q_i$
+and touches $T,B_i$. After the same two steps the possibilities
+left for a gain at $i$ are among the last three rows
+of~\eqref{four} for $i,j$. Since $c\notin\{a_i,a_j\}$ each of
+these avoids $P_i,P_j$, giving the same contradiction.
+\end{proof}
+
+\begin{lemma}\label{two}
+Suppose a rich owner $r$ has exactly two options, with contacts
+against options at two distinct other owners $i,j$, one contact
+for each option at $r$. If at least one of $i,j$ is single, then
+the full owner set of $T$ is $\{r,i,j\}$.
+\end{lemma}
+\begin{proof}
+Write $P_i,P_j$ for the two opposing options. Their underlying
+triples differ, so we can take two steps changing $U_i,U_j$ to
+$P_i,P_j$. The triple is connected in $G$. In it the two options at $r$ are now
+unavailable. There is at most one other private row there.
+In a top it would be $T-a_r+y$ for the common tip $y$, and
+in a book $T-c+b_r$ for the common omitted point $c$. Indeed
+any extra private row would have to touch $T$ and both options.
+At least one contact is variable, as a fixed contact specifies the
+opposite owner. The option of that variable opponent touches the
+extra private row if present.
+
+By the local hypothesis $U_r$ needs a new private row in the
+triple. It used to touch $U_r$ and at least one of $U_i,U_j$.
+If both, it is $T$ as required. Otherwise suppose it touched
+$U_i$ alone in addition to $U_r$. In~\eqref{four} for $r,i$,
+besides $T$ the only row avoiding $P_i$ is
+\[
+ Y=\begin{cases}
+  T-a_i+b_r & \text{for a contact of type B},\\
+  T-a_r+b_i & \text{for a contact of type A}.
+ \end{cases}
+\]
+If this contact is variable, $Y$ avoids the other option at $r$.
+For a top the other option omits a different point from $a_i$ in
+addition to $a_r$, and for a book it uses a different tip from
+$b_i$ in addition to $b_r$. That other option also avoids $P_i$,
+by its distinct underlying triple. Thus $Y$, that option and
+$P_i$ would augment on $r,i$.
+
+If the contact is fixed, the one at $j$ is variable. In a top
+the common tip is $b_i$ and $P_j=\delet{T}{a_r,a_j}+b_j+b_i$
+touches $Y=T-a_r+b_i$. In a book the common omission is $a_i$
+and $P_j=\delet{T}{a_j,a_i}+b_j+b_r$ touches $Y=T-a_i+b_r$.
+This also rules out $Y$. Therefore $T$ must belong to the induced
+triple, proving it has no other owner.
+\end{proof}
+
+\section{Simultaneous choice at the rich owners}\label{choice}
+
+\subsection{The multigraph with two choices}
+
+We first recall the orientation argument of~\cite[Lemma 3]{two}.
+For lists of exactly two options, form a multigraph with vertices
+the unordered triples underlying the codes. Each owner gives an
+edge, labeled by that owner, between the two corresponding vertices.
+There are no loops. Each edge joins two triples sharing exactly
+two symbols, one of them the label. Edge labels are distinct.
+The maximum degree is three. Selecting an option directs the edge
+towards the corresponding vertex. By Lemma~\ref{contact} only
+incoming choices at the same vertex can touch. Two incoming codes
+of the same parity as permutations of that triple avoid one another.
+
+\begin{lemma}\label{orientation}
+The edges can be oriented so that each vertex receives at most
+one edge, except possibly one vertex per component receiving
+two edges of the same parity.
+\end{lemma}
+\begin{proof}
+For any connected subgraph on $v$ vertices, its triples use at most
+$v+2$ symbols. Traverse a spanning tree from a root, parents first,
+so that each subsequent vertex adds at most one symbol. In equality,
+if $v\ge2$ the last vertex introduces a symbol appearing nowhere else,
+which cannot be an edge label. Thus there are at most $v+1$ edges.
+
+No bridge of a component can separate two parts that both contain
+cycles. The endpoints of a bridge share two symbols, one labeling
+the bridge, the other labeling at most one edge. In one of the
+parts neither shared symbol labels an internal edge. If that part
+has $w$ vertices and a cycle, its $w$ or more edge labels together
+with the two shared symbols exhaust $w+2$. Starting its tree at
+the endpoint of the bridge, the last new symbol is neither shared
+symbol and cannot label an internal edge, a contradiction.
+
+Orient a tree away from a root. In a unicyclic component direct
+the cycle consistently, including a cycle of length two, and
+orient branches outwards. In a component with $v+1$ edges strip
+off leaves, keeping the outward orientation on those branches.
+The remaining core has minimum degree two and exactly two vertices
+of degree three. Its degree-two chains give either three paths
+between the branch vertices or two cycles joined by a path.
+The bridge argument excludes the latter case. At one branch vertex
+two of the three codes have the same parity. Direct their paths
+towards that vertex and the third path away from it.
+\end{proof}
+
+\subsection{Special requests}
+
+We describe the only exceptions needed. A \emph{special request}
+is a row $T$ with precisely three owners $V,J,K$, with $V$ rich
+and $J,K$ single. In the following description distinct letters
+denote distinct points, except that $S$ denotes a set of $k-3$
+points disjoint from the other letters and $p$ when used is a
+member of $S$. We designate $J$. In both forms
+\[
+ \begin{array}{ll}
+       J=S+d+e+v,& P_J=S+b+e+v,\\
+       V=S+a+b+d,& T=S+d+a+v .
+ \end{array}
+\]
+The remaining data, including the complete private list at $V$, are
+\[
+ \begin{array}{c|c|c|c}
+       &\text{private rows at }V & K & P_K\\ \hline
+ \text{top} & V-d+e,\quad V-p+e & T-p+f & K-v+e\\
+ \text{book}& V-d+e,\quad V-d+f & T-d+z & K-v+f .
+ \end{array}
+\]
+For $k\ge4$ these are the two forms of~\cite[Section 4]{positive}
+with a common set of $k-4$ points adjoined. In rank three only
+the book can occur. Choosing direction $e$ at $J$ pays $T$.
+
+\begin{lemma}\label{selection}
+Except for special requests, every row $T$ under consideration
+admits a choice of one option per rich owner, avoiding one another
+and all the options at single owners.
+\end{lemma}
+\begin{proof}
+Fix the single options, whether or not they touch, and choose
+an isolated option wherever one is available at a rich owner.
+Every remaining list has at least two options.
+
+\paragraph{Four or more owners.}
+An unchosen rich list of size two cannot touch a single option.
+Otherwise the other option in this list has some contact since
+neither is isolated, and its opponent cannot be that same single,
+by Lemma~\ref{contact}. This contradicts Lemma~\ref{two}.
+
+From each remaining list delete all options touching any fixed
+single option. In an original list of at least three, at most one
+deletion is due to a variable contact by Lemma~\ref{variable},
+and at most one to a fixed contact because the opposite single
+owner is specified. Thus every list is nonempty. If just one
+option remains, its code still contains, in the common slot,
+the symbol $y$ of a single owner involved in the fixed contact.
+There are at most two such one-option lists for each $y$. Its
+single option has only two possible contacts, one A and one B.
+When both occur as fixed contacts the two lists are one top and
+one book.
+
+Retain two options in each list where possible. Construct the
+multigraph above for the two-option lists. Each list of size one
+\emph{designates} its underlying triple, with the corresponding
+choice counted as already incoming. Include a designated vertex
+even if it has no incident edge. Labels of the designations,
+namely their rich owners, and labels of the edges are all distinct.
+None is the symbol of a single owner.
+
+Consider a component with $v$ vertices, $a$ edges and $t$ designations.
+For $t=0$ use Lemma~\ref{orientation}. Otherwise let $u$ count
+the distinct associated single symbols $y$ for its designations.
+The symbol count and connectivity give
+\[
+           v-1\le a,\qquad a+t+u\le v+2,\qquad 1\le t\le 2u .
+\]
+In particular $t\le2$. For $t=1$ we have $a\le v$. Equality
+would force $u=1$ and equality in the symbol count, with $v\ge2$
+since there are no loops. Root a spanning tree at the designated
+vertex. The last new symbol cannot be an edge label, yet the
+other two labels, the rich designation and its single symbol,
+are already present at the root. This is impossible. We have
+a tree and orient away from the designated vertex.
+
+For $t=2$ we have $u=1$, $a=v-1$ and equality in the symbol
+count. The designations are one top and one book with the same
+single symbol $y$ in different slots. If $v=1$ they avoid one
+another. Indeed $y$ occurs in neither first slot, so a transposition
+involving the first slot cannot move it to the other nonfirst slot.
+
+For $v\ge2$ root the tree at the top designation. Every nonroot
+leaf introduces a distinct symbol found only at that leaf.
+To see this, in equality the vertices containing any one symbol
+form a connected subtree, since reintroduction would waste a
+new symbol. A leaf's new symbol cannot label an edge and the
+only possibility left is the book designation's label. Thus the
+tree is a path with the designations at opposite ends. The symbol
+$y$ occurs throughout this path. Its slot is constant along each
+edge, since the two options of an edge have the same first slot
+and a common nonfirst slot. Starting with the top designation
+and ending with the book designation, the slot must change
+at some vertex. Orient the path towards that vertex. Its two
+incoming options avoid one another by the same transposition
+argument as for $v=1$. This completes the choice when there are
+at least four owners.
+
+\paragraph{Two or three owners.}
+With no single, use Lemma~\ref{orientation} on the remaining
+two-option lists, first dropping surplus options. With a single
+and one other owner, at most one option there can be forbidden.
+With one single and two remaining rich owners, first avoid the
+single. If either list retains at least two options, choose there
+last. If both become one-option lists, write the single code as
+$(x,y,z)$. It deleted $(y,x,z)$ and $(z,y,x)$. The surviving
+options each change one of the last two entries of their respective
+deleted codes. To have the same underlying triple they must
+both change $x$ to the same new symbol $w$. The codes $(y,w,z)$
+and $(z,y,w)$ avoid one another.
+
+Suppose two singles block all options of a third, rich owner $r$.
+Exactly two options there are blocked, by one single each. The two
+contacts cannot both be fixed, and Lemma~\ref{variable} excludes
+two variable contacts. Write $i$ for the variable opponent and
+$j$ for the fixed one.
+
+In a top the tip is $b_j$, and the extra omissions are $a_i$
+and a point $d$ distinct from $a_r,a_i,a_j$. The only possible
+extra private row, $T-a_r+b_j$, would touch $U_j$. We have
+the special top above with
+\[
+ (V,J,K)=(U_r,U_j,U_i),\quad
+ (v,a,p,b,e,f)=(a_r,a_j,a_i,b_r,b_j,b_i),\quad
+ S=\delet{T}{v,a,d}.
+\]
+In a book the common extra omission is $d=a_j$ and the tips
+are $b_i$ and a fresh point $f$. An extra private row $T-d+b_r$
+would touch $U_j$. This is the special book with
+\[
+ (V,J,K)=(U_r,U_i,U_j),\quad
+ (v,a,b,e,z)=(a_r,a_i,b_r,b_i,b_j),\quad
+ S=\delet{T}{v,a,d}.
+\]
+These identifications follow by the two swaps of Lemma~\ref{contact}.
+The remaining cases need no rich choices.
+\end{proof}
+
+\section{Simple positions and two-step tests}\label{simple}
+
+Form a graph $L$ on the single positions by joining $i,j$ when
+$P_i,P_j$ touch and $|U_i\cap U_j|=k-2$. This includes every
+contact between singles owning a common row. More generally, if
+a private row at another position touches the sole private row
+of a single and the pair lies in a connected triple of $G$, the
+representatives must share exactly $k-2$ points. Indeed introduce
+that private row in the pair family. The single loses its private
+row and must gain one originally touching both representatives.
+Use the local hypothesis on the triple and the common-neighbor
+description before Lemma~\ref{variable}.
+
+Fix a single position $i$ and abbreviate $H=H_i$, $d=d_i$,
+$e=e_i$. Each neighbor $j$ in $L$ has
+\[
+             P_j=H-h_j+e+c_j,\qquad
+             h_j\in H,\quad c_j\notin H+d+e ,
+\]
+since $P_j$ touches $P_i$ and avoids $U_i$. In $U_j=P_j-e_j+d_j$,
+privacy of $P_i$ puts $e_j$ in $P_i\cap P_j$ and $d_j$ outside
+$P_i\cup P_j$. The intersection size of the representatives gives
+the two cases below.
+\begin{equation}\label{edges}
+\begin{array}{c|c|c|c|c}
+       &e_j&d_j&\text{direction at }i&\text{request}\\ \hline
+ \mathrm B &e& z_j\notin H+d+e+c_j & h_j & U_i-h_j+z_j\\
+ \mathrm A &f_j\in H-h_j&d& f_j & U_i-f_j+c_j
+\end{array}
+\end{equation}
+The request is the unique $k$-set touching $U_i,U_j$ and avoiding
+$P_i,P_j$. This follows by checking their four common neighbors.
+Its direction at $i$ is the point to drop from $U_i$ to pay
+it. A request is defined whether or not it belongs to $\F$.
+The types agree with Lemma~\ref{contact} when the request is used
+as $T$.
+
+\subsection{The four-set table}
+
+For $k\ge4$, if the representatives and all their private rows
+in a set $I$
+of two or three positions share $k-4$ points, every row of $\F[I]$
+contains these points. Indeed a further row has at least two
+owners and contains their intersection. Deleting the common
+points preserves all contact relations, packings and steps. The
+same argument works for larger $I$ when reducing to any smaller
+rank used below. In the other direction, to use the table in rank
+three, adjoin one common point to every row. All contacts, packings,
+private lists and steps are unchanged.
+
+\begin{lemma}\label{forms}
+In rank four, the representatives and private rows of a vertex
+of $L$ with one or two of its neighbors occur in Table~\ref{table},
+up to renaming points and ordering the neighbors. The recorded
+additional rows are in the induced family on the positions shown.
+In Mixed III at least one of the two indicated alternatives is
+present. The following extra conclusions for the mixed forms will
+be used in rank three.
+\begin{itemize}
+\item In Mixed I the rows $0126,0234$ are present.
+\item In Mixed II both $0134,0237$ are present, as are either
+both $0125,0136$ or both $0126,0135$.
+\end{itemize}
+\end{lemma}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Type & Representatives & Private rows & Rows used below & Count\\
+\midrule
+B & 0123 0156 & 0124 0145 &&6\\
+A & 0123 0345 & 0124 0145 &&6\\
+B star & 0123 0156 0178 & 0124 0145 0147 &&137\\
+B top & 0123 0156 0257 & 0124 0145 0245 &
+\begin{tabular}[t]{@{}l@{}}0126 0127 0135\\0157 0235 0256\end{tabular}&2\\
+Mixed I & 0123 0156 0346 & 0124 0145 0246 &&2\\
+A triangle & 0123 0345 1346 & 0124 0145 0146 &
+\begin{tabular}[t]{@{}l@{}}0135 0136 0234\\0346 1234 1345\end{tabular}&2\\
+Mixed II & 0123 0156 0347 & 0124 0145 0247 &&10\\
+Mixed III & 0123 0156 2346 & 0124 0145 0246 & 0236 or 1236&10\\
+B path & 0123 0156 0278 & 0124 0145 0247 &
+\begin{tabular}[t]{@{}l@{}}0126 0128 0135\\0237\end{tabular}&4\\
+\bottomrule
+\end{tabular}
+\caption{The first position is the center. Counts are of completions
+passing the two-step test on the displayed positions. The two
+pair counts are for reference when the test applies.}\label{table}
+\end{table}
+
+\begin{proof}
+We give a finite verification. The forms and the normalization are
+those of~\cite[Table 1]{positive}. We need new completion counts
+for the weaker test. The files \texttt{checks/locally.hpp} and
+\texttt{checks/patterns.hpp} implement the following procedure.
+
+Start with $U_0=0123$, $P_0=0124$. Each neighbor introduces at
+most two points since its private row touches $P_0$ and its
+representative touches its private row. Use points $0,\ldots,8$.
+Generate each $P_j$ by one deletion and one insertion from $P_0$,
+then $U_j$ the same way from $P_j$. Require $|U_0\cap U_j|=2$
+and the two privacy conditions. There are 60 choices. For two
+neighbors impose packing and privacy on all three positions.
+Identify an arrangement by recording for each point the indexed
+rows containing it, with representatives and private rows distinguished.
+Sort these incidence lists with repetitions and allow either
+neighbor order. This gives exactly the isomorphism classes with
+the center distinguished. There are two forms with one neighbor
+and fourteen with two.
+
+For any $h=2,3$ representatives with complete private lists,
+start with these rows. Generate all possible additional rows as
+the union of the lists of four common neighbors for pairs sharing
+$k-2$ points. For each subset of this union add its rows and
+apply the following \emph{two-step test}.
+
+\begin{enumerate}
+\item For every packing of $h-1$ rows require that all its possible
+extensions to $h$ rows are mutually touching. This is equivalent
+to packing number $h$ since the original representatives are present.
+\item Whenever the extension is unique, reject if the resulting
+packing of $h$ rows contains at least $h-2$ original representatives
+and at least $h-1$ rows that are representatives or their original
+private rows.
+\end{enumerate}
+
+Indeed a unique extension means that the extending row is empty at
+the resulting packing. The two counts in the second test express
+reachability in at most two steps. If two representatives change,
+the first change uses an original private row. Conversely if such
+a private row is retained in the final packing, introduce it first.
+The other new row avoids all the rows already in place except the
+one it must replace. It touches that one by maximality in size.
+This gives the second step. A single substitution between maximum
+packings is always a step.
+
+All listed triples induce connected subgraphs of $G$.
+For each listed form the count in Table~\ref{table} is positive.
+All accepted completions meet the requirements of the fourth column
+and the additional statements for Mixed I and II above.
+The other seven forms admit none. As a check the code recomputes
+the same test by searching directly for a larger packing and
+following the actual single steps.
+\end{proof}
+
+\subsection{Consequences in any rank}
+
+For $k=3$ the table excludes A triangle and Mixed III since
+neither has a common point. Thus the A edges form a matching.
+At any endpoint of an A edge all its B neighbors use the direction
+of that A edge, by Mixed I and II. For $k\ge4$ we record the
+following statements in the notation of~\eqref{edges} at one
+fixed vertex.
+\begin{enumerate}
+\item The $f$ of the A neighbors are distinct, and none equals any
+$h$ of an A neighbor. Indeed, if either assertion fails for two
+neighbors, their two pairs $\{h,f\}$ together have size at most
+three. All six rows share the rest of $H$, so we can remove
+$k-4$ common points. The A triangle line gives a common $h$ and
+distinct $f$, a contradiction. Thus the A degree is at most $k-2$.
+\item The $z$ of the B neighbors are distinct. With equal $h$ this
+follows by packing, and for distinct $h$ we remove $k-4$ common
+points from $H$ outside the two $h$. The only forms are B top
+and B path.
+\item For one neighbor of each type, the rows share $H$ outside
+$h_{\mathrm B},h_{\mathrm A},f_{\mathrm A}$. Removing $k-4$
+common points, different directions require Mixed III. In that case
+the three points just listed are distinct and $c_{\mathrm A}=z_{\mathrm B}$.
+\end{enumerate}
+
+Call a vertex of $L$ small if its edges together use at most $k-3$
+directions there, and large otherwise.
+
+\begin{lemma}\label{pure}
+For $k\ge5$, a large vertex with a B neighbor has only B neighbors.
+\end{lemma}
+\begin{proof}
+Suppose it also has an A neighbor. At most one B neighbor can use
+a direction different from the direction of this A neighbor, by
+the equality $c_{\mathrm A}=z_{\mathrm B}$ and distinctness of
+the B values $z$. If there are at least two B directions then
+there are just two and every A direction is one of them. This is
+too few for a large vertex.
+
+If there is just one B direction $b$, at least $k-3$ A neighbors
+have directions different from $b$. They have the same $c$, the
+$z$ of a fixed B neighbor. Hence their $h$ are distinct, since
+their private rows are distinct. None of the $h$ equals any of
+their $f$, and none equals $b$. This needs $2(k-3)$ different
+points in $H-b$, which has size $k-2$.
+\end{proof}
+
+\section{Directions of the special requests}\label{special}
+
+\begin{lemma}\label{marked}
+For $k\ge4$ all special requests designating a given $J$ have the same direction
+there. Fix any one of them with the notation of Section~\ref{choice}.
+Every neighbor of $J$ in $L$ either uses the prescribed direction
+$e$ there or, only for a special top, has representative
+\[
+                 \delet{J}{s,s'}+a+b,\qquad s,s'\in S-p.
+\]
+Thus all directions at $J$, including the prescribed one, number
+at most $1+\lfloor(k-4)/2\rfloor\le k-3$.
+\end{lemma}
+\begin{proof}
+We give the finite test in \texttt{checks/requests.hpp}, using the
+known-row procedure of~\cite[Section 4]{positive} with the two-step
+test. We first specify the procedure and then bound the ranks
+and symbols it needs.
+
+Given representatives with their complete private lists and some
+known rows in the induced family of these positions, start a
+pool with all those rows. Require packing of the representatives
+and privacy of all listed private rows. The configurations below
+are connected in $G$ and have at least three positions. Indeed
+the rich owner in each request has contacts with both singles,
+and any proposed neighbor has a contact with $J$. Process subsets
+$I$ of two or three positions inducing a connected graph in $G$
+and containing an original single. Each tested pair extends to a
+connected triple in the configuration, so the local hypothesis
+applies. Use increasing binary masks with the first position as
+the least significant bit. In each subset do the following.
+\begin{enumerate}
+\item Include as mandatory every pool row that avoids the representatives
+of the other positions.
+\item Generate the other possible shared rows from pairs in $I$
+as in Lemma~\ref{forms}, discarding any touching a representative
+of the other positions. Try every subset of these remaining rows
+in addition to the mandatory part. Reject if none passes the
+two-step test on $I$.
+\item Insert into the pool any rows common to all passing completions.
+\end{enumerate}
+Each inserted row must lie in $\F[I]$ and hence in the full induced
+family. After one pass reject also if the pool contains a packing
+larger than the number of positions. This last test uses increasing
+subsequences, retaining a row only when it avoids those already
+chosen.
+
+Normalize one special request with
+\[
+              (d,b,e,v,a,f)=(3,1,4,6,2,5).
+\]
+Use $S=\{0\}$ in rank four and append $8,9,\ldots,k+3$ in higher
+rank, taking $p=0$ in a top or $z=7$ in a book. Start with positions
+$V,J,K$ in order. The requested row is known in the induced family.
+
+\paragraph{A neighbor.}
+The rows of this request share every point of $J\cap P_J$ except
+possibly $e,v$ and, for a top, $p$. A neighbor's private row differs
+by one point from $P_J$ and its representative differs by one
+point from that private row. Thus at most two more points of
+$J\cap P_J$ can be missing. Remove common points to leave rank
+at most six, retaining all specified roles and at least rank four.
+This is valid for complete induced families by the observation
+before Lemma~\ref{forms}. Use the support of the given request and
+two fresh points. Try all such private rows and representatives by
+the two single-point substitutions. Require the representative to
+intersect $J$ in $k-2$ points and avoid $T$. Append the neighbor as
+the fourth position. Apply the pool procedure and, for any survivor,
+test the two alternatives of the lemma by direct comparison. The
+first alternative always has type B in this test.
+
+\paragraph{A second direction.}
+Two requests at $J$ share the fixed $d,b$. They use at most six
+points of $J\cap P_J$ in the roles $e,v,p$ for the two requests.
+Thus reduction to rank at most seven suffices. For the second
+request try each type, distinct $e',v'$ in $J\cap P_J$ with
+$e'\ne e$, and $S'=(J\cap P_J)\sm\{e',v'\}$. For a top try each
+$p'\in S'$. Assign $a',f'$ and, for a book, $z'$ to distinct
+points outside $J\cup P_J$ among the first support and three
+fresh points. Append $V',K'$ in order, identifying coincident
+representatives and requiring identical private lists there.
+Require each request to have exactly its specified owners among
+these positions. Apply the pool procedure with both requests
+as known rows.
+
+The following counts give the totals of the two searches. Trials
+in the neighbor search include the intersection condition and
+precede the avoidance test against $T$. In the second search they
+precede the identification and owner tests. The local column counts
+pools passing the pair and triple tests, and gains count those
+subsequently rejected by a larger packing.
+\[
+\begin{array}{c|rrr|rrr}
+&\multicolumn{3}{c|}{\text{Neighbor}}&
+  \multicolumn{3}{c}{\text{Second direction}}\\
+ k & \text{Trials} & \text{Local} & \text{Gains}
+ & \text{Trials} & \text{Local} & \text{Gains}\\\hline
+ 4 &504 &12 &4 &920 &3 &3\\
+ 5 &780 &29 &21 &2520 &431 &431\\
+ 6 &1110 &62 &52 &5280 &1593 &1593\\
+ 7 &\multicolumn{3}{c|}{\text{unneeded}}&9500 &3759 &3759
+\end{array}
+\]
+Of the neighbor survivors, eight in each rank use the prescribed
+direction. The two additional ones in rank six both have
+representative $\delet{J}{8,9}+a+b$ in a top. In general the
+pairs $\{s,s'\}$ in the second alternative are disjoint by packing.
+There are at most $\lfloor(k-4)/2\rfloor$ of them. This proves
+all assertions.
+\end{proof}
+
+For $k=3$ only the special book is possible. Adjoin a common
+point and apply the lemma in rank four. Every request at $J$
+still uses the same direction. Any neighbor of $J$ in $L$ has
+type B and uses that direction as well, by the neighbor test.
+
+\section{Rows still requiring a decision}\label{pending}
+
+We first prove the result for $k\ge4$, returning to rank three
+in Section~\ref{triples}.
+At every small vertex choose all its directions in $L$, including
+also the prescribed direction at any designated vertex. This is
+possible by Lemma~\ref{marked}. Credit payment at single positions
+only to bases, internal rows and requests actually assigned there.
+Extra coverage can be ignored.
+
+Set aside until the end any still unpaid row that is the request
+of an A edge. Call any other still unpaid row $T$ pending.
+By Lemma~\ref{selection} choose the options of its rich owners
+avoiding one another and all the single owners' options. There
+must be a contact between two single owners' options, since otherwise
+we could replace all owners by their options and add $T$, augmenting
+$M$. Every such contact is an edge of $L$ requesting $T$. It has
+type B and both endpoints are large.
+
+Write $U_i=T-a_i+b_i$ for the owners as before. Use $P_i$ for
+the chosen option at any owner, including a rich one, so that
+\[
+             P_i=\delet{T}{a_i,d_i}+b_i+e_i,
+   \qquad d_i\in T-a_i,\quad e_i\notin T+b_i .
+\]
+This notation agrees with that at a single. For a B contact
+on $i,j$, the swap rule gives $a_i=d_j,\ a_j=d_i$ and $e_i=e_j$.
+As $d_i$ fixes $j$, the contacts form a matching. Let $s\ge1$
+be the number of pairs and let $\ell$ be the number of other,
+\emph{unpaired}, owners. Thus $2s+\ell\le k$. We will always
+use the chosen options of the unpaired owners. They avoid every
+other chosen option at the owners.
+
+\subsection{An auxiliary B neighbor}\label{aux}
+
+Take one pair $i,j$ and choose $i$ as center. Write
+\[
+   t=a_i=d_j,\qquad d=a_j=d_i,\qquad R=\delet{T}{t,d},
+   \qquad b=b_i,\quad u=b_j,\quad e=e_i=e_j .
+\]
+Thus $U_i=R+b+d$ and $U_j=R+u+t$. The edge $ij$ uses direction
+$b$ at $i$. Suppose a different B neighbor $q$ of $i$ uses
+direction $r\ne b$. By Section~\ref{simple}, $r\in R$ and
+\[
+     U_q=R-r+b+v+w,\qquad P_q=R-r+b+v+e .
+\]
+Here $w=d_q$, and $v,w$ are distinct points outside $T+b+e$
+with $w\ne u$. In fact, the two possible lines of
+Table~\ref{table} are B top with $v=u$ and B path with $v\ne u$.
+The auxiliary $q$ is not an owner of $T$, since $U_q$ has just
+$k-3$ points in $T$.
+
+The following rows belong to $\F[\{i,j,q\}]$ by those two lines,
+with a common set of $k-4$ points restored.
+\[
+           D_i=R+b+w,\qquad C_i=R-r+b+v+d .
+\]
+In B top the same holds for $C_j=R-r+b+u+t$. For example, with
+the names of the table the center is $0123$, the request is $0136$,
+and $D_i,C_i$ in B path are $0128,0237$. In B top $D_i,C_i,C_j$
+are $0127,0235,0256$. Each of the following triples of rows is a
+packing avoiding $T$, directly by intersection size.
+\begin{equation}\label{choices}
+\begin{array}{c|c|c}
+             &\text{first choice}&\text{second choice}\\ \hline
+ \text{B path}& P_j,\ D_i,\ P_q & P_j,\ D_i,\ C_i\\
+ \text{B top} & P_j,\ D_i,\ C_i & P_j,\ D_i,\ C_j
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{obstacle}
+Unless an unpaired owner $p$ satisfies
+\begin{equation}\label{witness}
+               b_p=w,\qquad d_p=d,\qquad e_p=b,\qquad a_p\ne r,
+\end{equation}
+one can choose a triple of~\eqref{choices} avoiding the options
+of all the unpaired owners. In B path the first choice works.
+In B top both choices work if $r$ is not the hole $a_p$ of an
+unpaired owner.
+\end{lemma}
+\begin{proof}
+The row $P_j$ already avoids all these options. To touch $D_i$,
+an unpaired option $P_p$ must have both outside points $b,w$,
+since $a_p\in R$. Thus $b_p=w$ by distinctness of the $b$,
+and $e_p=b$. It must have $d_p=d$ or $t$. With $d_p=t$ it
+touches $U_i$, and with $a_p=r$ it touches $U_q$. Hence a
+contact with $D_i$ requires~\eqref{witness}.
+
+In B path a contact of $P_p$ with $P_q$ needs $a_p=r$, $d_p=d$
+or $t$, and both outside points of $P_p$ among $b,v,e$.
+If $b_p=v$ then $U_p$ touches $C_i$, impossible since the latter
+lies in the induced triple. If $b_p=e$ we have
+$|U_p\cap U_q|=k-3$. A private row at $p$ cannot then touch
+the sole private row at $q$, by the pair argument at the start
+of Section~\ref{simple}. Indeed such a contact makes $p,q,i$
+a connected triple of $G$ containing a single.
+
+In B top the outside pair of $C_i,C_j$ is $b,u$. An unpaired
+owner's option cannot contain both, since $b_p$ differs from
+both. To touch $C_i$ it needs $a_p=r,d_p=t$, and to touch $C_j$
+it needs $a_p=r,d_p=d$. Only one owner can have $a_p=r$ and it
+cannot do both.
+\end{proof}
+
+For a fixed pair, different auxiliary B neighbors at the same
+endpoint require different witnesses in~\eqref{witness} since their
+$w$ are different. Witnesses required at the opposite endpoint
+have $(d_p,e_p)=(t,u)$ in place of $(d,b)$ and are different
+as well. With just one pair, a triple from~\eqref{choices}
+avoiding all unpaired options immediately augments the packing,
+by using these options and adding $T$. All selected rows avoid
+the original representatives outside the changed positions
+by privacy or membership in the indicated induced families.
+
+\section{Making several exchanges together}\label{many}
+
+\begin{lemma}\label{manylemma}
+A pending row cannot have $s\ge2$ pairs if at each endpoint of
+each pair there are at least $k-3$ distinct B directions different
+from the direction of its partner.
+\end{lemma}
+\begin{proof}
+At any chosen endpoint there are at least
+\[
+                         k-3-\ell \ \ge\ 2s-3
+\]
+directions with a B neighbor for which~\eqref{witness} is absent.
+Call these directions available, fixing one such neighbor for
+each. We will choose a center and an available direction in each
+pair. The auxiliary positions chosen for distinct pairs are
+different. Indeed each $U_q$ omits from $T$ exactly the two holes
+of its own pair and the chosen direction. This cannot include the
+four holes of two pairs.
+
+\paragraph{Avoiding reciprocal choices.}
+Two pairs choose reciprocally if the direction of each is one of
+the holes of the other. When $s\ge3$, choose either endpoint
+of every pair as center. Orient the complete graph on the pairs
+with indegree at most $\lceil(s-1)/2\rceil$. For example, add a
+vertex joined to all odd-degree vertices, orient Euler circuits
+of the resulting graph and delete the added vertex. For each
+pair forbid both holes of every pair sending it an edge.
+This excludes at most $2\lceil(s-1)/2\rceil<2s-3$ directions.
+Thus available directions can be chosen without reciprocity.
+
+Whenever there are no reciprocal choices use the first choice
+of~\eqref{choices} in B path and either choice allowed by
+Lemma~\ref{obstacle} in B top. We check that selected triples
+of different pairs avoid one another. For two rows whose sets of
+omissions in $T$ have union of size $c$, their intersection has
+size $k-c$ plus the number of common outside points.
+\begin{itemize}
+\item Each $P_j,D_i$ omits just its own pair of holes and has two
+outside points. Against another such row of a different pair
+there are four joint omissions.
+\item An auxiliary $P_q$ in B path omits its pair of holes and
+the chosen direction, and has three outside points. With a first
+or second row of a different pair it has at least four joint
+omissions. Two such $P_q$ have at least five joint omissions,
+since four would require reciprocal choices. Against a $C$ row
+of B top it has at least four, since three would also require
+reciprocity.
+\item Each $C$ row in B top has outside points precisely the two
+$b$ of its own pair. Each $P_j,D_i$ of a different pair contains
+one of that different pair's $b$, so cannot have this outside pair.
+The same is true of a $C$ of a different pair. Each $C$ omits
+one hole of its own pair and the chosen direction. These two
+omissions cannot be the two holes of a different pair, nor the
+two omissions of another $C$ without reciprocity. Hence there
+are at least three joint omissions and at most one common outside
+point in the remaining comparisons.
+\end{itemize}
+The triples, all the unpaired options and $T$ now give an
+augmentation. This also handles two pairs whenever we can avoid
+reciprocity.
+
+\paragraph{Two pairs choosing reciprocally.}
+For $s=2$ choose in advance a center in each pair whose $b$
+differs from the common tip $e$ of the other pair. Each pair
+has two different values of $b$, so this is possible. There is
+at least one available direction at each chosen center. Suppose
+we get reciprocal choices. Denote the pairs by $i,j$ and $l,m'$,
+their centers by $i,l$, the auxiliaries by $q,q'$ and the
+directions by $r,r'$. Use primes for the auxiliary parameters
+of the second pair. There is no contact among the first two
+rows of either triple and any row of the other triple chosen
+as above. The previous counts for those comparisons do not
+require nonreciprocity.
+
+If both triples are B top their $C$ rows have disjoint outside
+pairs and at least two joint omissions. If just one is B top then
+both its $C$ choices avoid the unpaired options, since its direction
+is a hole of the other pair. Choose the one whose omitted hole
+of its own pair differs from the opposite direction. It has at
+least four joint omissions with the other auxiliary $P$.
+
+Suppose both are B path. Try $P_q,P_{q'}$ first. If they touch,
+their joint omissions are the four holes and their outside triples
+must be identical. In the notation above
+\[
+                 W=\{b_i,v,e_i\}=\{b_l,v',e_l\}.
+\]
+The rule for the centers gives $b_i\ne e_l$ and $b_l\ne e_i$,
+so $v=b_l$ and $v'=b_i$. We cannot have $r=a_l$, for then $C_i$
+would touch $U_l$ despite belonging to $\F[\{i,j,q\}]$.
+Likewise $r'\ne a_i$. Thus $r=a_{m'}$ and $r'=a_j$.
+
+Switch from $P_q$ to $C_i$ in the first triple. The outside pair
+of $C_i$ is $\{b_i,b_l\}$ and its omissions are $a_i,a_{m'}$.
+It has four joint omissions with $P_{q'}$. It cannot touch $D_l$,
+since $w'$ is outside $W$ and there are three joint omissions.
+It cannot touch $P_{m'}$, whose outside pair contains $b_{m'}$.
+To touch an unpaired option it would have to share both outside
+points because neither omission is an unpaired owner's hole.
+This is impossible by distinctness of the $b$. Hence we again
+obtain the desired augmentation.
+\end{proof}
+
+\subsection{Conclusion for ranks at least five}
+
+By Lemma~\ref{pure}, every endpoint of a pair for a pending row
+has only B neighbors. Since it is large, at least $k-3$ distinct
+B directions are different from that of the partner. Two or
+more pairs are impossible by Lemma~\ref{manylemma}. With one
+pair, Lemma~\ref{obstacle} and the observation after it require
+at least $2(k-3)>k-2$ unpaired owners, again impossible.
+
+There remain only requests set aside for edges of type A.
+Any such edge still requiring payment has both endpoints large.
+Their A graph has maximum degree $k-2$, so an orientation with
+indegree at most $\lceil(k-2)/2\rceil\le k-3$ exists by the
+Euler circuit argument above. Choose the direction at the endpoint
+of arrival. This completes the purchases for $k\ge5$.
+
+\section{Conclusion in rank four}\label{foursets}
+
+In this section $k=4$, so each single position has one direction
+available. We use the notation of Section~\ref{pending}, including
+the convention that A requests still needing payment have been
+set aside. Any pending B request with an A neighbor in a different
+direction at one endpoint has the Mixed III form at that endpoint.
+Up to names it is
+\begin{equation}\label{mixed}
+\begin{array}{c|ccc|c}
+       & i & j & q & T\\ \hline
+ \text{representatives}&0123&0156&2346&0136\\
+ \text{private rows}&0124&0145&0246&
+\end{array}
+\end{equation}
+where $ij$ is the B edge and $iq$ the A edge. A further owner
+of $T$ must be $036+x$ or $136+y$. By Table~\ref{table} the
+induced triple contains $0236$ or $1236$, excluding respectively
+the first or second form. There are at most three owners.
+
+If $T$ has two B pairs there is no such A neighbor in a different
+direction at any endpoint. As every endpoint is large, each
+has a B neighbor in a different direction. Lemma~\ref{manylemma}
+applies with $k-3=1$ and rules this out. Thus each pending row
+has just one B pair.
+
+\begin{lemma}\label{mixedlemma}
+If a pending B edge $ij$ has an A neighbor in a different direction
+at $i$, then $i$ has degree two in $L$, and $j$ has at most two
+B neighbors in $L$.
+\end{lemma}
+\begin{proof}
+Use~\eqref{mixed}. At $j$ there cannot also be an A neighbor in
+a different direction from $ji$. The Mixed III line at $j$ would
+give its representative as $3456$, touching $2346$. Thus $j$,
+being large, has another B neighbor in a different direction.
+There is at most one unpaired owner. By Lemma~\ref{obstacle} and
+the observation following it there is exactly one, and just
+one B neighbor at $j$ in a different direction. For the same
+reason there is no B neighbor at $i$ in a different direction.
+
+There is no second B neighbor at $i$ in the direction of $ij$,
+since the A neighbor in~\eqref{mixed} fixes the $z$ of any such
+B neighbor by Mixed III, and those values are distinct. A second
+B neighbor at $j$ in the direction of $ji$ would also be a B
+neighbor at $i$ in the direction of $ij$. Indeed the corresponding
+private rows all contain $014$ and have common tip $4$. This
+proves the asserted B degrees.
+
+Suppose $i$ has a second A neighbor. The A triangle line gives
+its representative $034x$ and private row $024x$. The required
+rows from that line include $0236$ and $1234$, as seen by
+sending $0123456$ in order to $201346x$. In particular the unpaired
+owner $p$ must have $U_p=136+y$. As $1234$ avoids $034x$, the three rows
+\[
+                            0145,\quad 0246,\quad 1234
+\]
+form a packing in the induced triple $i,j,q$ and avoid $T$.
+The unpaired option $P_p$ must touch at least one of them, or
+we could augment. It avoids $0145=P_j$. We check the other
+possibilities explicitly.
+
+The point $y$ is outside $0136$ and differs from $2,5$ by
+distinctness of the owners' outside points. Also $y\ne4$,
+since $1346$ would touch $2346$. An option at $p$ has two points
+of $136$, the point $y$ and one further point outside $T$.
+It cannot touch $0246$, since it can share at most $6$ and the
+further point. To touch $1234$ it must have the form $123+y$
+or $134+y$. The first touches $0123$. Thus $P_p=134+y$, so
+$d_p=6$ and $e_p=4$. But the B neighbor in a different direction
+at $j$ requires~\eqref{witness} with $d_p=6$ and $e_p=5$.
+This contradiction excludes the second A neighbor at $i$.
+\end{proof}
+
+We now pay for all remaining A and B requests. First, at each
+vertex with some pending B edge and some A edge, if all its A
+edges and all its pending B edges have one common direction there,
+buy that direction. Make these assignments using the graph before
+this round of payments. Delete paid requests.
+
+The graph of A and B edges still requiring payment has maximum
+degree two. For a vertex with only A edges left this follows
+from the A degree bound. At a vertex with a remaining B edge
+and some original A neighbor, the previous round or
+Lemma~\ref{mixedlemma} applies. More explicitly, unless the
+previous round assigned a direction there, some original pending
+B edge had a different direction from an A edge. Hence the vertex
+has total degree two in $L$.
+
+Consider a vertex $j$ with no A neighbor and a remaining B edge.
+If at the other end of some such edge there is an A neighbor
+in a different direction, Lemma~\ref{mixedlemma} gives the
+bound. Otherwise at both ends of each such B edge there is a
+B neighbor in a different direction, since both ends are large.
+The witnesses required by Lemma~\ref{obstacle} at the two ends
+use up the two possible unpaired owners. Hence there is exactly
+one B neighbor in a different direction at each end.
+
+Two still pending edges from $j$ cannot use the same direction.
+Suppose they lead to $i,i'$ and put $R=H_i\cap H_j=H_{i'}\cap H_j$.
+Let $q$ be the B neighbor at $j$ in the other direction $r$.
+For the first request $R+d_j+d_i$, formula~\eqref{witness}
+requires an owner with representative $\{r,d_i,d_j,d_q\}$,
+since its hole must be the point of $R$ different from $r$.
+The second requires $\{r,d_{i'},d_j,d_q\}$. By packing those
+representatives coincide, forcing $d_i=d_{i'}$. This contradicts
+the distinctness of the B values at $j$. Together with the unique
+neighbor in a different direction this proves the degree bound.
+
+Orient the remaining paths and cycles with indegree at most one,
+paying at the endpoint of arrival. Each position already assigned
+a direction has no remaining obligation. Thus the purchases in
+Section~\ref{payments} suffice. This concludes the proof of
+Theorem~\ref{local} and hence Theorem~\ref{main} for $k\ge4$.
+
+\section{Pairs covering triples}\label{triples}
+
+Now let $k=3$. The single direction at an endpoint of a pending
+edge would already exceed the allowance $k-3$ of
+Section~\ref{payments}. We find room for it by keeping track of
+the internal row it could leave uncovered. In one case a second
+pair of positions will pay for that choice.
+
+\subsection{Fixed and active pairs}
+
+Make the purchases at all rich positions of Lemma~\ref{rich}
+and buy the base of each single. These are the \emph{fixed}
+purchases. Set aside the internal rows at singles until the end.
+Consider any other row $T$ still unpaid. Lemma~\ref{selection}
+applies, using only the case of two or three owners.
+
+In the notation of~\eqref{edges} the two types at a single are
+as follows, interchanging $a,b$ if needed. Letters in any one
+line are distinct.
+\[
+ \begin{array}{c|cc|cc|c|c}
+  &U_i&P_i&U_j&P_j&\text{request}&\text{pairs to pay it}\\\hline
+  \mathrm A&abd&abe&dez&bez&adz&ad,\ dz\\
+  \mathrm B&abd&abe&aut&aue&adt&ad,\ at
+ \end{array}
+\]
+If $T$ is special, it is the special book. Otherwise choose the
+options at its rich owners by Lemma~\ref{selection}. Two single
+options must touch, or the chosen options and all single options
+together with $T$ would augment the packing. Thus $T$ is the
+request of an A or B edge. Reserve the requests of A edges,
+including any also requested by a B edge. Call the remaining
+nonspecial rows \emph{pending}. Each pending row has just one
+requesting B edge. Indeed the B contacts for the same request
+form a matching as in Section~\ref{pending}, and there are at
+most three owners.
+
+A single uses the pair in the last column when we ask it to
+pay for that edge. At either endpoint of an A edge all incident
+edges use the same pair by the rank-three conclusion after
+Lemma~\ref{forms}. Also, at either endpoint $i$ of a pending B
+edge there cannot be another B neighbor using a different pair.
+To see this, adjoin a universal point. The different direction
+$r$ of Section~\ref{aux} would have to be $a$ in our B line.
+Indeed it must be in the intersection of the first two
+representatives and cannot be the universal point. The only
+possible unpaired owner omits $a$ from $T$, so the obstacle
+in Lemma~\ref{obstacle} is impossible. The exchange there gives
+an augmentation.
+
+For each endpoint of an A edge or a pending B edge, call the
+specified pair the \emph{active pair}. Designated singles for
+unpaid special requests also have an active pair, consistent
+with all these choices by Section~\ref{special}. At $U_i=abd$
+with $P_i=abe$ and active pair $ad$, we may buy the default pair
+$de$ or \emph{activate} the position by buying $ad$. Both pay for
+$ade$. Only the default pair also pays for
+\[
+                               I_i=bde.
+\]
+If $I_i$ is absent or paid by a fixed purchase, we may activate
+freely. Otherwise call the position \emph{constrained}.
+At singles with no active pair simply buy the default pair.
+
+Each single designated by an unpaid special request can be
+activated freely. In the notation of Section~\ref{choice}, its
+rows and the other data are
+\[
+    J=dev,\quad P_J=bev,\quad V=abd,\quad K=avz,\quad
+    P_K=afz,\quad T=dav,
+\]
+with exactly the two private rows $abe,abf$ at $V$. At $V$
+the partner in~\eqref{partner} would be $def$, impossible since
+it would touch $J$. Thus $V$ bought $ab$ and one of $ad,bd$.
+Since $T$ is unpaid it bought $bd$. Activating $J$ buys $dv$,
+leaving at most $deb$, already paid by $bd$. All neighbors of
+a designated single have type B.
+
+At a constrained position $i$ there is exactly one more owner
+of $I_i$. It must be
+\[
+                             W=dez ,
+\]
+since $be$ belongs to $P_i$ and $I_i$ is not private at $i$.
+Here and below we use the letters of representatives also for
+their positions. If $i$ has an A neighbor, that neighbor must
+be $W$, with private row $bez$. In an A pair the two possibly
+unpaid internal rows coincide, both equal to $bde$. Thus activating
+exactly one endpoint of each A pair pays for the A request and
+all internal rows there. If $bde$ is absent, both endpoints can
+be activated.
+
+\subsection{Rows forced in a pair or triple}
+
+For a B edge $i,j$ as above, the four common neighbors are
+\[
+                  adt,\qquad abt,\qquad adu,\qquad abu .
+\]
+When $X=adt$ has a third owner and $i,j$ lie in a connected triple
+of $G$, the rows $abt,adu$ belong to $\F[\{i,j\}]$. Indeed,
+changing $U_i$ to $P_i$ in that pair forces a gain at $j$, either
+$adt$ or $adu$. The third owner excludes $adt$ there. Reversing
+the roles forces $abt$.
+
+For Mixed II, use
+\begin{equation}\label{mixedtriple}
+ \begin{array}{c|ccc}
+       & i & j & W\\\hline
+  U    &abd&aut&dez\\
+  P    &abe&aue&bez
+ \end{array}
+\end{equation}
+with seven distinct letters. In the family induced on these
+three positions we have $ade,bdz$ and at least one of the pairs
+of rows
+\[
+                      abu,\ adt\qquad\text{or}\qquad abt,\ adu.
+\]
+This is the extra conclusion in Lemma~\ref{forms}, with the
+universal point $0$ removed and $1234567$ renamed $abdeutz$.
+In particular, when $adt$ has a third owner outside these
+positions, the second pair is forced.
+
+\subsection{A constrained endpoint with no A neighbor}
+
+Let $i$ be constrained with no A neighbor, and let $X=adt$ be
+pending on the B edge $i,j$. Write $W=dez$ for the other owner
+of $I_i$. We first consider all cases except when $X$ has
+three owners and $i,j$ by themselves form a component of $G$.
+
+\begin{lemma}\label{constrained}
+Under these assumptions the following hold.
+\begin{enumerate}
+\item If $X$ has three owners, then $z=t$. The other endpoint
+$j$ can be activated freely and has no A neighbor.
+\item If $X$ has two owners, then $W$ is single with private row
+$dzt$. This is the only pending B edge at $i$ and $j$ has no
+A neighbor.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose $z\ne t$. All seven letters in~\eqref{mixedtriple} are
+distinct here as well, since $z=u$ would contradict privacy of
+$P_j$. For any private row $Q$ at $W$ try to augment on $i,j,W$
+with
+\[
+   I_i=bde,\qquad P_j=aue,\qquad Q,\qquad
+   X^*=\begin{cases}
+     adt & \text{if $X$ has two owners},\\
+     abt & \text{if $X$ has three owners}.
+   \end{cases}
+\]
+The second alternative is forced in the pair by the preceding
+subsection whenever used. The row $Q$ avoids $P_j$. Otherwise
+$W,j,i$ would form a connected triple in $G$, and the pair test
+on $W,j$ would fail when $W$ changes to $Q$, since $W$ and $U_j$
+are disjoint. The three rows besides $Q$ avoid one another.
+
+Thus $Q$ must contain $de$ or have one of the forms
+\[
+                             ezb,\qquad dzt ,
+\]
+the latter only if $X$ has two owners. Indeed, a row $ezp$
+has $p\notin\{a,u\}$ by avoidance of $P_j$, leaving only $p=b$
+to touch $I_i$ or $X^*$. A row $dzp$ has $p\notin\{a,b\}$ by
+privacy, leaving only $p=t$ with $X^*=adt$. The two displayed
+possibilities avoid one another. Hence a three-mark top is
+impossible at $W$. If a private row contained $de$, the fixed
+purchases would include $de$ as a base or as a marked pair at
+a two-mark top. This would pay $I_i$. It follows that $W$ is
+single. Since $ezb$ would give an A edge, only $dzt$ remains,
+with $X$ having two owners.
+
+If $X$ has three owners, this proves $z=t$. Now $W=det$ is its
+third owner. An A neighbor at $j$ would have to be $W$, making
+$X$ an A request. If $j$ too were constrained, the fixed purchases
+at $W$ would still include one of $de,et,dt$. The first two pay
+one of the two relevant internal rows and the last pays $X$,
+a contradiction.
+
+Suppose $X$ has two owners. At $i$ another pending B edge
+with a two-owner request would force the same value of $t$ by
+$P_W=dzt$, so is the same edge by packing in $at$. For a
+three-owner request the pair test is available, since a further
+B neighbor would already give a connected triple. Thus that
+request would have to contain $dz$, the paid base at $W$.
+
+Finally suppose $j$ has an A neighbor $W'=tey$ with private row
+$euy$. The positions $j,i,W'$ form Mixed II since $X$ has only
+two owners. Thus $y$ differs from $a,b,d,e,t,u$ and also from $z$
+by packing. In their induced family we have $ate,uty$, and either
+$abt,adu$ or $abu$. With $abt$ the attempted augmentation above
+works using $X^*=abt$ and $Q=dzt$. With $abu$ we augment on
+$i,j,W,W'$ with
+\[
+                     dtz,\ euy,\ bde,\ aet,\ abu .
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{A component of two singles}
+
+In the remaining case $X=adt$ has three owners and $i,j$ form
+a component of $G$. Neither endpoint has an A neighbor. We show
+that at least one can be activated freely, without any pair test.
+
+Suppose both are constrained. The third owner $\Theta=dtw$
+has $w\notin\{a,b,u,e\}$, since the case $w=e$ is excluded
+by the fixed purchases at $det$ as above. The other owners
+of $I_i,I_j$ are
+\[
+                         W=dez,\qquad W'=tey,
+\]
+where $z,y$ are distinct and new. For example $z$ differs
+from $a,b,d,e,t,w$ by packing and from $u$ by privacy of $P_j$.
+
+Call a private row at $\Theta,W,W'$ available when it does not
+contain the respective pair $dt,de,et$. Each position has an
+available row and if it has only one it is single. Indeed, none
+of the three pairs is paid by a fixed purchase. Singles and books
+buy their bases, two-mark tops buy both marked pairs, and full
+tops have at least two available rows.
+
+Any available row at $W$ avoids $I_i=bde$. Without $de$ the
+only possible contact allowed by privacy against $U_i$ would be
+$ezb$, which touches $P_i$, contrary to the component hypothesis.
+It avoids $X$ by privacy against $U_i,U_j,\Theta$ and avoids
+$P_j$ by the component hypothesis. Any available row at $\Theta$
+likewise avoids $X$ and $P_j$. It also avoids $I_i$, since the
+two pairs there containing $d$ are in $U_i,W$ and a single
+new point cannot give it both $b,e$. Consequently every available
+row at $\Theta$ touches every available row at $W$. Otherwise
+the two available rows together with $I_i,X,P_j$ augment on
+$i,j,W,\Theta$. The same holds for $W'$.
+
+An available row at $\Theta$ is $dwr$ or $twr$. By symmetry take
+$dwr$. At $W'$ an available row is $eyp$ or $typ$. To touch
+$dwr$, the first needs $p=w$ and $r=y$, since $p=d$ or $r=e$
+would violate privacy against $W$. In the second, neither $p=d$
+nor $p=w$ is possible by privacy against $\Theta$. Thus only
+$eyw$ remains and $r=y$. At $W$ an available row is $ezp$ or
+$dzp$. The first cannot touch $dwy$. In the second, $p=y$ or
+$w$ is necessary and $w$ is excluded by $\Theta$. This forces
+$dzy$. There is just one available row at $\Theta$ as well, since
+a row $twr$ would by symmetry force $ezw$ at $W$.
+All three positions are single, with
+\[
+              P_\Theta=dwy,\qquad P_W=dzy,\qquad P_{W'}=eyw .
+\]
+This is Mixed I centered at $\Theta$, with $123456$ renamed
+$dwtyze$ in order. Lemma~\ref{forms} gives $dew,twy$. We augment
+on $i,j,W,W',\Theta$ with
+\[
+                        abe,\ dyz,\ dew,\ twy,\ adt,\ etu .
+\]
+This contradiction proves the assertion.
+
+\subsection{Opposite requests at an A pair}\label{opposite}
+
+Consider an A pair $i,W$ with the common internal row $I=bde$
+present. Suppose each endpoint has a pending B edge. Choose one
+at each, with requests $X,Y$ respectively. We have
+\[
+ \begin{array}{c|cccc}
+       & i & j & W & n\\\hline
+ U     &abd&aut&dez&zvs\\
+ P     &abe&aue&bez&zvb\\
+ \text{request}&adt&adt&zds&zds
+ \end{array}
+\]
+since neither request can be $adz$. Each side therefore gives
+Mixed II. Only coincidences between the letters $u,t$ and $v,s$
+are possible beyond those indicated.
+
+We claim that both $X,Y$ have two owners and $t=s$. If both
+have two owners and $t\ne s$, augment with
+\[
+                         I,\ X,\ Y,\ P_j,\ P_n.
+\]
+Suppose by symmetry that $X$ has three owners. Then $abt,adu$
+are forced in the left triple. If $Y$ also has three, $ezs,dvz$
+are forced in the right triple. Thus $v\ne t$ and $u\ne s$, since
+$dvz,adu$ cannot touch the third owners of the opposite requests
+through $dt,ds$, respectively. Augment with
+\[
+                         I,\ abt,\ ezs,\ P_j,\ P_n.
+\]
+If $Y$ has two owners and $v\ne t$, augment with
+\[
+                         I,\ abt,\ Y,\ P_j,\ P_n.
+\]
+If $Y$ has two owners and $v=t$, the row $dvz$ is impossible
+in the right triple, by the third owner of $X$. Thus $evz=etz$
+is forced there, and we augment with
+\[
+                         I,\ abt,\ Y,\ P_j,\ etz.
+\]
+All these augmentations use the four positions of the display,
+with each listed set of rows avoiding the outside representatives.
+This proves the claim. It follows by packing at $at$ and $zt$
+that there is exactly one pending B edge at each endpoint when
+both endpoints have one.
+
+\subsection{Two constrained endpoints with no A neighbor}\label{markedpairs}
+
+Suppose both endpoints $i,j$ of a pending B edge are constrained
+and have no A neighbor. We have proved that its request $X=adt$
+has precisely two owners. By Lemma~\ref{constrained} we have
+the following arrangement with $z,y$ distinct and new.
+\[
+ \begin{array}{c|cccc}
+   & i & j & W & W'\\\hline
+ U & abd & aut & dez & tey\\
+ P & abe & aue & dzt & tyd
+ \end{array}
+\]
+Now $W,W'$ form an A pair with active pairs $ez,ey$. Associate
+$X$ with this A pair. Mark every A pair with at least one such
+association. In addition to the four bases, buy
+\[
+                   de,\ et,\ dt,\quad\text{one of }ez,ey.
+\]
+These payments include both default pairs at $i,j$ and both at
+$W,W'$. They pay for $X$ and allow us to activate one endpoint of
+the marked pair. Multiple requests associated with the same pair
+still use the same $de,et,dt$, since the marked pair determines
+$e$ as the common point of the representatives and $d,t$ as the
+two tips of the private rows. Each of $i,j$ has just this one
+pending B edge by Lemma~\ref{constrained}. Thus if $q$ requests
+are associated with this pair, four additional purchases suffice
+for $2q+2$ positions.
+
+At $W$ there is at most one pending B edge to any position
+having an A neighbor. Indeed, suppose there is such an edge
+with other endpoint $h$. Then
+\[
+                      U_h=zfr,\qquad P_h=zft,\qquad Z=ezr
+\]
+where $Z$ is the request. This is Mixed II at $W$ with its A
+neighbor $W'$, since $Z$ is not an A request. Thus $f,r$ are
+outside $d,e,t,y,z$. Also $f$ differs from $a,u$ by privacy of
+$P_h$ against $U_j$. Likewise $r$ differs from $a,u$. Otherwise
+the A neighbor of $h$, with representative $rtx$, would have to
+be $U_j$ by packing. Its private row would contain $t$, contrary
+to $P_j=aue$.
+
+If $r\ne b$, augment on $i,j,W,h$ with
+\[
+             bde,\ adt,\ aue,\ zft,\ Z^*,\qquad
+ Z^*=\begin{cases}
+    ezr & \text{if $Z$ has two owners},\\
+    zdr & \text{if $Z$ has three}.
+ \end{cases}
+\]
+The last row in the second case is forced in the pair $W,h$.
+This shows $r=b$, which determines $h$ by packing at $zb$.
+The same reasoning applies to $W'$.
+
+\subsection{Simultaneous choices}
+
+Activate freely wherever possible among the singles with no A
+neighbor. Use the default pair at the others without an A neighbor,
+with the accounting of Section~\ref{markedpairs} for associated
+requests. This pays for all special requests. It pays every pending
+B request with both endpoints outside A pairs. A pending B edge
+with one endpoint in an A pair cannot have a constrained other
+endpoint outside an A pair, by Lemma~\ref{constrained}.
+Thus it suffices to handle pending B edges between A pairs.
+
+Make a multigraph on the A pairs, adding one edge for each such
+pending B edge and retaining the endpoint used in each pair.
+There are no loops since the same edge cannot be of types A and B.
+In an unmarked pair with no common internal row, activate both
+endpoints. In any pair with all incidences at just one endpoint,
+activate that endpoint. In a pair with no incidences activate
+either endpoint. Every other pair has degree at most two, by
+Section~\ref{opposite} for the unmarked pairs and
+Section~\ref{markedpairs} for the marked ones. Remove the pairs
+already meeting all their incidences, with their incident edges.
+Orient the remaining paths and cycles with indegree at most one,
+and activate the endpoint of arrival in each pair, choosing
+either endpoint if there is no arrival.
+
+At least one endpoint of every A pair is active. Thus all A
+requests, including those also requested by B edges, are paid.
+We have also paid for all internal rows and pending requests
+at a total cost of at most two pairs per position on average.
+This proves Theorems~\ref{local} and~\ref{main} for $k=3$.
+\section{Restricted tests and savings}\label{savings}
+
+\paragraph{A local example.}
+Theorem~\ref{local} can apply even when no maximum packing meets
+the step condition of Theorem~\ref{main}. Fix $k-2$ common points
+and adjoin each of
+\[
+                             23,\quad 24,\quad 45,\quad 56 .
+\]
+The graph of contacts among these four rows is a path in that
+order. The first and last form a positive maximum packing with
+no triple of positions to test. Changing either of them to
+its private row leaves the other position empty. The only other
+maximum packings are the results of those two steps. The covering
+number is two, using the faces obtained by adding $2$ and $5$
+separately to the common points.
+
+More generally, Theorem~\ref{local} identifies a small witness
+whenever the covering bound fails and the initial packing is
+positive. In some connected triple of $G$ containing a single,
+two steps or fewer give an empty position while representatives
+outside that triple stay fixed. In particular these changes need
+not be sought across different components of $G$.
+
+\paragraph{Actual payments.}
+For $k\ge4$ the previous argument yields the following quantitative version.
+Compute all parameters below in the family remaining after the
+initial purchases on $D$. For a single position $i$, let $C_i$
+be its assigned directions and let $S_i$ be the points $b\in H_i$
+for which the internal row $U_i-b+e_i$ is present. We may omit
+an assigned direction used only for requests absent from the family.
+Then $c_i=|C_i|\le k-3$ and the actual cost is at most
+\[
+      p_i=1+c_i+\ceil{|S_i\sm C_i|/2}
+          \ \le\ k-1-\floor{(k-3-c_i)/2}.
+\]
+Indeed the remaining internal rows can be paired. This change
+preserves the base, internal and request payments credited in
+the proof. In particular for $k\ge5$ a large vertex with a B
+neighbor needs no assigned direction, by Lemma~\ref{pure}, and
+costs at most $\lceil(k+1)/2\rceil$.
+
+For the rich positions take the counts of~\cite[Section 8]{two}.
+Let $g$ count doubles paying $k-2$, $h$ distinct donors and $l$
+long books never selected as donors. Let $n_2,n_3$ count positions
+with exactly two and with at least three marks, respectively.
+The proof of Lemma~\ref{rich} gives $g\ge h$. Subtracting the
+costs there from $k-1$ gives
+\begin{align*}
+ \tau \le {} &(k-1)m+|D|-\sum_{i\text{ single}}(k-1-p_i)
+                   -(g-h)-(k-2)l\\
+              &-\big(\floor{(k-2)/2}-1\big)n_2
+               -\big(\floor{(k-1)/2}-1\big)n_3 .
+\end{align*}
+Here $m$ is the original packing number before removing $D$.
+In rank three the rich purchases still give a saving of $g-h+l$.
+Every marked pair associated with $q$ pending rows also saves
+$2q-2$ faces by the count in Section~\ref{markedpairs}.
+
+\clearpage
+\paragraph{Many associations in rank three.}
+The number $q$ in this last saving is unbounded. For $q\ge2$,
+take the five rows on the first line below, and $q$ copies of
+the second line. Use fresh $a,b,u$ for each copy and the same
+$d,e,t,y,z$ throughout.
+\[
+ \begin{array}{llllllll}
+    dez & tey & dzt & tyd & ezy \\
+    abd & aut & abe & aue & adt & bde & etu
+ \end{array}
+\]
+Take the first two representatives in each line. In a copy of
+the second line any packing of three contains $adt$ and at least
+one of $bde,etu$, by checking its three possible packings of
+size three. No four pack there. Thus at most one copy can give
+three, and then it leaves room for at most one row in the first
+line. Otherwise use the bound two on that line. This proves
+$\nu=2q+2$. In each line the third and fourth rows are exactly
+the private rows at the first and second positions. The graph
+$G$ consists of disjoint edges. The local hypothesis holds, though
+changing $abd$ to $abe$ and then $aut$ to $adt$ in one copy leaves
+$dez$ empty. The $q$ pending rows $adt$ are all associated with
+the same A pair.
+
+\begin{center}
+\begin{tikzpicture}[
+   position/.style={rounded corners=2pt,draw=MidnightBlue,
+                     text=MidnightBlue,thick,align=center,
+                     inner xsep=9pt,inner ysep=5pt},
+   contact/.style={thick,MidnightBlue},
+   shared/.style={thick,dashed,BurntOrange},
+   labeltext/.style={font=\small,fill=white,inner sep=3pt,align=center}]
+\node[position,fill=MidnightBlue!7] (w) at (-3.75,2.7)
+   {$W$\\$dez\longmapsto dzt$};
+\node[position,fill=MidnightBlue!7] (q) at (3.75,2.7)
+   {$W'$\\$tey\longmapsto tyd$};
+\node[position] (i) at (-3.75,-.3)
+   {$i$\\$abd\longmapsto abe$};
+\node[position] (j) at (3.75,-.3)
+   {$j$\\$aut\longmapsto aue$};
+\draw[contact] (w) -- node[labeltext] {A request $ezy$\\buy $ez$} (q);
+\draw[contact] (i) -- node[labeltext] {B request $adt$\\buy $dt$} (j);
+\draw[shared] (w) -- node[labeltext] {$bde$\\buy $de$} (i);
+\draw[shared] (q) -- node[labeltext] {$etu$\\buy $et$} (j);
+\end{tikzpicture}
+
+\small One association, showing the representative and private row
+at each position. The dashed lines indicate internal rows.
+The same four purchases work for all copies, in addition to the bases.
+\end{center}
+
+Here $\tau=2q+4$. Buy $ab,au$ in every copy plus $de,et,dt,ez$.
+For the lower bound, pairs using a fresh point in any one copy
+must cover its first four rows. This needs at least two such
+pairs, and if exactly two they must be $ab,au$. Also at least
+two pairs avoiding all fresh points are needed for the first
+line. In a cover of size at most $2q+3$ some copy would use
+exactly two pairs involving its fresh points. Its last three
+rows would then force $dt,de,et$. These miss $ezy$, giving
+at least four pairs avoiding all fresh points, a contradiction.
+
+\clearpage
+\section{Two steps versus two arbitrary changes}\label{example}
+
+We construct examples satisfying the step condition of
+Theorem~\ref{main}. In each of them every maximum packing admits
+a change of at most two representatives, possibly simultaneous,
+giving a maximum packing with an empty position.
+
+Take a set $H$ of $k-1$ points. For each $i\in H$ write
+$R_i=H-i$ and form a block of six rows by adding to $R_i$
+each of the pairs
+\[
+                          23,\ 56,\ 24,\ 45,\ 25,\ 36 .
+\]
+The symbols $2,5$ denote two points common to the blocks,
+both outside $H$. The symbols $3,4,6$ denote three fresh points
+specific to that block. Each block gives a five-cycle with a
+chord $25$. The only contacts across blocks are between their
+chord rows. In particular the contact graph is connected, and
+the intersection of the entire family is empty.
+
+The packing number is $2(k-1)$, attained by $23,56$ in every
+block. A packing takes at most two rows per block since the
+added pairs use only five points. The covering number is $3(k-1)$.
+A face covers at most two cycle edges in one block and cannot pay
+cycle edges of different blocks. Conversely add $2,5,3$ separately
+to each $R_i$ for a cover.
+
+The pair matchings of size two in one block have the following
+private lists, with the two positions in the indicated order.
+\[
+\begin{array}{c|cc}
+     \text{Matching}&\text{First}&\text{Second}\\ \hline
+     23,\ 56&24&45\\
+     23,\ 45&36&56\\
+     56,\ 24&36&23\\
+     24,\ 36&45,\ 25&56\\
+     45,\ 36&24,\ 25&23\\
+     25,\ 36&24,\ 45&\varnothing
+\end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[every node/.style={circle,draw=MidnightBlue,thick,fill=white,
+                                text=MidnightBlue,font=\small,minimum size=5.5mm}]
+\node (a) at (-4.65,.53) {$2$};
+\node (b) at (-3.75,1.67) {$3$};
+\node (c) at (-2.23,1.67) {$6$};
+\node (d) at (-1.33,.53) {$5$};
+\node (e) at (-2.99,-.48) {$4$};
+\draw[MidnightBlue,thick] (a)--(b)--(c)--(d)--(e)--(a);
+\draw[BurntOrange,very thick] (a)--(d);
+\end{scope}
+\begin{scope}[every node/.style={rounded corners=2pt,inner sep=3pt,draw=MidnightBlue,
+                                text=MidnightBlue,font=\small}]
+\node[fill=MidnightBlue,text=white] (A) at (.65,.57) {$23,56$};
+\node (B) at (2.35,1.67) {$23,45$};
+\node (C) at (2.35,-.48) {$56,24$};
+\node (D) at (4.3,-.48) {$24,36$};
+\node (E) at (4.3,1.67) {$45,36$};
+\node[draw=BurntOrange,fill=BurntOrange!15] (F) at (5.9,.57) {$25,36$};
+\draw[MidnightBlue,thick] (A)--(B)--(E)--(D)--(C)--(A);
+\draw[BurntOrange,thick] (E)--(F)--(D);
+\end{scope}
+\node[font=\small] at (-2.99,-1.21) {Pairs of one block};
+\node[font=\small] at (3.3,-1.21) {Single steps between maximum matchings};
+\end{tikzpicture}
+\end{center}
+
+From the first matching only the first five lines can occur
+in at most two steps. The packing has no chord at these stages,
+so all listed private rows are still private in the whole family.
+This verifies the hypothesis of Theorem~\ref{main}. Every maximum
+packing takes two rows in each block. If it contains a chord,
+there is an empty position already, by the last line. If it
+contains no chord, change any block to the last line. This uses
+at most two changes and gives a maximum packing with an empty
+position. Also, no maximum packing has two private rows per
+position.
+
+For $k\ge4$ the family consists of all $k$-sets having every face
+in its shadow, the union of its sets of faces. Each such $k$-set
+has at least $k-2$ points in $H$ because every face contains
+at least $k-3$ of them. It cannot contain all of $H$, as $H$
+itself is absent from the shadow. Write it as $R_i$ with a pair
+of outside points. If that pair is missing in block $i$, dropping
+each $j\in R_i$ shows that the same pair must occur in every
+block $j$. Only the chord occurs in two different blocks, and
+it also occurs in block $i$. This proves the assertion.
+
+For $k=3$ these blocks still separate the two conditions as
+arbitrary families. The triple $245$ of any block now has every
+pair in the shadow, while it is absent from the family. We prove
+that this last issue is unavoidable for separating examples
+in rank three.
+
+\begin{proposition}\label{induced}
+If $\F$ consists of all triangles in a graph, then at any fixed
+maximum packing $M$ the step condition of Theorem~\ref{main}
+is equivalent to positivity of all maximum packings $N$ with
+$|M\sm N|\le2$.
+\end{proposition}
+\begin{proof}
+Assume the step condition, the converse being immediate.
+It remains to consider a simultaneous change of two rows, with
+neither new row private in $M$. Thus both new rows touch both
+old ones. Using their four common neighbors and the requirement
+that the new rows avoid one another, write the old and new rows as
+\[
+              U=abc,\quad V=ade,\qquad X=abd,\quad Y=ace .
+\]
+
+Every private row at $U$ or $V$ touches exactly one of $X,Y$.
+Avoiding both would augment with them. Touching both while
+avoiding the other old row would give back the original row.
+We claim that some original private row touches $X$. Otherwise
+all touch $Y$. At $U$ they are $acx$ or $bce$, and at $V$
+they are $aey$ or $cde$, with $x,y$ outside the five displayed
+points. Any choice of one per side must give a contact, or we
+augment with $X$. This excludes mixing an ordinary choice $acx$
+or $aey$ with an exceptional one $bce$ or $cde$. Two ordinary
+choices require $x=y$. The pairs $ce,cx,ex$ now give the
+triangle $cex$, which avoids the entire original packing.
+Indeed $ce$ lies in $Y$ and the other two pairs lie in the two
+private rows. With two exceptional choices, the pairs in
+$U,X,cde$ give $bcd$, a private row at $U$ touching $X$.
+Both possibilities contradict our assumptions. By symmetry some
+original private row touches $Y$. This proves positivity of
+both new rows.
+
+Suppose an unchanged row $W$ has become empty. Every original
+private row there must touch $X$ or $Y$, necessarily by $bd$ or
+$ce$, respectively. Private rows of the two kinds cannot touch
+one another, so by symmetry all use $bd$. Insert an original
+private row at $U$ or $V$ that touches $Y$, then insert $X$ in
+place of the other old row. This takes two steps. The private
+row now required at $W$ must touch $Y$, since otherwise it
+would also serve in $N$.
+
+Thus $W$ shares a point with $Y$ and contains one of $b,d$.
+By avoidance of $U,V$, it is $bez$ or $dcz$. Interchanging
+$U,V$ and the labels $b,d$ and $c,e$ together, take $W=bez$.
+Its unique original private row is $Q=bdz$, since $bde$ touches
+$V$.
+
+The triangle $bce$ is present by the pairs in $U,W,Y$. For an
+ordinary private row $P=abx$ or $acx$ at $U$, with $x$ outside
+the original five points, the rows $bce,Q,P$ augment on $U,W$.
+Here $abz$ cannot be private at $U$ since it touches $W$, and
+$bce$ avoids every original representative outside $U,W$ by
+the sources of its three pairs. The only possible original
+private row at $U$ is therefore $bcd$, since $bce$ touches $W$.
+
+Changing $U$ to $bcd$ costs $W$ its private row $Q$. Of the four
+common neighbors of $U,W$ only $abz$ can now serve, since $abe$
+touches $V$ and both $bce,bcz$ touch $bcd$. Thus positivity
+forces $abz$. The pairs in $V,W,Q$
+also give $dez$. Now $abz,ace,bcd,dez$ augment on $U,V,W$,
+a contradiction.
+\end{proof}
+
+\clearpage
+\subsection{Separation with unbounded packing number and density}\label{extension}
+
+For $k\ge4$ even connected full simplex families without a common
+point can separate the two tests with $\nu$ and $|\F|/\nu$ both
+arbitrarily large.
+
+Put $r=k-2$, take $q\ge3k$ and use all $C=\binom qr$ subsets $A$
+of size $r$ in a set of $q$ points as cores. At all but one core
+$A_0$, take the same six rows as in the table, with $A$ in place
+of $R_i$. Only $2$ and $5$ are common outside points. At $A_0$
+take $A_0+2+5$ and the $L$ rows $A_0+2+x$ for $L\ge2$ distinct
+fresh points $x$. Call this last group the book. As before, call
+the row with outside pair $25$ at each core its chord.
+
+The only contacts between groups are between chords on cores differing
+in one point. This gives connectivity since replacing one core point
+at a time connects any two cores. No point lies in all rows.
+Every face contains $r$ or $r-1$ of the original
+$q$ points. A $k$-set with every face present must therefore
+contain exactly $r$ of them, by considering all its deletions.
+Write the
+$k$-set as $A$ with an outside pair. If that pair is missing at $A$,
+one of its points is specific to this core, by deleting the other
+outside point and using the resulting face. Deleting a core point
+would then require the missing pair at this very core. Thus the shadow realizes $\F$ exactly. We have
+\[
+   |\F|=6(C-1)+L+1,\qquad \nu=2(C-1)+1,\qquad \tau=3(C-1)+1 .
+\]
+Each ordinary group contributes at most two packed rows and needs
+at least three faces just for its five cycle rows. These faces
+serve no other group. The book contributes at most one packed
+row and is covered by one face. The bounds are attained by the
+earlier choices with a nonchord row of the book.
+
+Start with $23,56$ in every ordinary group and a nonchord in the
+book. Every maximum packing fills every group to capacity, so steps
+are internal to individual groups. Through two steps no ordinary
+group uses a chord. In each of the first five lines of the table
+each position has a nonchord replacement, and the book always
+has such a replacement. Hence Theorem~\ref{main} applies. In any
+maximum packing an ordinary chord already gives an empty position
+in its group. If there is none, select an ordinary core disjoint
+from $A_0$. Changing its matching to the last line of the table
+creates such an empty position even when the book uses its chord.
+Taking first $q$ and then $L$ large gives the two asserted growth
+properties.
+
+For comparison, count at a packed row each private replacement
+and each private square partner once. Such a partner allows the two
+packed rows to be replaced together by two avoiding rows each
+touching exactly that pair in the packing. If the count is at most
+two, both tests of~\cite[Theorem 1]{squares} are below threshold.
+The resulting charge is $k$, except that for even $k$ it may be
+lowered to $k-1$ at a row with at least two private replacements.
+All charges are at least one.
+
+At a nonchord in an ordinary group, no square can use a partner
+elsewhere. Both inserted rows must be in this group, and only
+one, its chord, could touch an outside partner. With a partner in
+the same group an outside insertion could not touch the nonchord
+either. Within the six-row graph the only square interchanges
+$23,56$ with $25,36$. Thus each packed nonchord there has count
+at most two by the table. At least one such nonchord per ordinary
+group has at most one private replacement. It costs $k$, while
+the second costs at least $k-1$ unless it is a chord. The number
+of packed chords is at most $\binom q{r-1}/r=C/(q-r+1)$ since
+their cores share no $(r-1)$-set. Even charging the book only
+one, the resulting bound exceeds $(k-1)\nu$ by at least
+\[
+                C-1-r\left(1+\frac C{q-r+1}\right)>0 ,
+\]
+since $q-r+1>2r$ and $C>2(r+1)$. This compares the tests on the whole family.
+
+\clearpage
+\section{Verification and provenance}
+
+In Lemmas~\ref{forms} and~\ref{marked} we test positivity both
+by counting extensions and by following actual private changes.
+The two C++ checks agree on all $521\,864$ local tests.
+The file \texttt{lean/TwoSteps.lean} additionally proves the
+reachability criterion for exactly two changes, for an abstract
+contact relation and saturated intermediate packings. A maximum
+packing is saturated because any avoiding row could be adjoined.
+
+We checked the comparisons of Sections~\ref{aux} and~\ref{foursets}
+against $41\,470$ assignments for the additional option, across
+ranks four through sixteen. The test of two simultaneous exchanges
+in rank six covers $5\,942$ assignments without reciprocity and
+$1\,852$ reciprocal ones. It tests the representatives, private
+rows and required avoidances from the two induced families.
+It does not assume that the given data can be realized in a larger
+family. Four reciprocal cases force the repair in which a B path
+uses its second choice. A separate control illustrates why we
+restrict the two centers in the argument. These checks supplement
+the proofs for unrestricted rank.
+
+The six-row blocks in Section~\ref{example} are verified by
+enumerating their matchings and replacements. For $4\le k\le10$
+the full checks also reconstruct the simplex family from all
+pairs of shadow faces whose union has size $k$. The rank-three
+checks in \texttt{checks/triangles.py} verify the example with
+many associations, an equal-tip case from
+Section~\ref{opposite}, and triangle closures in
+Proposition~\ref{induced}. An independent check of both finite
+lemmas builds graphs of packings and follows their edges directly.
+The files \texttt{checks/tables.py} and \texttt{checks/replay.py}
+give the same counts as the C++ tests. For Section~\ref{extension},
+\texttt{checks/unbounded.py} verifies the shadows in five examples
+and all states through two steps in the two rank-four examples.
+
+Run
+\texttt{bash -euo pipefail verify.sh} in the article directory.
+The README describes the requirements, controls and scope.
+
+Javi Lopez directed this research with extensive assistance from
+OpenAI Codex (GPT-6) in mathematical development, computation,
+verification and drafting. For earlier exchanges at distinct
+faces see Davis and contributors~\cite{davis}. The proof uses the earlier private-row
+coordinates and purchases of~\cite{two}, the orientation method
+there, and the rank-four local forms and known-row procedure
+of~\cite{positive}. The new arguments include the selection against
+all single options, the extension to arbitrary numbers of pairs,
+the two-step tests and direction assignments, and the rank-three
+payment and closure arguments.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erd\H{o}s Problems, problem 719}.
+\bibitem{er} P. Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H{o}s--Sauer problem}.
+12 December 2026.
+\bibitem{tuza} Zs. Tuza. A conjecture.
+\emph{Finite and Infinite Sets}, Eger 1981, Colloquia Mathematica
+Societatis J\'anos Bolyai \textbf{37}, North-Holland, 1984, p.~888.
+\bibitem{squares} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/tree/f36b631d433a1bae0d7265d34756a7a2cb063ee9/supplements/private-squares}{Private squares in packing and covering}.
+19 December 2026.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/tree/bd968a4027e6eaf0fdfc36650d9ea9bd08bc06fa}{Two private replacements in every rank}.
+18 December 2026.
+\bibitem{positive} J. Lopez.
+\href{https://github.com/Javilop/erdos-719/tree/59882ebc84394a590408de77368f2be0e862907a/supplements/positive-radius}{Positive and unique private replacements in packings of four-sets}.
+Research collection, supplement \texttt{positive-radius}.
+\end{thebibliography}
+\endgroup
+\end{document}
