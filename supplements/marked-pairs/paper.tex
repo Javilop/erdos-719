@@ -359,7 +359,7 @@ For distinct candidates $P,Q$, selection of $P$ changes the probability of $Q$ t
 \]
 
 \lab{Red edges}
-Designate a conflict as red whenever the two candidates have any owner in common, including their centres. Every nonzero excess is on such an edge. For a fixed owner the mass of candidates using it is at most $2kp/Y$, by the same count on its base faces. Each $P$ has at most seven owners. The plain red contribution is thus at most $14skp/Y$.
+Designate a conflict as red whenever the two candidates have any owner in common, including their centres. Every nonzero excess is on such an edge. For a fixed owner $v$, summing on its $k$ base faces gives $\sum_{Q\text{ using }v}\mu(Q)\le 2kp/Y$. Thus its plain contribution is $\sum_{Q\text{ using }v}\pi_Q/A\le 2skp/Y$. Each $P$ has at most seven owners, so its plain red contribution is at most $14skp/Y$.
 
 \secpage{13}{Excess from one shared group}
 Fix a selected $P$ and abbreviate $T=T_P$. For a different candidate $Q=(v;F,G)$ write $i_v(F)=|(N(F)\setminus\{v\})\cap T|$. Its conditional contribution before subtracting the plain part is

@@ -18,6 +18,8 @@ This is a partial result on [Erdős Problem 719](https://www.erdosproblems.com/7
 
 The argument bounds the number of conflicting pairs of exchanges and the triangles of conflicts with disjoint owners. Its graph inequality charges other triangles through a designated set of edges. Three different cost bounds apply to successive ranges of the weight still at risk.
 
+**20 December 2026.** Section 12 now distinguishes the total candidate mass at one owner, at most 2kp/Y, from its contribution after multiplying by s, at most 2skp/Y. The red-edge bound 14skp/Y, the certificates and the theorem are unchanged. This clarification follows a comment by the Erdős Problem a Day reviewers on the [original PDF](https://github.com/Javilop/erdos-719/blob/1d8622bdf05648b45ec4fdc3a14cf222511188e3/supplements/marked-pairs/paper.pdf).
+
 ## Verification
 
 Run this command in the article directory with Bash, GNU coreutils, diff and Python 3.10 or later. The checks use the Python standard library and need no network access.
