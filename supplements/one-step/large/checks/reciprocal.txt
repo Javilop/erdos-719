@@ -1,0 +1,5 @@
+rank 5 options 302 witnesses 4 extra contacts 6 A cases 2 exclusions 16
+rank 6 options 524 witnesses 4 extra contacts 9 A cases 3 exclusions 24
+rank 7 options 806 witnesses 4 extra contacts 12 A cases 4 exclusions 32
+rank 8 options 1148 witnesses 4 extra contacts 15 A cases 5 exclusions 40
+rank 9 options 1550 witnesses 4 extra contacts 18 A cases 6 exclusions 48

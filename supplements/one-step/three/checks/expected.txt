@@ -1,0 +1,40 @@
+S same 17 3 2 0
+S other 17 5 0 0
+S S 34 0 0 0
+S V2 34 9 0 0
+S V3 34 9 0 0
+V2 same 17 4 1 0
+V2 other 17 10 0 0
+V2 S 34 9 0 0
+V2 V2 34 12 0 2
+V2 V3 34 12 0 0
+V3 same 17 4 1 0
+V3 other 17 10 0 0
+V3 S 34 9 0 0
+V3 V2 34 12 0 0
+V3 V3 34 12 0 0
+opposite t0 excluded 0
+opposite u0 top 2 0ab 0au abt adu bdu btu
+opposite 0t equal 32 adt bdt
+opposite 0u excluded 0
+opposite 01 path 4 0bd 1ab abt adu
+variable 8 bez etz ewz / dez euz ewz
+opposite B path ('disjoint', 2) ('one', 19) ('options', 21)
+opposite B top ('one', 2) ('options', 16)
+constrained adt bez dtz
+constrained abt bez
+isolated 6 5 5 2
+donor ('disjoint', 6) ('double', 2) ('existing', 2) ('r=a', 1) ('r=b', 1) ('r=u', 2) ('triple', 12)
+opposite A ('DD', 4) ('TD', 4) ('TD exceptional', 1) ('TT', 3)
+triangles 035 036 045 046 123 124 125 126 135 136 145 146 235 236 245 246
+first failure, global/local ((0, 0), 36) ((1, 1), 12) ((2, 2), 2)
+first step 035 146 236 245 1 1 1 1
+first step 036 135 146 245 1 1 1 1
+first step 045 135 146 236 1 1 1 1
+first step 046 135 236 245 1 1 1 1
+representative 035 046 123 145 16 0
+representative 035 046 136 145 4 1
+representative 035 046 136 245 4 0
+representative 035 123 145 246 16 0
+representative 035 136 145 246 8 1
+representative 135 146 236 245 2 2

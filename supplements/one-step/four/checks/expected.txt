@@ -1,0 +1,39 @@
+Neighbors 60, pair forms 2, triple forms 14
+B 10
+A 10
+B star 1000
+B top 2
+Mixed I 16
+A triangle 2
+Mixed II 52
+Mixed III 52
+B shared color 32
+A shared direction 32
+B path 4
+Excluded forms 5
+Direct cross-checks 12832
+Owners 3, singles 0: 10973 raw, 0 failed, 0 forms, 0 designated
+Owners 3, singles 1: 3470 raw, 0 failed, 0 forms, 0 designated
+Owners 3, singles 2: 1291 raw, 6 failed, 4 forms, 4 designated
+Owners 4, singles 0: 1132704 raw, 0 failed, 0 forms, 0 designated
+Owners 4, singles 1: 305775 raw, 0 failed, 0 forms, 0 designated
+Owners 4, singles 2: 93231 raw, 426 failed, 114 forms, 103 designated
+Owners 4, singles 3: 31914 raw, 258 failed, 45 forms, 45 designated
+Designations 152, candidates 158, neighbor trials 59551, different directions 8929
+Overlaps 18256728, proper 4847666, preliminary survivors 35862
+Extra private rows 147461, accepted 1784, final survivors 0
+Control: weak test alone admits the conflicting overlap
+4 mixed {(False,): 7, (True,): 1}
+4 top {(False, False): 57, (False, True): 1, (True, False): 1, (True, True): 1}
+4 path {(False, False): 85, (False, True): 2, (True, True): 1}
+cases 156
+4 {'top-top': 208, 'path-top': 422, 'path-path': 1218, 'path-path collision': 4}
+Joint purchase 12 ordered stars, 18 rows checked per star
+Block: 10 maximum matchings, first failure counts (0, 6) (1, 3) (2, 1)
+Separation rank 4 rows 27 packing 9 cover 12
+Separation rank 5 rows 36 packing 12 cover 16
+Separation rank 6 rows 45 packing 15 cover 20
+Separation rank 7 rows 54 packing 18 cover 24
+Separation rank 8 rows 63 packing 21 cover 28
+Separation rank 9 rows 72 packing 24 cover 32
+Separation rank 10 rows 81 packing 27 cover 36

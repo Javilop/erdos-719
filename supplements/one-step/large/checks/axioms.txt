@@ -1,0 +1,5 @@
+'WideRepair.starting' depends on axioms: [propext, Quot.sound]
+'WideRepair.repaired' depends on axioms: [propext, Quot.sound]
+'WideRepair.alternate_gain' depends on axioms: [propext, Quot.sound]
+'WideRepair.after_loss' depends on axioms: [propext, Quot.sound]
+'WideRepair.controls' depends on axioms: [propext, Quot.sound]

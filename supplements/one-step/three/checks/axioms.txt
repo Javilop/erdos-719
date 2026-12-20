@@ -1,0 +1,5 @@
+'OnePrivateStep.family' depends on axioms: [propext]
+'OnePrivateStep.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePrivateStep.upper' depends on axioms: [propext, Quot.sound]
+'OnePrivateStep.count' depends on axioms: [propext, Quot.sound]
+'OnePrivateStep.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
