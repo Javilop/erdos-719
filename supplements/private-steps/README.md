@@ -106,6 +106,10 @@ relation and saturated intermediate states. It also proves the one-step
 criterion. The expected axiom dependencies are [recorded separately](checks/axioms.txt).
 The main covering theorem uses the mathematical proof in the paper.
 
+The separate [Lean 4.36 proof and checks](formal-directions/README.md) formalize the payment and exchange with assigned directions, a pooled payment criterion, and a covering theorem for distinct added points in ranks at least five. The two-step hypothesis does not imply the stricter individual direction budget in rank three. Section 10 uses pooled payments. The full selection and low-rank arguments remain in the paper.
+
+Use a clean checkout for the manifest checks. Run any Lean builds in a separate copy to keep generated files outside the checked tree.
+
 To typeset the article, copy paper.tex into a temporary directory
 and run pdflatex -halt-on-error paper.tex there three times with
 TeX Live. The date and PDF metadata can affect the binary output.
@@ -117,5 +121,6 @@ OpenAI Codex (GPT-6) in mathematical development, computation,
 verification and drafting.
 
 The [article licence](LICENSE-article.md) covers the text.
-The [MIT licence](LICENSE) covers the code, including adaptations
+Code in [formal-directions](formal-directions/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
+The [MIT licence](LICENSE) covers the remaining code, including adaptations
 of the positive-radius tests by Javi Lopez.
