@@ -1,5 +1,7 @@
 # The local label condition for unequal tips
 
+For a Lean proof from the set definitions, see [StarSwaps](../formal-local/StarSwaps.lean) and [the transfer back to the full family](../formal-local/StarRestriction.lean). The [supplement](../formal-local/) also explains the resulting covering bounds and their hypotheses.
+
 This handwritten argument checks the condition used by typeA in the [formal proof](PrivateDirections.lean). It gives a direct verification for one of the excluded configurations in the table of Section 5.
 
 Fix k ≥ 4. Consider three single positions in the original maximum packing, one at the centre and two neighbours. Their sole private rows touch the central private row at the two indicated edges. Assume the three positions satisfy the local two-step hypothesis of the [article](../paper.pdf). Freeze the remaining packed rows and restrict attention to rows avoiding those frozen rows.

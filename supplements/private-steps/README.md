@@ -108,6 +108,8 @@ The main covering theorem uses the mathematical proof in the paper.
 
 The separate [Lean 4.36 proof and checks](formal-directions/README.md) formalize the payment and exchange with assigned directions, a pooled payment criterion, and a covering theorem for distinct added points in ranks at least five. The two-step hypothesis does not imply the stricter individual direction budget in rank three. Section 10 uses pooled payments. The full selection and low-rank arguments remain in the paper.
 
+The [local change supplement](formal-local/) proves the unequal-tip argument of Section 5 from the two-step tests. It gives covers with exceptions in rank three when the chosen private rows have unequal tips at every relevant contact. In ranks at least five it allows deletion of positions with few directions before applying the local tests to the remaining singles. The [scope table](formal-local/README.md#scope) lists the hypotheses. These proofs cover specific subcases of the article.
+
 Use a clean checkout for the manifest checks. Run any Lean builds in a separate copy to keep generated files outside the checked tree.
 
 To typeset the article, copy paper.tex into a temporary directory
@@ -121,6 +123,6 @@ OpenAI Codex (GPT-6) in mathematical development, computation,
 verification and drafting.
 
 The [article licence](LICENSE-article.md) covers the text.
-Code in [formal-directions](formal-directions/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
+Code in [formal-directions](formal-directions/) and [formal-local](formal-local/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
 The [MIT licence](LICENSE) covers the remaining code, including adaptations
 of the positive-radius tests by Javi Lopez.

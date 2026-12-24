@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'supplements/private-steps/formal-directions/**'
+      - 'supplements/private-steps/formal-local/**'
       - '.github/workflows/directions.yml'
 permissions:
   contents: read
@@ -30,9 +31,24 @@ jobs:
           mkdir -p logs
           lake build 2>&1 | tee logs/build.txt
           bash ci/check.sh
+      - name: Check the local tests and cover statements
+        working-directory: supplements/private-steps/formal-local
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          cmp PrivateDirections.lean ../formal-directions/PrivateDirections.lean
+          python3 -B smoke.py
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get Mathlib.Combinatorics.Hall.Finite Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Union
+          mkdir -p logs
+          lake build 2>&1 | tee logs/build.txt
+          lake env python3 -B verify.py 2>&1 | tee logs/verify.txt
+          lake env leanchecker -v --fresh PeelCover 2>&1 | tee logs/replay.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: lean-directions
-          path: supplements/private-steps/formal-directions/logs/*.txt
+          path: |
+            supplements/private-steps/formal-directions/logs/*.txt
+            supplements/private-steps/formal-local/logs/*.txt
           if-no-files-found: warn

@@ -33,7 +33,7 @@ Sections 2 and 5 give the individual purchases and the request geometry. To appl
 
 The individual budget in cover is sufficient, but two-step positivity alone need not imply it. In a rank-three block from Section 12, append the point 0 to each of 23, 56, 24, 45, 25 and 36. Of the six maximum packings only 23, 56 stays positive through two steps. The private rows 24, 45 touch, and the directions 2 and 5 do not fit the zero individual budget. Sections 10 and 12 allow the pooled payment 02, 05 and 03. The second test below checks both endpoint choices.
 
-[The short local argument](two-step.md) supplies the local distinctness condition at singles for the unequal-tip part of Section 5. This argument and the treatment of same-tip collisions are outside the formal proof. Neither the finite enumeration nor the two full covering theorems of the article are claimed to be formalized here.
+[The short local argument](two-step.md) supplies the local distinctness condition at singles for the unequal-tip part of Section 5. The [new local supplement](../formal-local/) formalizes this argument. The general treatment of same-tip collisions is still outside the formal proof. Neither the finite enumeration nor the two full covering theorems of the article are claimed to be formalized here.
 
 ## Reproduction
 
