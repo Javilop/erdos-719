@@ -2,7 +2,7 @@
 
 Javi Lopez · 20 December 2026
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite checks](checks/verify.cpp) · [Erdős 719 collection](https://github.com/Javilop/erdos-719)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite checks](checks/verify.cpp) · [Lean proof of Theorem 1 and Corollaries 3–4](../private-steps/formal-four/) · [Lean proof of Theorem 2, equality and decomposition](formal-unique/) · [Erdős 719 collection](https://github.com/Javilop/erdos-719)
 
 A packing consists of four-sets sharing no triples with one another. Let ν be its maximum size and τ the minimum number of triples covering the four-sets. A private replacement of a packed row is a four-set outside the packing touching just that row in a triple.
 
@@ -33,7 +33,7 @@ This additionally uses pdfLaTeX with the packages listed in the source, plus pdf
 
 ## What the proof checks
 
-All calculations use exact row sets represented by integer masks. The software supplies finite parts of the proofs. The general reductions and the random ordering argument are in the article.
+All calculations use exact row sets represented by integer masks. The C++ programs supply finite parts of the written proofs. The two general bounds now also have Lean proofs with their own checked certificates.
 
 - [rows.hpp](checks/rows.hpp) tests local families by counting all extensions of packings one short of maximum size. Every possible additional row has at least two owners.
 - [tables.hpp](checks/tables.hpp) tests two ordered private positions and every configuration of a center with two neighbors. It calculates every inclusion-minimal list of forced additional rows. The last three lines of the table are admitted only by the radius two test.
@@ -54,7 +54,11 @@ The file [Sharp.lean](lean/Sharp.lean) uses Lean 4.34.1 and the Standard Library
 lean -j1 lean/Sharp.lean
 ~~~
 
-These formal checks concern the two examples of equality. The two general theorems use the written proofs and the C++ checks.
+## Lean proofs of the general bounds
+
+The [rank-four extension](../private-steps/formal-four/) proves Theorem 1 and Corollaries 3–4. The [unique-replacement extension](formal-unique/) proves Theorem 2, including both equality examples, arbitrarily many disjoint copies and the triple-system applications of both theorems. Its [proof guide](formal-unique/GUIDE.md) covers the local case splits, simultaneous choices and averaging over one common order. The [expanded statements](formal-unique/UniqueAudit.lean) give the exact hypotheses.
+
+Both extensions use Lean 4.36.0 and the same pinned mathlib revision. They have separate workflows for [positive radius two](../../.github/workflows/four.yml) and [universal uniqueness](../../.github/workflows/unique.yml). The original Standard Library example proofs above remain available. The formalized results are conditional on the specified replacement properties.
 
 ## Attribution and licensing
 
