@@ -2,7 +2,7 @@
 
 Javi Lopez · 20 December 2026
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite checks](checks/verify.cpp) · [Lean proof of Theorem 1 and Corollaries 3–4](../private-steps/formal-four/) · [Lean proof of Theorem 2, equality and decomposition](formal-unique/) · [Erdős 719 collection](https://github.com/Javilop/erdos-719)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite checks](checks/verify.cpp) · [Lean proof of Theorem 1 and Corollaries 3–4](../private-steps/formal-four/) · [Lean proof of Theorem 2, equality and decomposition](formal-unique/) · [Local sharp bound](formal-six/) · [Erdős 719 collection](https://github.com/Javilop/erdos-719)
 
 A packing consists of four-sets sharing no triples with one another. Let ν be its maximum size and τ the minimum number of triples covering the four-sets. A private replacement of a packed row is a four-set outside the packing touching just that row in a triple.
 
@@ -59,6 +59,10 @@ lean -j1 lean/Sharp.lean
 The [rank-four extension](../private-steps/formal-four/) proves Theorem 1 and Corollaries 3–4. The [unique-replacement extension](formal-unique/) proves Theorem 2, including both equality examples, arbitrarily many disjoint copies and the triple-system applications of both theorems. Its [proof guide](formal-unique/GUIDE.md) covers the local case splits, simultaneous choices and averaging over one common order. The [expanded statements](formal-unique/UniqueAudit.lean) give the exact hypotheses.
 
 Both extensions use Lean 4.36.0 and the same pinned mathlib revision. They have separate workflows for [positive radius two](../../.github/workflows/four.yml) and [universal uniqueness](../../.github/workflows/unique.yml). The original Standard Library example proofs above remain available. The formalized results are conditional on the specified replacement properties.
+
+## A local strengthening of Theorem 2
+
+The [radius-six supplement](formal-six/) proves the sharp cover bound under a weaker condition. Fix a maximum packing. Among equally large packings obtained by changing at most six rows, require unique replacements everywhere and no increase in the number of touching pairs of private replacements. The [proof](formal-six/GUIDE.md) also gives a family of all tetrahedra on twice the packing size in vertices that separates the two hypotheses. See the [expanded statements](formal-six/RadiusAudit.lean) and [separate workflow](../../.github/workflows/six.yml).
 
 ## Attribution and licensing
 
