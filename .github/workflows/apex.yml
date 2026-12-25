@@ -1,0 +1,74 @@
+name: Check the direct triple reduction and forest corollaries
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'supplements/forest-covers/**'
+      - 'supplements/single-positions/formal-positions/**'
+      - '.github/workflows/apex.yml'
+permissions:
+  contents: read
+
+jobs:
+  apex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Javilop/erdos-719-representatives
+          ref: dd2e7332b645d5fe838b8aece04b0dbb34fa1b85
+          path: .representatives
+          persist-credentials: false
+      - name: Pin both revisions, paper and sources
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          git -C .representatives rev-parse HEAD | tee results/representatives.txt
+          grep -Fxq dd2e7332b645d5fe838b8aece04b0dbb34fa1b85 results/representatives.txt
+          cd supplements/forest-covers
+          sha256sum --check SHA256SUMS | tee "$GITHUB_WORKSPACE/results/hashes.txt"
+          cd formal-apex
+          sha256sum --check SHA256SUMS
+          sha256sum --check inputs.sha256 | tee "$GITHUB_WORKSPACE/results/inputs.txt"
+      - name: Check the explicit local constructions and their negative controls
+        working-directory: supplements/forest-covers/formal-apex
+        run: |
+          set -euo pipefail
+          python3 -B -O witnesses.py | tee "$GITHUB_WORKSPACE/results/witnesses.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Install the pinned Lean release
+        working-directory: .representatives
+        run: bash formal/ci/install-lean.sh
+      - name: Get the pinned dependencies
+        working-directory: .representatives/formal
+        run: |
+          set -euo pipefail
+          lean --version | tee "$GITHUB_WORKSPACE/results/version.txt"
+          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic \
+            Mathlib.Algebra.Order.BigOperators.Group.Finset \
+            Mathlib.Data.Finset.Card Mathlib.Data.Finset.Powerset \
+            Mathlib.Data.Finset.Union Mathlib.Data.Fintype.Fin \
+            Mathlib.Data.Nat.Choose.Bounds Mathlib.Algebra.Order.Archimedean.Real.Basic \
+            Mathlib.Combinatorics.Hall.Finite Mathlib.Data.Finset.Max \
+            Mathlib.Data.Fintype.Prod Mathlib.Tactic.Linarith
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+      - name: Compile the proofs, audit axioms and mutations, replay in a fresh kernel
+        working-directory: .representatives/formal
+        run: |
+          set -euo pipefail
+          lake env python3 -B -u ../../supplements/forest-covers/formal-apex/verify.py --fresh 2>&1 | tee "$GITHUB_WORKSPACE/results/apex.txt"
+          grep -E '^Checking [0-9]+ modules|^All [0-9]+|^Fresh replay' "$GITHUB_WORKSPACE/results/apex.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: direct-forest-reduction
+          path: results
+          if-no-files-found: warn

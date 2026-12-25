@@ -2,7 +2,7 @@
 
 Javi Lopez · 19 December 2026
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean proof of Corollary 10](formal-component/) · [Finite checks](checks/) · [Certificate](checks/tables.txt) · [Lean sources](lean/) · [Collection](https://github.com/Javilop/erdos-719) · [Original problem](https://users.renyi.hu/~p_erdos/1981-16.pdf#page=8)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Direct Lean proof of Theorem 1](formal-apex/) · [Lean proof of Corollary 10](formal-component/) · [Finite checks](checks/) · [Certificate](checks/tables.txt) · [Lean sources](lean/) · [Collection](https://github.com/Javilop/erdos-719) · [Original problem](https://users.renyi.hu/~p_erdos/1981-16.pdf#page=8)
 
 ## Results
 
@@ -17,11 +17,17 @@ In a finite family of k-sets, call a member a row and a (k − 1)-set a label. R
 
 The forest hypothesis is a sufficient condition. The general covering inequalities and the full decomposition problem remain outside the scope of the proof.
 
+## Direct proof of the triple reduction in Lean
+
+The [direct proof](formal-apex/) establishes Theorem 1 from the original hypotheses on the family and the covering forest. It derives the two leaf-link types, handles interacting leaves by explicit matchings and replaces the numerical induction with one matching on an enlarged forest. It proves the covering inequality for triples, Corollaries 2, 8 and 9 and the ordered link test in higher ranks. These results also give Erdős–Sauer partitions when the corresponding tests hold on the complete sets of the input.
+
+See the [expanded theorem](formal-apex/ApexAudit.lean#L22-L29), [mathematical argument](formal-apex/ARGUMENT.md), [Lean proof guide](formal-apex/GUIDE.md) and [workflow](../../.github/workflows/apex.yml). The proof uses no numerical tables. The paper and the programs for its original proof are preserved below.
+
 ## Component bound and forest selection in Lean
 
-The [Lean 4.36.0 supplement](formal-component/) proves Corollary 10 by changing two packed rows at a time while preserving their marked pairs. It also proves Lemma 7, constructs the forests in Corollaries 8 and 9, and verifies the link lifting and decomposition arguments of Section 18. The general deductions in Corollaries 2, 8 and 9 and the ordered test take the triple reduction of Theorem 1 as an explicit premise. Corollary 10 and its application to tetrahedra need no such premise.
+The [Lean 4.36.0 supplement](formal-component/) proves Corollary 10 by changing two packed rows at a time while preserving their marked pairs. It also proves Lemma 7, constructs the forests in Corollaries 8 and 9, and verifies the link lifting and decomposition arguments of Section 18. Its modules isolate the triple reduction as a premise for Corollaries 2, 8 and 9 and the ordered test. The direct proof above supplies this premise. Corollary 10 and its application to tetrahedra need no such premise.
 
-See the [statements](formal-component/ComponentAudit.lean), [proof guide](formal-component/GUIDE.md) and [separate workflow](../../.github/workflows/component.yml). The guide describes the link to the original table semantics and the steps remaining for a Lean proof of Theorem 1.
+See the [statements](formal-component/ComponentAudit.lean), [proof guide](formal-component/GUIDE.md) and [separate workflow](../../.github/workflows/component.yml). That guide records the scope of the earlier development and its link to the original table semantics.
 
 ## Earlier finite verification
 
@@ -52,14 +58,14 @@ The temporary strategy file has one header per piece giving its key and number o
 
 ## Earlier Lean checks and optional PDF build
 
-The original checks below use Lean 4.34.1 with the Standard Library. Both files also compile unchanged in the new Lean 4.36.0 workflow.
+The original checks below use Lean 4.34.1 with the Standard Library. Both files also compile unchanged in the Lean 4.36.0 component workflow.
 
 ```sh
 lean -j1 lean/Tables.lean
 lean -j1 lean/Turns.lean
 ```
 
-[Tables.lean](lean/Tables.lean) treats an arbitrary incidence relation on rows and labels. It proves the semantic rules for weakening table entries, changing grants and capacities, joining pieces and finishing a reduction when all possible outside contacts are accounted for. Its [report](lean/Tables.txt) lists only standard axioms. [Turns.lean](lean/Turns.lean) checks the two turn constructions and the long-path terminal restriction by kernel evaluation. Its [report](lean/Turns.txt) lists no axiom dependencies. The structural analysis of the triple families in Theorem 1 remains a written proof. The larger finite steps use the Python and C++ programs above.
+[Tables.lean](lean/Tables.lean) treats an arbitrary incidence relation on rows and labels. It proves the semantic rules for weakening table entries, changing grants and capacities, joining pieces and finishing a reduction when all possible outside contacts are accounted for. Its [report](lean/Tables.txt) lists only standard axioms. [Turns.lean](lean/Turns.lean) checks the two turn constructions and the long-path terminal restriction by kernel evaluation. Its [report](lean/Turns.txt) lists no axiom dependencies. The direct proof now includes the structural analysis of the triple families in Lean. The larger finite steps of the original proof use the Python and C++ programs above.
 
 For the PDF use a TeX installation including Latin Modern, TikZ and the other packages listed in [paper.tex](paper.tex). Run the following command twice. Compilation may change the PDF bytes.
 
