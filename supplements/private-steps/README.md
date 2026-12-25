@@ -110,7 +110,11 @@ added points. The [statements](formal-closure/Statements.lean) give the
 hypotheses and cover bounds using finite sets and cardinalities. The
 [proof guide](formal-closure/GUIDE.md) maps the selection argument,
 the finite certificates and the rank-three assignment to Lean.
-The separate rank-four argument is in Section 9 of the article.
+The [rank-four extension](formal-four/) verifies Section 9 and combines
+the results into [Theorems 1 and 2 for every k ≥ 3](formal-four/AllRanks.lean).
+It also proves [Theorem 1](formal-four/PositiveRadius.lean),
+[Corollary 3](formal-four/PositiveRadius.lean) and [Corollary 4](formal-four/BadSets.lean) of the
+[positive-radius paper](../positive-radius/paper.tex).
 
 The separate [Lean 4.36 proof and checks](formal-directions/README.md) formalize the payment and exchange with assigned directions, a pooled payment criterion, and a covering theorem for distinct added points in ranks at least five. The two-step hypothesis does not imply the stricter individual direction budget in rank three. Section 10 uses pooled payments.
 
@@ -129,6 +133,6 @@ OpenAI Codex (GPT-6) in mathematical development, computation,
 verification and drafting.
 
 The [article licence](LICENSE-article.md) covers the text.
-Code in [formal-directions](formal-directions/), [formal-local](formal-local/) and [formal-closure](formal-closure/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
+Code in [formal-directions](formal-directions/), [formal-local](formal-local/), [formal-closure](formal-closure/) and [formal-four](formal-four/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
 The [MIT licence](LICENSE) covers the remaining code, including adaptations
 of the positive-radius tests by Javi Lopez.

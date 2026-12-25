@@ -1,0 +1,62 @@
+name: Check all private-step ranks and positive radius two
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'supplements/private-steps/formal-four/**'
+      - 'supplements/private-steps/formal-closure/**'
+      - 'supplements/positive-radius/paper.*'
+      - 'supplements/private-steps/formal-local/**'
+      - 'supplements/private-steps/formal-directions/ci/install-lean.sh'
+      - 'supplements/private-steps/paper.*'
+      - '.github/workflows/four.yml'
+permissions:
+  contents: read
+
+jobs:
+  four:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Pin the paper and the source tree
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          cd supplements/private-steps
+          sha256sum --check SHA256SUMS
+          cd formal-four
+          sha256sum --check SHA256SUMS
+          sha256sum --check inputs.sha256
+      - run: bash supplements/private-steps/formal-directions/ci/install-lean.sh
+      - name: Get the pinned dependencies
+        working-directory: supplements/private-steps/formal-local
+        run: |
+          set -euo pipefail
+          lean --version | tee "$GITHUB_WORKSPACE/results/version.txt"
+          lake exe cache get Mathlib.Combinatorics.Hall.Finite \
+            Mathlib.Algebra.BigOperators.Group.Finset.Basic \
+            Mathlib.Algebra.Order.BigOperators.Group.Finset \
+            Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max \
+            Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Union \
+            Mathlib.Data.Nat.BitIndices
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+      - name: Compile the statements, inspect the axioms, test mutations and replay
+        working-directory: supplements/private-steps/formal-local
+        run: |
+          set -euo pipefail
+          lake env python3 -u -B ../formal-four/verify.py --fresh 2>&1 | tee "$GITHUB_WORKSPACE/results/four.txt"
+          tail -n 4 "$GITHUB_WORKSPACE/results/four.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-rank-four
+          path: results
+          if-no-files-found: warn
