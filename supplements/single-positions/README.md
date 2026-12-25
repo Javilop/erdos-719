@@ -2,7 +2,7 @@
 
 Javi Lopez · 19 December 2026
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [Lean intervals](lean/Intervals.lean) · [Lean witnesses](lean/LocalTable.lean) · [Collection](https://github.com/Javilop/erdos-719) · [Erdős and Sauer, original problem](https://users.renyi.hu/~p_erdos/1981-16.pdf#page=8)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean proof](formal-positions/) · [Finite checks](checks/verify.py) · [Lean intervals](lean/Intervals.lean) · [Lean witnesses](lean/LocalTable.lean) · [Collection](https://github.com/Javilop/erdos-719) · [Erdős and Sauer, original problem](https://users.renyi.hu/~p_erdos/1981-16.pdf#page=8)
 
 ## Results
 
@@ -21,7 +21,11 @@ Section 9 gives a connected family of unbounded packing size and triple multipli
 
 The written proofs are self-contained. Sections 6–7 adapt the earlier list and payment argument to the new assignments. They include the classifications, four-row insertion, simultaneous payments, and a direct accounting for two possible uses of one additional pair.
 
-## Verification
+## Lean proof of the main results
+
+The [Lean 4.36.0 supplement](formal-positions/) proves Theorems 1–4, Lemma 5 and Theorem 6 starting from the actual rows. It includes a proof of the four-single threshold without the incidence table, minimally obstructed examples on every even number of rows from six onwards, and an extension of the deletion formula to cycles. It also proves both sufficient conditions of Section 9 and the rank-three application in Section 10. See the [statements](formal-positions/PositionAudit.lean), [proof guide](formal-positions/GUIDE.md) and [separate workflow](../../.github/workflows/positions.yml).
+
+## Earlier finite verification
 
 Run the following command from this directory. The script also works when called by path from another working directory. It needs Bash, Python 3.10 or later and the standard diff utility.
 
@@ -40,7 +44,7 @@ The checks cover the following statements.
 - The program enumerates the seven additional pairs in Section 7.2 and the two form I alternatives, checks the payment covering two different uses and tests the grouped payments of Section 7.1 on every possible class of common triples.
 - Twelve negative controls change the incidence types, a representative, the Lean table comparison, the expansion construction, the chain example, the cycle change, the interval cost, the separation example, the expected witness result, the additional pairs, the mixed payment and the grouped payments. Each must fail its intended check.
 
-## Optional Lean and PDF builds
+## Earlier Lean checks and optional PDF build
 
 With Lean 4.34.1 the following commands need only the Standard Library.
 
