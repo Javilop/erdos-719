@@ -2,7 +2,7 @@
 
 Javi Lopez · 19 December 2026
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/) · [Certificate](checks/tables.txt) · [Lean sources](lean/) · [Collection](https://github.com/Javilop/erdos-719) · [Original problem](https://users.renyi.hu/~p_erdos/1981-16.pdf#page=8)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean proof of Corollary 10](formal-component/) · [Finite checks](checks/) · [Certificate](checks/tables.txt) · [Lean sources](lean/) · [Collection](https://github.com/Javilop/erdos-719) · [Original problem](https://users.renyi.hu/~p_erdos/1981-16.pdf#page=8)
 
 ## Results
 
@@ -17,7 +17,13 @@ In a finite family of k-sets, call a member a row and a (k − 1)-set a label. R
 
 The forest hypothesis is a sufficient condition. The general covering inequalities and the full decomposition problem remain outside the scope of the proof.
 
-## Verification
+## Component bound and forest selection in Lean
+
+The [Lean 4.36.0 supplement](formal-component/) proves Corollary 10 by changing two packed rows at a time while preserving their marked pairs. It also proves Lemma 7, constructs the forests in Corollaries 8 and 9, and verifies the link lifting and decomposition arguments of Section 18. The general deductions in Corollaries 2, 8 and 9 and the ordered test take the triple reduction of Theorem 1 as an explicit premise. Corollary 10 and its application to tetrahedra need no such premise.
+
+See the [statements](formal-component/ComponentAudit.lean), [proof guide](formal-component/GUIDE.md) and [separate workflow](../../.github/workflows/component.yml). The guide describes the link to the original table semantics and the steps remaining for a Lean proof of Theorem 1.
+
+## Earlier finite verification
 
 Run the following command from this directory. The script can also be invoked by path from another working directory. It requires Bash, Python 3.10 or later with the standard library, a C++17 compiler (g++ by default, configurable through CXX), mktemp and diff.
 
@@ -44,16 +50,16 @@ The global labels are (ya, yc) and the root labels are (yu, au). For either pair
 
 The temporary strategy file has one header per piece giving its key and number of strategies. Each strategy lists the masks of required payments and occupied labels, followed by twice the packed size less the number of payments away from the boundary. The masks have two bits per coordinate, from lowest to highest in the order global, output root, first child, second child. Absent coordinates use zero. For short paths the first digit selects the missing pair, if any, and the second selects the optional triples along the two path edges. The long paths use the order in Section 16. In marked pieces the last three digits indicate the presence of x'ay, yzt and yzr.
 
-## Optional Lean and PDF builds
+## Earlier Lean checks and optional PDF build
 
-The Lean checks use Lean 4.34.1 with the Standard Library.
+The original checks below use Lean 4.34.1 with the Standard Library. Both files also compile unchanged in the new Lean 4.36.0 workflow.
 
 ```sh
 lean -j1 lean/Tables.lean
 lean -j1 lean/Turns.lean
 ```
 
-[Tables.lean](lean/Tables.lean) treats an arbitrary incidence relation on rows and labels. It proves the semantic rules for weakening table entries, changing grants and capacities, joining pieces and finishing a reduction when all possible outside contacts are accounted for. Its [report](lean/Tables.txt) lists only standard axioms. [Turns.lean](lean/Turns.lean) checks the two turn constructions and the long-path terminal restriction by kernel evaluation. Its [report](lean/Turns.txt) lists no axiom dependencies. The structural arguments and passage to four-sets are written proofs. The larger finite steps use the Python and C++ programs above.
+[Tables.lean](lean/Tables.lean) treats an arbitrary incidence relation on rows and labels. It proves the semantic rules for weakening table entries, changing grants and capacities, joining pieces and finishing a reduction when all possible outside contacts are accounted for. Its [report](lean/Tables.txt) lists only standard axioms. [Turns.lean](lean/Turns.lean) checks the two turn constructions and the long-path terminal restriction by kernel evaluation. Its [report](lean/Turns.txt) lists no axiom dependencies. The structural analysis of the triple families in Theorem 1 remains a written proof. The larger finite steps use the Python and C++ programs above.
 
 For the PDF use a TeX installation including Latin Modern, TikZ and the other packages listed in [paper.tex](paper.tex). Run the following command twice. Compilation may change the PDF bytes.
 
