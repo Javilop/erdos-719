@@ -1,0 +1,16 @@
+07d8486e9f7ca69333b155503efe91343ba203d580066f11a2e11cf945fcbc5d  ../formal-directions/ci/install-lean.sh
+0039bbdff7356391a263a2d4ec2a3d49f2bf73704843df31a0bfdfae4ed39377  ../formal-local/PeelCover.lean
+60c4884a5825bae035d084ce521a3f0fcb346f1fed1c194f033d227b4ad30410  ../formal-local/PrivateDirections.lean
+ec5af9ccadb12ffa741136b4ac5cfa605314a0d85fc19512de5e1cddae980fd9  ../formal-local/StarCounts.lean
+508ce45bc964af45d9a676493aa4e97d85ccfe125bd1b391fec71101961880b2  ../formal-local/StarCover.lean
+c68ca00ea1997f03b95c160252c04cc046a76ac81f363eb686011aa7c44bbae2  ../formal-local/StarGeometry.lean
+2acd4dcf42ac1454cfe945fc2a006662a98013a043114539b3367616aa3ae605  ../formal-local/StarRestriction.lean
+d7367289c5c8cc7fa268d8d73ed58939ebe9d4680cc1190da6cd6ff94e6f79e3  ../formal-local/StarSwaps.lean
+3ed12043adef4f0d29c3f719e3241bd8ced13a2dc26e30f99adc129e66062417  ../formal-local/TripleCover.lean
+caa4bb24671679283b6b62ccb3e7c4c107a8203b9803349e97b53a0cd245e826  ../formal-local/TripleEdges.lean
+9054592304f289d335908fe82b83f1288f164f129f874bf67702beb1b5c9786d  ../formal-local/TriplePayments.lean
+359876df18f557cebd1bd7a28d5fd206eba04c1a8271bef8dd2fde726904dd08  ../formal-local/lake-manifest.json
+397dc5c608d05b636d26b8da10852bccdd68f6938455d4b504bcfee14ae46eca  ../formal-local/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ../formal-local/lean-toolchain
+ba4fb266acfadddd0c3061497f895be7eff6aff8c365a6902e8242252a585929  ../paper.pdf
+983c0d793d80d930ef2b1ef083498c67fde964fec84bfd566ada36a1d103de8c  ../paper.tex

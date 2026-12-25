@@ -104,9 +104,15 @@ For an additional verification with Lean 4.34.1 on the path, run
 for two simultaneous changes used in Lemma 9, for an abstract contact
 relation and saturated intermediate states. It also proves the one-step
 criterion. The expected axiom dependencies are [recorded separately](checks/axioms.txt).
-The main covering theorem uses the mathematical proof in the paper.
+The [Lean 4.36 proof of Theorems 1 and 2](formal-closure/) covers k = 3
+and k ≥ 5 with no restriction on the sizes of private lists or on equal
+added points. The [statements](formal-closure/Statements.lean) give the
+hypotheses and cover bounds using finite sets and cardinalities. The
+[proof guide](formal-closure/GUIDE.md) maps the selection argument,
+the finite certificates and the rank-three assignment to Lean.
+The separate rank-four argument is in Section 9 of the article.
 
-The separate [Lean 4.36 proof and checks](formal-directions/README.md) formalize the payment and exchange with assigned directions, a pooled payment criterion, and a covering theorem for distinct added points in ranks at least five. The two-step hypothesis does not imply the stricter individual direction budget in rank three. Section 10 uses pooled payments. The full selection and low-rank arguments remain in the paper.
+The separate [Lean 4.36 proof and checks](formal-directions/README.md) formalize the payment and exchange with assigned directions, a pooled payment criterion, and a covering theorem for distinct added points in ranks at least five. The two-step hypothesis does not imply the stricter individual direction budget in rank three. Section 10 uses pooled payments.
 
 The [local change supplement](formal-local/) proves the unequal-tip argument of Section 5 from the two-step tests. It gives covers with exceptions in rank three when the chosen private rows have unequal tips at every relevant contact. In ranks at least five it allows deletion of positions with few directions before applying the local tests to the remaining singles. The [scope table](formal-local/README.md#scope) lists the hypotheses. These proofs cover specific subcases of the article.
 
@@ -123,6 +129,6 @@ OpenAI Codex (GPT-6) in mathematical development, computation,
 verification and drafting.
 
 The [article licence](LICENSE-article.md) covers the text.
-Code in [formal-directions](formal-directions/) and [formal-local](formal-local/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
+Code in [formal-directions](formal-directions/), [formal-local](formal-local/) and [formal-closure](formal-closure/) is under [Apache 2.0](formal-directions/LICENSE-APACHE).
 The [MIT licence](LICENSE) covers the remaining code, including adaptations
 of the positive-radius tests by Javi Lopez.
